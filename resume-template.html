@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lakshya Mittal - Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e8e8;
+    font-family: 'Lato', sans-serif;
+    color: #333;
+    padding: 24px 14px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .page-wrapper {
+    background: #e8e8e8;
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .resume-card {
+    background: #fff;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .header {
+    padding: 22px 28px 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .profile-pic {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+    background: #c8d8e8;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .header-info { flex: 1; min-width: 0; }
+
+  .header-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+
+  .header-role {
+    font-size: 12.5px;
+    color: #777;
+    font-weight: 400;
+    margin-top: 2px;
+    margin-bottom: 8px;
+  }
+
+  .header-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    font-size: 11px;
+    color: #555;
+    align-items: center;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .contact-item a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-item a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-item svg { flex-shrink: 0; opacity: 0.6; }
+
+  .section-header {
+    background: #efefef;
+    padding: 8px 28px;
+    text-align: center;
+  }
+
+  .section-header h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: #444;
+  }
+
+  .section-body { padding: 13px 28px 11px; }
+
+  .about-text {
+    font-size: 11.4px;
+    line-height: 1.56;
+    color: #555;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 11px;
+    page-break-inside: avoid;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-year {
+    flex-shrink: 0;
+    width: 88px;
+    font-size: 11px;
+    color: #888;
+    padding-top: 1px;
+    text-align: right;
+    line-height: 1.45;
+  }
+
+  .timeline-content {
+    flex: 1;
+    border-left: 1px solid #ddd;
+    padding-left: 12px;
+    min-width: 0;
+  }
+
+  .timeline-institution {
+    font-size: 11px;
+    font-weight: 700;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    margin-bottom: 3px;
+    line-height: 1.42;
+  }
+
+  .timeline-desc {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .projects-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .project-item { display: flex; gap: 16px; page-break-inside: avoid; }
+
+  .project-name-col {
+    flex-shrink: 0;
+    width: 88px;
+    font-size: 11px;
+    color: #888;
+    padding-top: 1px;
+    text-align: right;
+    line-height: 1.45;
+  }
+
+  .project-content {
+    flex: 1;
+    border-left: 1px solid #ddd;
+    padding-left: 12px;
+    min-width: 0;
+  }
+
+  .project-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    margin-bottom: 2px;
+    line-height: 1.42;
+  }
+
+  .project-desc {
+    font-size: 10.9px;
+    color: #666;
+    line-height: 1.46;
+  }
+
+  .project-links {
+    font-size: 10.7px;
+    color: #555;
+    margin-top: 2px;
+  }
+
+  .project-links a {
+    color: #555;
+    text-decoration: none;
+  }
+
+  .project-links a:hover { text-decoration: underline; }
+
+  .project-stack {
+    font-size: 10.5px;
+    color: #8a8a8a;
+    margin-top: 2px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px 8px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11px;
+    color: #555;
+    padding: 1px 0;
+    line-height: 1.35;
+  }
+
+  .skill-bullet {
+    width: 5px;
+    height: 5px;
+    background: #888;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  @media print {
+    @page { size: A4; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .resume-card { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="resume-card">
+
+    <div class="header">
+      <img class="profile-pic" src="./src/data/profile_pic.jpeg" alt="Lakshya Mittal" />
+      <div class="header-info">
+        <div class="header-name">Lakshya Mittal</div>
+        <div class="header-role">Full Stack Developer &amp; AI-Focused Builder</div>
+        <div class="header-contacts">
+          <div class="contact-item">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <a href="tel:+919461504250">+91 9461504250</a>
+          </div>
+          <div class="contact-item">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:lakshyamittal583@gmail.com">lakshyamittal583@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Hindaun, Rajasthan, India
+          </div>
+          <div class="contact-item">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <a href="https://www.linkedin.com/in/lakshya-mittal-369120327/" target="_blank" rel="noopener noreferrer">linkedin.com/in/lakshya-mittal-369120327</a>
+          </div>
+          <div class="contact-item">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            <a href="https://github.com/Hashtag-Fr" target="_blank" rel="noopener noreferrer">github.com/Hashtag-Fr</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><h2>About Me</h2></div>
+      <div class="section-body">
+        <p class="about-text">Full Stack Developer and AI-focused builder with hands-on experience developing modern web products across productivity, AI chat, and fintech domains. Strong in React and Next.js ecosystems, with practical experience in real-time features, API integrations, and user-first product design.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><h2>Education</h2></div>
+      <div class="section-body">
+        <div class="timeline-item">
+          <div class="timeline-year">2020 - 2024</div>
+          <div class="timeline-content">
+            <div class="timeline-institution">The LNM Institute Of Information Technology | B.Tech - Computer Science &amp; Engineering</div>
+            <div class="timeline-desc">Studied core software engineering, algorithms, and data structures while building full-stack and AI-powered projects.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><h2>Work Experience</h2></div>
+      <div class="section-body">
+        <div class="timeline-item">
+          <div class="timeline-year">2023 - Present</div>
+          <div class="timeline-content">
+            <div class="timeline-institution">Personal Projects | Full Stack Developer</div>
+            <div class="timeline-desc">Built and maintained products across AI, fintech, and consumer web. Designed interfaces, integrated APIs, and shipped features rapidly.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <div class="timeline-institution">JPMorgan Chase &amp; Co. | Investment Banking Simulation</div>
+            <div class="timeline-desc">Completed simulation tasks covering investment banking workflows and financial analysis.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <div class="timeline-institution">Goldman Sachs | Operations Job Simulation</div>
+            <div class="timeline-desc">Completed operations-focused simulation tasks around process flow and risk-aware execution.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><h2>Projects</h2></div>
+      <div class="section-body">
+        <div class="projects-list">
+          <div class="project-item">
+            <div class="project-name-col">Ivy</div>
+            <div class="project-content">
+              <div class="project-title">Ivy - Private Space For Two</div>
+              <div class="project-desc">Private couple app with passcode lock, chat, reminders, notes, memory timeline, and mood tracker.</div>
+              <div class="project-links"><a href="https://github.com/Hashtag-Fr/love-space" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://love-space-ruby.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+              <div class="project-stack">Next.js, React, TypeScript, Tailwind CSS, Framer Motion</div>
+            </div>
+          </div>
+          <div class="project-item">
+            <div class="project-name-col">Elyra</div>
+            <div class="project-content">
+              <div class="project-title">Elyra Chat - AI Voice &amp; Text Assistant</div>
+              <div class="project-desc">Custom AI assistant with text and voice conversations using Gemini, LiveKit, and OpenAI.</div>
+              <div class="project-links"><a href="https://github.com/Hashtag-Fr/Elyra" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+              <div class="project-stack">React, Node.js, Python, Google Gemini, LiveKit, OpenAI</div>
+            </div>
+          </div>
+          <div class="project-item">
+            <div class="project-name-col">KleosAI</div>
+            <div class="project-content">
+              <div class="project-title">KleosAI - AI Financial Companion</div>
+              <div class="project-desc">Student-focused spending assistant with purchase validation, goals, transaction insights, and behavior analysis.</div>
+              <div class="project-links"><a href="https://github.com/Hashtag-Fr/Kleos-AI" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://kleosai-delta.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+              <div class="project-stack">Next.js, React, Node.js, Firebase, AI-assisted analysis</div>
+            </div>
+          </div>
+          <div class="project-item">
+            <div class="project-name-col">Lxya</div>
+            <div class="project-content">
+              <div class="project-title">Lxya Blog - SEO Blog Platform</div>
+              <div class="project-desc">Hugo + PaperMod blog with fast rendering, search, and automated deploy pipeline.</div>
+              <div class="project-links"><a href="https://github.com/Hashtag-Fr/ai-with-lxya" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://hashtag-fr.github.io/lxya.github.io/" target="_blank" rel="noopener noreferrer">Live</a></div>
+              <div class="project-stack">Hugo, PaperMod, GitHub Actions, SEO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><h2>Skills</h2></div>
+      <div class="section-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-bullet"></div>JavaScript / TypeScript</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Python</div>
+          <div class="skill-item"><div class="skill-bullet"></div>React.js / Next.js</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Node.js / Express.js</div>
+          <div class="skill-item"><div class="skill-bullet"></div>FastAPI</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Tailwind CSS</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Framer Motion</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Firebase / MongoDB</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Real-Time Sync</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Google Gemini API</div>
+          <div class="skill-item"><div class="skill-bullet"></div>OpenAI Integration</div>
+          <div class="skill-item"><div class="skill-bullet"></div>LiveKit</div>
+          <div class="skill-item"><div class="skill-bullet"></div>REST APIs</div>
+          <div class="skill-item"><div class="skill-bullet"></div>Git / GitHub Actions</div>
+          <div class="skill-item"><div class="skill-bullet"></div>SEO Fundamentals</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
