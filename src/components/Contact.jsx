@@ -156,9 +156,9 @@ const Contact = () => {
               })}
             </div>
 
-            <div className="pt-6">
+            <div className="pt-6 text-center md:text-left">
               <p className="text-gray-400 mb-4">Connect with me</p>
-              <div className="flex space-x-4">
+              <div className="flex justify-center md:justify-start space-x-4">
                 <a
                   href={personalInfo.social.github}
                   target="_blank"

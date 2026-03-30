@@ -85,7 +85,7 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
-          <div className="order-2 md:order-1 text-left space-y-6">
+          <div className="order-2 md:order-1 text-center md:text-left space-y-6">
             <div className="space-y-2">
               <p className="text-purple-400 text-lg md:text-xl font-medium">Hello, I'm</p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
@@ -94,7 +94,7 @@ const Hero = () => {
             </div>
 
             {/* Animated Typing Text */}
-            <div className="h-12 md:h-16 flex items-center">
+            <div className="h-12 md:h-16 flex items-center justify-center md:justify-start">
               <TypeAnimation
                 sequence={[
                   personalInfo.roles[0],
@@ -112,12 +112,12 @@ const Hero = () => {
             </div>
 
             {/* Bio */}
-            <p className="text-gray-300 text-base md:text-lg leading-relaxed max-w-2xl">
+            <p className="text-gray-300 text-base md:text-lg leading-relaxed max-w-2xl mx-auto md:mx-0">
               {personalInfo.bio}
             </p>
 
             {/* Social Links */}
-            <div className="flex items-center space-x-4 pt-4">
+            <div className="flex items-center justify-center md:justify-start space-x-4 pt-4">
               <a
                 href={personalInfo.social.github}
                 target="_blank"
@@ -145,7 +145,7 @@ const Hero = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 pt-6">
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-6">
               <a
                 href={gmailComposeUrl}
                 target="_blank"
