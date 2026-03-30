@@ -4,6 +4,7 @@ import { personalInfo } from '../data/mock';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -61,7 +62,9 @@ const Footer = () => {
                 <Linkedin className="h-5 w-5 text-gray-300" />
               </a>
               <a
-                href={personalInfo.social.email}
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-2 bg-gray-800/50 hover:bg-purple-600/30 border border-purple-500/30 hover:border-purple-400 rounded-lg transition-all duration-300 hover:scale-110"
               >
                 <Mail className="h-5 w-5 text-gray-300" />

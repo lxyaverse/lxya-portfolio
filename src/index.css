@@ -140,5 +140,43 @@ html {
   background: linear-gradient(to bottom, #7c3aed, #2563eb);
 }
 
+/* Light mode overrides for components that currently use dark-first utility classes */
+html:not(.dark) body {
+    background: #f7f8fc;
+    color: #111827;
+}
+
+html:not(.dark) .bg-gray-950 {
+    background-color: #e9edf7 !important;
+}
+
+html:not(.dark) .bg-gray-900,
+html:not(.dark) .bg-gray-900\/95,
+html:not(.dark) .bg-gray-900\/98 {
+    background-color: #f7f8fc !important;
+}
+
+html:not(.dark) .bg-gray-800\/50,
+html:not(.dark) .bg-gray-900\/80,
+html:not(.dark) .bg-gray-900\/95 {
+    background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html:not(.dark) .text-white,
+html:not(.dark) .text-gray-300,
+html:not(.dark) .text-gray-400 {
+    color: #111827 !important;
+}
+
+html:not(.dark) .border-gray-800,
+html:not(.dark) .border-purple-500\/20,
+html:not(.dark) .border-purple-500\/30 {
+    border-color: rgba(99, 102, 241, 0.25) !important;
+}
+
+html:not(.dark) .placeholder\:text-gray-500::placeholder {
+    color: #6b7280 !important;
+}
+
 
 

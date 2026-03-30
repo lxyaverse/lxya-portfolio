@@ -67,6 +67,8 @@ const Hero = () => {
     }
   };
 
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`;
+
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900">
       {/* Particles Background */}
@@ -83,7 +85,7 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
-          <div className="text-left space-y-6">
+          <div className="order-2 md:order-1 text-left space-y-6">
             <div className="space-y-2">
               <p className="text-purple-400 text-lg md:text-xl font-medium">Hello, I'm</p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
@@ -133,7 +135,9 @@ const Hero = () => {
                 <Linkedin className="h-5 w-5 text-gray-300" />
               </a>
               <a
-                href={personalInfo.social.email}
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-3 bg-gray-800/50 hover:bg-purple-600/30 border border-purple-500/30 hover:border-purple-400 rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-purple-500/50"
               >
                 <Mail className="h-5 w-5 text-gray-300" />
@@ -142,16 +146,18 @@ const Hero = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 pt-6">
-              <Button
-                onClick={() => scrollToSection('#contact')}
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-purple-500/50 hover:shadow-purple-500/70 transition-all duration-300 hover:scale-105"
+              <a
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-w-[11rem] sm:min-w-[12rem] items-center justify-center bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white px-6 sm:px-8 py-4 sm:py-5 text-base sm:text-lg font-semibold rounded-lg shadow-lg shadow-purple-500/50 hover:shadow-purple-500/70 transition-all duration-300 hover:scale-105"
               >
                 Contact Me
-              </Button>
+              </a>
               <Button
                 onClick={() => scrollToSection('#projects')}
                 variant="outline"
-                className="border-2 border-purple-500 text-purple-400 hover:bg-purple-500/20 px-8 py-6 text-lg font-semibold rounded-lg transition-all duration-300 hover:scale-105"
+                className="h-auto min-w-[11rem] sm:min-w-[12rem] border-2 border-purple-500 text-purple-400 hover:bg-purple-500/20 px-6 sm:px-8 py-4 sm:py-5 text-base sm:text-lg font-semibold rounded-lg transition-all duration-300 hover:scale-105"
               >
                 View My Work
               </Button>
@@ -159,7 +165,7 @@ const Hero = () => {
           </div>
 
           {/* Profile Image */}
-          <div className="flex justify-center md:justify-end">
+          <div className="order-1 md:order-2 flex justify-center md:justify-end">
             <div className="relative">
               {/* Glowing rings */}
               <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 opacity-20 blur-3xl animate-pulse"></div>
