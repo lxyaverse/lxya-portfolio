@@ -53,7 +53,9 @@ const Contact = () => {
           message: formData.message,
           reply_to: formData.email
         },
-        publicKey
+        {
+          publicKey
+        }
       );
 
       toast({
@@ -62,9 +64,12 @@ const Contact = () => {
       });
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
+      const errorText = error?.text || error?.message || 'Please try again.';
+
+      console.error('EmailJS send failed:', error);
       toast({
         title: 'Failed to send',
-        description: 'Something went wrong while sending the message. Please try again.',
+        description: `Something went wrong while sending the message. ${errorText}`,
       });
     } finally {
       setIsSubmitting(false);
