@@ -1,8 +1,6 @@
 // Mock data for the portfolio website
 // This data will be replaced with backend API calls later
 
-import profilePic from './profile_pic.jpeg';
-
 export const personalInfo = {
   name: "Lakshya Mittal",
   roles: ["Full Stack Developer", "AI Engineer", "Financial Tech Enthusiast"],
@@ -10,7 +8,7 @@ export const personalInfo = {
   email: "lakshyamittal583@gmail.com",
   phone: "+91 9461504250",
   location: "Hindaun, Rajasthan, India",
-  profileImage: profilePic,
+  profileImage: process.env.PUBLIC_URL + "/profile_pic.jpeg",
   social: {
     github: "https://github.com/Hashtag-Fr",
     linkedin: "https://www.linkedin.com/in/lakshya-mittal-369120327",
@@ -111,7 +109,7 @@ export const experience = [
     title: "JPMorgan Chase - Investment Banking Simulation",
     company: "JPMorgan Chase & Co.",
     location: "Remote",
-    period: "2024",
+    period: "2025",
     description: "Completed comprehensive job simulation program focused on investment banking operations, financial analysis, and client relationship management. Gained insights into deal structuring and market dynamics."
   },
   {
@@ -120,7 +118,7 @@ export const experience = [
     title: "Goldman Sachs - Operations Job Simulation",
     company: "Goldman Sachs",
     location: "Remote",
-    period: "2024",
+    period: "2025",
     description: "Participated in operations-focused simulation covering trade lifecycle, risk management, and operational excellence. Developed understanding of back-office processes and technology infrastructure."
   },
   {
@@ -129,7 +127,7 @@ export const experience = [
     title: "Full Stack Developer",
     company: "Personal Projects",
     location: "India",
-    period: "2023 - Present",
+    period: "2025 - Present",
     description: "Building innovative web applications including KleosAI - an AI-powered financial intelligence platform. Specializing in React, Next.js, and modern web technologies with focus on user experience and AI integration."
   }
 ];
@@ -141,7 +139,7 @@ export const education = [
     degree: "Bachelor of Technology - BTech",
     institution: "The LNM Institute of Information Technology",
     location: "Jaipur, Rajasthan, India",
-    period: "2020 - 2024",
+    period: "2024 - 2028",
     description: "Computer Science and Engineering. Focus on software development, algorithms, data structures, and web technologies. Active involvement in technical projects and skill development."
   }
 ];

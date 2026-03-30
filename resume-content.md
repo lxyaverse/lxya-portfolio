@@ -79,7 +79,7 @@ Live: https://kleosai-delta.vercel.app/
 
 ### Bachelor of Technology (Computer Science and Engineering)
 The LNM Institute of Information Technology, Jaipur, Rajasthan  
-2020 - 2024
+2024 - 2028
 
 ## Optional Additions Before Final Resume Export
 - Add measurable outcomes for projects (users, performance gains, response times, feature adoption).
