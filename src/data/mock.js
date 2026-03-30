@@ -7,7 +7,7 @@ export const personalInfo = {
   bio: "Computer Science Engineering student at LNMIT with a passion for building innovative solutions. Creator of KleosAI - an AI-powered financial intelligence platform. Experienced with modern web technologies and AI integration.",
   email: "lakshyamittal583@gmail.com",
   phone: "+91 9461504250",
-  location: "Hindaun, Rajasthan, India",
+  location: "Jaipur, Rajasthan, India",
   profileImage: process.env.PUBLIC_URL + "/profile_pic.jpeg",
   social: {
     github: "https://github.com/Hashtag-Fr",
@@ -80,7 +80,7 @@ export const projects = [
     image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=400&fit=crop",
     tags: ["Hugo", "PaperMod", "GitHub Actions", "SEO"],
     githubUrl: "https://github.com/Hashtag-Fr/ai-with-lxya",
-    liveUrl: "https://hashtag-fr.github.io/lxya.github.io/"
+    liveUrl: "https://hashtag-fr.github.io/ai-with-lxya/"
   },
   {
     id: 3,

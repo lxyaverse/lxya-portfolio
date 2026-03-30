@@ -1,6 +1,6 @@
 # Lakshya Mittal
 
-Hindaun, Rajasthan, India  
+Jaipur, Rajasthan, India  
 Phone: +91 9461504250  
 Email: lakshyamittal583@gmail.com  
 LinkedIn: https://www.linkedin.com/in/lakshya-mittal-369120327/  
@@ -31,7 +31,7 @@ Live: https://love-space-ruby.vercel.app/
 
 ### Lxya Blog
 GitHub: https://github.com/Hashtag-Fr/ai-with-lxya  
-Live: https://hashtag-fr.github.io/lxya.github.io/
+Live: https://hashtag-fr.github.io/ai-with-lxya/
 
 - Built a modern blog using Hugo and PaperMod with focus on performance and readability.
 - Configured SEO-friendly structure including metadata and sitemap support.
