@@ -14,7 +14,7 @@ export const personalInfo = {
     linkedin: "https://www.linkedin.com/in/lakshya-mittal-369120327",
     email: "mailto:lakshyamittal583@gmail.com"
   },
-  resumeUrl: "/resume.html"
+  resumeUrl: "/resume.pdf"
 };
 
 export const skills = [

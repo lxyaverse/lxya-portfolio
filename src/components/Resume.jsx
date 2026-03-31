@@ -8,7 +8,7 @@ const Resume = () => {
   const handleDownload = () => {
     const link = document.createElement('a');
     link.href = personalInfo.resumeUrl;
-    link.download = 'Lakshya_Mittal_Resume.html';
+    link.download = 'Lakshya_Mittal_Resume.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
