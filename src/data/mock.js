@@ -106,24 +106,6 @@ export const experience = [
   {
     id: 1,
     type: "work",
-    title: "JPMorgan Chase - Investment Banking Simulation",
-    company: "JPMorgan Chase & Co.",
-    location: "Remote",
-    period: "2025",
-    description: "Completed comprehensive job simulation program focused on investment banking operations, financial analysis, and client relationship management. Gained insights into deal structuring and market dynamics."
-  },
-  {
-    id: 2,
-    type: "work",
-    title: "Goldman Sachs - Operations Job Simulation",
-    company: "Goldman Sachs",
-    location: "Remote",
-    period: "2025",
-    description: "Participated in operations-focused simulation covering trade lifecycle, risk management, and operational excellence. Developed understanding of back-office processes and technology infrastructure."
-  },
-  {
-    id: 3,
-    type: "work",
     title: "Full Stack Developer",
     company: "Personal Projects",
     location: "India",

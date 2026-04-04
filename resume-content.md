@@ -67,14 +67,6 @@ Live: https://kleosai-delta.vercel.app/
 - Designed end-to-end user experiences from UI architecture to API integration.
 - Iterated rapidly based on usability and feature priorities.
 
-### JPMorgan Chase & Co. - Investment Banking Simulation
-2024
-- Completed simulation tasks covering investment banking workflows and financial analysis.
-
-### Goldman Sachs - Operations Job Simulation
-2024
-- Completed operations-focused simulation tasks around process flow and risk-aware execution.
-
 ## Education
 
 ### Bachelor of Technology (Computer Science and Engineering)
