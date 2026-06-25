@@ -13,7 +13,7 @@ const Footer = () => {
           <div className="flex flex-col items-center md:items-start text-center md:text-left md:justify-self-start">
             <h4 className="text-white font-bold tracking-wide mb-4">About</h4>
             <p className="text-gray-400/85 text-sm md:text-base font-light leading-relaxed max-w-sm">
-              Building innovative solutions with modern technologies.
+              CS @ LNMIIT Jaipur • Full-Stack Developer & Open Source Contributor building AI & Web Products.
             </p>
           </div>
 
