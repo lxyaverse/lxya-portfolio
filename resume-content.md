@@ -36,13 +36,6 @@ Full-Stack Developer and AI/Cloud enthusiast currently interning at AZCURE Techn
 2026
 - Contributing bug fixes, documentation improvements, and feature development across open-source repositories.
 - Participating in code reviews and collaborating with the GSSoC community.
-
-### Full Stack Developer
-**Personal Projects** (India)  
-2025 - Present
-- Built and maintained production-grade personal products across AI, fintech, and consumer web.
-- Designed end-to-end user experiences from UI architecture to database design.
-
 ## Projects
 
 ### Bridgr - AI-Powered Freelance Marketplace

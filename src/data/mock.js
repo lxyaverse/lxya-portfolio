@@ -112,15 +112,6 @@ export const experience = [
     location: "Remote",
     period: "2026",
     description: "Contributing bug fixes, documentation improvements, and feature development across open-source repositories. Participating in code reviews and collaborating with the GSSoC community."
-  },
-  {
-    id: 4,
-    type: "work",
-    title: "Full Stack Developer",
-    company: "Personal Projects",
-    location: "India",
-    period: "2025 - Present",
-    description: "Building innovative web applications including KleosAI - an AI-powered financial intelligence platform. Specializing in React, Next.js, and modern web technologies with focus on user experience and AI integration."
   }
 ];
 
