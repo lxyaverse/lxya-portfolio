@@ -21,27 +21,27 @@ export const skills = [
   {
     id: 1,
     title: "Frontend Development",
-    description: "Building responsive, animated, and accessible user interfaces",
+    description: "Building responsive, animated, and high-performance user interfaces",
     technologies: [
-      { name: "React.js", level: 90 },
-      { name: "Next.js", level: 85 },
+      { name: "React 19", level: 90 },
+      { name: "Next.js 16", level: 88 },
       { name: "TypeScript", level: 84 },
-      { name: "Tailwind CSS", level: 88 },
-      { name: "Framer Motion", level: 81 },
+      { name: "Tailwind CSS v4", level: 88 },
+      { name: "HTML5/CSS3", level: 90 },
       { name: "JavaScript", level: 92 }
     ],
     icon: "code"
   },
   {
     id: 2,
-    title: "Backend & API Development",
-    description: "Creating scalable APIs and real-time application backends",
+    title: "Backend & Databases",
+    description: "Creating scalable APIs, real-time application backends, and robust database layers",
     technologies: [
       { name: "Node.js", level: 85 },
       { name: "Express.js", level: 82 },
-      { name: "FastAPI", level: 82 },
+      { name: "PostgreSQL", level: 82 },
+      { name: "Amazon Aurora", level: 78 },
       { name: "Firebase", level: 84 },
-      { name: "Realtime Sync", level: 83 },
       { name: "MongoDB", level: 80 },
       { name: "REST APIs", level: 88 }
     ],
@@ -49,14 +49,15 @@ export const skills = [
   },
   {
     id: 3,
-    title: "AI & Financial Tech",
-    description: "Developing AI-powered products and financial decision tools",
+    title: "AI, Cloud & DevOps",
+    description: "Developing AI-powered systems and managing cloud-native containerized infrastructure",
     technologies: [
+      { name: "NVIDIA NIM", level: 76 },
       { name: "AI Integration", level: 85 },
-      { name: "Google Gemini API", level: 82 },
-      { name: "LiveKit + OpenAI Voice", level: 78 },
-      { name: "Data Analysis", level: 80 },
-      { name: "Financial APIs", level: 82 },
+      { name: "Kubernetes", level: 72 },
+      { name: "Docker", level: 74 },
+      { name: "AWS", level: 75 },
+      { name: "Stripe Escrow", level: 76 },
       { name: "Python", level: 78 }
     ],
     icon: "brain"
