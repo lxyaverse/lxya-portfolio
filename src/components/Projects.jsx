@@ -21,7 +21,7 @@ const Projects = () => {
             Featured <span className="bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent">Projects</span>
           </h2>
           <p className="text-slate-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            A collection of my recent work showcasing my skills and creativity
+            Highlighted work showcasing my expertise in full-stack development, AI integration, and fintech
           </p>
         </div>
 
