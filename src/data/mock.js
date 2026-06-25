@@ -65,15 +65,6 @@ export const skills = [
 
 export const projects = [
   {
-    id: 1,
-    title: "Ivy - Private Space for Two",
-    description: "A romantic, private, and interactive digital world built for two people, with a passcode lock layer, private chat, reminders, notes, mood tracker, memory timeline, theme toggle, and ambient interactions.",
-    image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&h=400&fit=crop",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    githubUrl: "https://github.com/Hashtag-Fr/love-space",
-    liveUrl: "https://love-space-ruby.vercel.app/"
-  },
-  {
     id: 2,
     title: "Lxya Blog",
     description: "A modern, SEO-optimized blog built with Hugo and the PaperMod theme, featuring fast load times, search, social sharing, table of contents, and automated deployment via GitHub Actions.",
