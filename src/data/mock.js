@@ -72,7 +72,7 @@ export const projects = [
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop",
     tags: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "NVIDIA NIM", "Stripe", "AWS"],
     githubUrl: "https://github.com/Hashtag-Fr/bridgr-marketplace",
-    liveUrl: "#"
+    liveUrl: "https://bridgr-marketplace.vercel.app/"
   },
   {
     id: 2,

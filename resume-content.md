@@ -47,6 +47,7 @@ Full-Stack Developer and AI/Cloud enthusiast currently interning at AZCURE Techn
 
 ### Bridgr - AI-Powered Freelance Marketplace
 GitHub: https://github.com/Hashtag-Fr/bridgr-marketplace  
+Live: https://bridgr-marketplace.vercel.app/  
 - Built an AI-powered freelance marketplace connecting startups with verified early-career developers.
 - Implemented transparent skill matching and AI-assisted project planning.
 - Integrated NVIDIA NIM, Stripe escrow payments, and Amazon Aurora PostgreSQL on AWS.
