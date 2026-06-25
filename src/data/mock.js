@@ -65,15 +65,6 @@ export const skills = [
 
 export const projects = [
   {
-    id: 3,
-    title: "Elyra Chat",
-    description: "A fully customizable AI chat assistant with both text and voice capabilities. Text chat uses Google Gemini, while voice conversations use LiveKit + OpenAI with real-time streaming.",
-    image: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=600&h=400&fit=crop",
-    tags: ["React", "Node.js", "Python", "Google Gemini", "LiveKit", "OpenAI"],
-    githubUrl: "https://github.com/Hashtag-Fr/Elyra",
-    liveUrl: "#"
-  },
-  {
     id: 4,
     title: "KleosAI",
     description: "An intelligent financial companion for smarter student spending with a Smart Purchase Validator, goal tracking, transaction visualization, behavioral insights, and quick onboarding via transaction JSON upload.",
