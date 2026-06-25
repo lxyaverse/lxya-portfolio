@@ -7,51 +7,54 @@ LinkedIn: https://www.linkedin.com/in/lakshya-mittal-369120327/
 GitHub: https://github.com/Hashtag-Fr
 
 ## Professional Summary
-Full Stack Developer and AI-focused builder with hands-on experience developing modern web products across productivity, AI chat, and fintech domains. Strong in React and Next.js ecosystems, with practical experience in real-time features, API integrations, and user-first product design.
+Full-Stack Developer and AI/Cloud enthusiast currently interning at AZCURE Technologies and selected as an LFX 2026 Mentee at Magma Core (Linux Foundation). GSSoC '26 open-source contributor. Experienced building production-grade web applications with Next.js, React, TypeScript, Firebase, and PostgreSQL. Interested in cloud-native systems, AI integration, and scalable full-stack engineering.
 
 ## Technical Skills
-- Languages: JavaScript, TypeScript, Python
-- Frontend: React.js, Next.js (App Router), Tailwind CSS, Framer Motion
+- Languages: JavaScript, TypeScript, Python, SQL, HTML5/CSS3
+- Frontend: React 19, Next.js 16 (App Router), Tailwind CSS v4, Framer Motion
 - Backend and APIs: Node.js, Express.js, FastAPI, REST APIs
-- Databases and BaaS: Firebase, MongoDB, localStorage-based persistence
-- AI and Voice: Google Gemini API, OpenAI integration, LiveKit
-- Dev and Tooling: Git, GitHub, GitHub Actions, Hugo, responsive design, SEO fundamentals
+- Databases and Cloud: PostgreSQL, Amazon Aurora, AWS, Firebase, MongoDB
+- AI and DevOps: NVIDIA NIM, AI Integration, Kubernetes, Docker, Stripe Escrow
+- Tools: Git, GitHub, GitHub Actions, Hugo, SEO, responsive design
+
+## Experience
+
+### Full-Stack Developer Intern
+**AZCURE Technologies** (Remote, India)  
+2026 - Present
+- Building production-grade features using Next.js, React, TypeScript, and Firebase.
+- Implementing authentication flows, REST APIs, and full-stack modules shipped to real users.
+
+### LFX 2026 Mentee
+**Magma Core — Linux Foundation** (Remote)  
+2026
+- Selected for the Linux Foundation Mentorship (LFX) program contributing to cloud-native telecom infrastructure.
+- Working with Kubernetes, Docker, and networking layers; contributing documentation, debugging, and open-source collaboration.
+
+### Open Source Contributor
+**GirlScript Summer of Code 2026** (Remote)  
+2026
+- Contributing bug fixes, documentation improvements, and feature development across open-source repositories.
+- Participating in code reviews and collaborating with the GSSoC community.
+
+### Full Stack Developer
+**Personal Projects** (India)  
+2025 - Present
+- Built and maintained production-grade personal products across AI, fintech, and consumer web.
+- Designed end-to-end user experiences from UI architecture to database design.
 
 ## Projects
 
-### Ivy - Private Space for Two
-GitHub: https://github.com/Hashtag-Fr/love-space  
-Live: https://love-space-ruby.vercel.app/
+### Bridgr - AI-Powered Freelance Marketplace
+GitHub: https://github.com/Hashtag-Fr/bridgr-marketplace  
+- Built an AI-powered freelance marketplace connecting startups with verified early-career developers.
+- Implemented transparent skill matching and AI-assisted project planning.
+- Integrated NVIDIA NIM, Stripe escrow payments, and Amazon Aurora PostgreSQL on AWS.
+- Stack: Next.js 16, React 19, TypeScript, PostgreSQL, NVIDIA NIM, Stripe, AWS.
 
-- Built a private couple app with lock and passcode flow, identity selection, and persistent local data.
-- Implemented private chat UX with left/right bubbles, timestamps, and typing indicators.
-- Developed daily reminder center, love-notes board, memory timeline, and mood tracker.
-- Added dark and light theming, micro-interactions, and ambient visual effects.
-- Stack: Next.js, React, TypeScript, Tailwind CSS, Framer Motion, localStorage.
-
-### Lxya Blog
-GitHub: https://github.com/Hashtag-Fr/ai-with-lxya  
-Live: https://hashtag-fr.github.io/ai-with-lxya/
-
-- Built a modern blog using Hugo and PaperMod with focus on performance and readability.
-- Configured SEO-friendly structure including metadata and sitemap support.
-- Set up automatic deployment workflow using GitHub Actions.
-- Added responsive layout, search, social sharing, and dark/light mode support.
-- Stack: Hugo, PaperMod, GitHub Actions, SEO optimization.
-
-### Elyra Chat
-GitHub: https://github.com/Hashtag-Fr/Elyra
-
-- Developed a customizable AI assistant supporting both text and voice interfaces.
-- Integrated Google Gemini for text generation and conversational workflows.
-- Implemented voice pipeline using LiveKit and OpenAI for real-time interactions.
-- Built responsive chat UI with streaming-style message experience.
-- Stack: React, Node.js, Python, Google Gemini, LiveKit, OpenAI.
-
-### KleosAI
+### KleosAI - Intelligent Financial Companion
 GitHub: https://github.com/Hashtag-Fr/Kleos-AI  
 Live: https://kleosai-delta.vercel.app/
-
 - Built an AI-powered financial companion focused on student spending decisions.
 - Implemented smart purchase validation to evaluate spending viability before purchase.
 - Created goal tracking and transaction visualization for actionable financial insights.
@@ -59,21 +62,17 @@ Live: https://kleosai-delta.vercel.app/
 - Enabled fast onboarding with transaction JSON upload.
 - Stack: Next.js, React, Node.js, Firebase (auth), local DB, AI-assisted analysis.
 
-## Experience
-
-### Full Stack Developer - Personal Projects
-2023 - Present
-- Built and maintained multiple production-grade personal products across AI, fintech, and consumer web.
-- Designed end-to-end user experiences from UI architecture to API integration.
-- Iterated rapidly based on usability and feature priorities.
-
 ## Education
 
 ### Bachelor of Technology (Computer Science and Engineering)
-The LNM Institute of Information Technology, Jaipur, Rajasthan  
+**The LNM Institute of Information Technology**, Jaipur, Rajasthan  
 2024 - 2028
 
-## Optional Additions Before Final Resume Export
-- Add measurable outcomes for projects (users, performance gains, response times, feature adoption).
-- Add internships, hackathons, certifications, or notable achievements if available.
-- Add a short section for leadership, open-source contributions, or community involvement.
+## Certifications & Achievements
+- LFX 2026 Mentee (Linux Foundation)
+- GSSoC 2026 Contributor (GirlScript Summer of Code)
+- Oracle Cloud Infrastructure (OCI) AI Foundations Associate (2025)
+- Oracle Cloud Infrastructure (OCI) 2025 AI Foundations Associate (2025)
+- JPMorgan Chase Software Engineering Job Simulation (2025)
+- JPMorgan Chase Investment Banking Job Simulation (2025)
+- Goldman Sachs Operations Job Simulation (2025)
