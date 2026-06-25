@@ -3,8 +3,8 @@
 
 export const personalInfo = {
   name: "Lakshya Mittal",
-  roles: ["Full Stack Developer", "AI & Web Products Builder", "Open Source Contributor"],
-  bio: "CS @ LNMIIT Jaipur • Full-Stack Developer • Open Source Contributor • Building AI & Web Products. Creator of KleosAI, an AI-powered financial intelligence platform for smarter student spending.",
+  roles: ["Full-Stack Developer", "LFX'26 Mentee @ Magma Core", "GSSoC'26 Contributor"],
+  bio: "Full-Stack Developer & AI/Cloud enthusiast at LNMIIT Jaipur. LFX 2026 Mentee at Magma Core (Linux Foundation) working on cloud-native telecom infrastructure. GSSoC '26 Contributor and Full-Stack Developer Intern at AZCURE Technologies. Building production-grade AI & Web products.",
   email: "lakshyamittal583@gmail.com",
   phone: "+91 9461504250",
   location: "Jaipur, Rajasthan, India",
