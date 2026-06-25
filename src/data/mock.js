@@ -3,7 +3,7 @@
 
 export const personalInfo = {
   name: "Lakshya Mittal",
-  roles: ["Full Stack Developer", "AI Engineer", "Financial Tech Enthusiast"],
+  roles: ["Full Stack Developer", "AI & Web Products Builder", "Open Source Contributor"],
   bio: "CS @ LNMIIT Jaipur • Full-Stack Developer • Open Source Contributor • Building AI & Web Products. Creator of KleosAI, an AI-powered financial intelligence platform for smarter student spending.",
   email: "lakshyamittal583@gmail.com",
   phone: "+91 9461504250",
