@@ -66,6 +66,15 @@ export const skills = [
 export const projects = [
   {
     id: 1,
+    title: "Bridgr",
+    description: "AI-powered freelance marketplace connecting startups with verified early-career developers using transparent skill matching, AI-assisted project planning, NVIDIA NIM, Stripe escrow payments, and Amazon Aurora PostgreSQL.",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop",
+    tags: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "NVIDIA NIM", "Stripe", "AWS"],
+    githubUrl: "https://github.com/Hashtag-Fr/bridgr-marketplace",
+    liveUrl: "#"
+  },
+  {
+    id: 2,
     title: "KleosAI",
     description: "An intelligent financial companion for smarter student spending with a Smart Purchase Validator, goal tracking, transaction visualization, behavioral insights, and quick onboarding via transaction JSON upload.",
     image: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&h=400&fit=crop",
