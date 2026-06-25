@@ -65,7 +65,7 @@ export const skills = [
 
 export const projects = [
   {
-    id: 4,
+    id: 1,
     title: "KleosAI",
     description: "An intelligent financial companion for smarter student spending with a Smart Purchase Validator, goal tracking, transaction visualization, behavioral insights, and quick onboarding via transaction JSON upload.",
     image: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&h=400&fit=crop",
