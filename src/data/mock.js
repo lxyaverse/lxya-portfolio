@@ -136,4 +136,14 @@ export const education = [
   }
 ];
 
+export const achievements = [
+  { id: 1, title: "LFX 2026 Mentee", org: "Linux Foundation", year: "2026" },
+  { id: 2, title: "GSSoC 2026 Contributor", org: "GirlScript Summer of Code", year: "2026" },
+  { id: 3, title: "OCI AI Foundations Associate", org: "Oracle Cloud Infrastructure", year: "2025" },
+  { id: 4, title: "OCI 2025 AI Foundations Associate", org: "Oracle Cloud Infrastructure", year: "2025" },
+  { id: 5, title: "Software Engineering Job Simulation", org: "JPMorgan Chase", year: "2025" },
+  { id: 6, title: "Investment Banking Job Simulation", org: "JPMorgan Chase", year: "2025" },
+  { id: 7, title: "Operations Job Simulation", org: "Goldman Sachs", year: "2025" }
+];
+
 
