@@ -65,15 +65,6 @@ export const skills = [
 
 export const projects = [
   {
-    id: 2,
-    title: "Lxya Blog",
-    description: "A modern, SEO-optimized blog built with Hugo and the PaperMod theme, featuring fast load times, search, social sharing, table of contents, and automated deployment via GitHub Actions.",
-    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=400&fit=crop",
-    tags: ["Hugo", "PaperMod", "GitHub Actions", "SEO"],
-    githubUrl: "https://github.com/Hashtag-Fr/ai-with-lxya",
-    liveUrl: "https://hashtag-fr.github.io/ai-with-lxya/"
-  },
-  {
     id: 3,
     title: "Elyra Chat",
     description: "A fully customizable AI chat assistant with both text and voice capabilities. Text chat uses Google Gemini, while voice conversations use LiveKit + OpenAI with real-time streaming.",
