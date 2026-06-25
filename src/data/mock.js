@@ -11,7 +11,7 @@ export const personalInfo = {
   profileImage: process.env.PUBLIC_URL + "/profile_pic.jpeg",
   social: {
     github: "https://github.com/Hashtag-Fr",
-    linkedin: "https://www.linkedin.com/in/lakshya-mittal-369120327",
+    linkedin: "https://www.linkedin.com/in/lakshya-mittal-369120327/",
     email: "mailto:lakshyamittal583@gmail.com"
   },
   resumeUrl: "/resume.pdf"
