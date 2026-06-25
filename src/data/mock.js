@@ -88,6 +88,33 @@ export const experience = [
   {
     id: 1,
     type: "work",
+    title: "Full-Stack Developer Intern",
+    company: "AZCURE Technologies",
+    location: "Remote, India",
+    period: "2026 - Present",
+    description: "Building production-grade features using Next.js, React, TypeScript, and Firebase. Implementing authentication flows, REST APIs, and full-stack modules shipped to real users."
+  },
+  {
+    id: 2,
+    type: "work",
+    title: "LFX 2026 Mentee",
+    company: "Magma Core — Linux Foundation",
+    location: "Remote",
+    period: "2026",
+    description: "Selected for the Linux Foundation Mentorship (LFX) program contributing to cloud-native telecom infrastructure. Working with Kubernetes, Docker, and networking layers; contributing documentation, debugging, and open-source collaboration."
+  },
+  {
+    id: 3,
+    type: "work",
+    title: "Open Source Contributor",
+    company: "GirlScript Summer of Code 2026",
+    location: "Remote",
+    period: "2026",
+    description: "Contributing bug fixes, documentation improvements, and feature development across open-source repositories. Participating in code reviews and collaborating with the GSSoC community."
+  },
+  {
+    id: 4,
+    type: "work",
     title: "Full Stack Developer",
     company: "Personal Projects",
     location: "India",
