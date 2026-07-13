@@ -4,7 +4,7 @@ Jaipur, Rajasthan, India
 Phone: +91 9461504250  
 Email: lakshyamittal583@gmail.com  
 LinkedIn: https://www.linkedin.com/in/lakshya-mittal-369120327/  
-GitHub: https://github.com/Hashtag-Fr
+GitHub: https://github.com/lxyaverse
 
 ## Professional Summary
 Full-Stack Developer and AI/Cloud enthusiast currently interning at AZCURE Technologies and selected as an LFX 2026 Mentee at Magma Core (Linux Foundation). GSSoC '26 open-source contributor. Experienced building production-grade web applications with Next.js, React, TypeScript, Firebase, and PostgreSQL. Interested in cloud-native systems, AI integration, and scalable full-stack engineering.
@@ -39,7 +39,7 @@ Full-Stack Developer and AI/Cloud enthusiast currently interning at AZCURE Techn
 ## Projects
 
 ### Bridgr - AI-Powered Freelance Marketplace
-GitHub: https://github.com/Hashtag-Fr/bridgr-marketplace  
+GitHub: https://github.com/lxyaverse/bridgr-marketplace  
 Live: https://bridgr-marketplace.vercel.app/  
 - Built an AI-powered freelance marketplace connecting startups with verified early-career developers.
 - Implemented transparent skill matching and AI-assisted project planning.
@@ -47,7 +47,7 @@ Live: https://bridgr-marketplace.vercel.app/
 - Stack: Next.js 16, React 19, TypeScript, PostgreSQL, NVIDIA NIM, Stripe, AWS.
 
 ### KleosAI - Intelligent Financial Companion
-GitHub: https://github.com/Hashtag-Fr/Kleos-AI  
+GitHub: https://github.com/lxyaverse/Kleos-AI  
 Live: https://kleosai-delta.vercel.app/
 - Built an AI-powered financial companion focused on student spending decisions.
 - Implemented smart purchase validation to evaluate spending viability before purchase.
