@@ -7,7 +7,7 @@ LinkedIn: https://www.linkedin.com/in/lakshya-mittal-369120327/
 GitHub: https://github.com/lxyaverse
 
 ## Professional Summary
-Full-Stack Developer and AI/Cloud enthusiast currently interning at AZCURE Technologies and selected as an LFX 2026 Mentee at Magma Core (Linux Foundation). GSSoC '26 open-source contributor. Experienced building production-grade web applications with Next.js, React, TypeScript, Firebase, and PostgreSQL. Interested in cloud-native systems, AI integration, and scalable full-stack engineering.
+Full-Stack Developer and AI/Cloud enthusiast who completed a Full-Stack Developer internship at Ascure Technologies and was selected as an LFX 2026 Mentee at Magma Core (Linux Foundation). GSSoC '26 open-source contributor. Experienced building production-grade web applications with Next.js, React, TypeScript, Firebase, and PostgreSQL. Interested in cloud-native systems, AI integration, and scalable Full-Stack engineering.
 
 ## Technical Skills
 - Languages: JavaScript, TypeScript, Python, SQL, HTML5/CSS3
@@ -15,27 +15,28 @@ Full-Stack Developer and AI/Cloud enthusiast currently interning at AZCURE Techn
 - Backend and APIs: Node.js, Express.js, FastAPI, REST APIs
 - Databases and Cloud: PostgreSQL, Amazon Aurora, AWS, Firebase, MongoDB
 - AI and DevOps: NVIDIA NIM, AI Integration, Kubernetes, Docker, Stripe Escrow
-- Tools: Git, GitHub, GitHub Actions, Hugo, SEO, responsive design
+- Tools: Git, GitHub, GitHub Actions, Hugo, SEO, responsive design, Wireshark / Networking
 
 ## Experience
 
 ### Full-Stack Developer Intern
-**AZCURE Technologies** (Remote, India)  
-2026 - Present
-- Building production-grade features using Next.js, React, TypeScript, and Firebase.
-- Implementing authentication flows, REST APIs, and full-stack modules shipped to real users.
+**Ascure Technologies** (Remote, India)  
+Jun 2026 - Jul 2026
+- Built production-grade features using Next.js, React, TypeScript, and Firebase.
+- Implemented authentication flows, REST APIs, and Full-Stack modules shipped to real users.
 
 ### LFX 2026 Mentee
 **Magma Core — Linux Foundation** (Remote)  
-2026
+Jun 2026 - Jul 2026
 - Selected for the Linux Foundation Mentorship (LFX) program contributing to cloud-native telecom infrastructure.
-- Working with Kubernetes, Docker, and networking layers; contributing documentation, debugging, and open-source collaboration.
+- Worked with Kubernetes, Docker, Wireshark, and networking layers; contributed documentation, debugging, and open-source collaboration.
 
 ### Open Source Contributor
 **GirlScript Summer of Code 2026** (Remote)  
-2026
+May 2026 - Jul 2026
 - Contributing bug fixes, documentation improvements, and feature development across open-source repositories.
 - Participating in code reviews and collaborating with the GSSoC community.
+- Earned the official GSSoC 2026 Contributor acceptance badge.
 ## Projects
 
 ### Bridgr - AI-Powered Freelance Marketplace
@@ -65,8 +66,9 @@ Live: https://kleosai-delta.vercel.app/
 ## Certifications & Achievements
 - LFX 2026 Mentee (Linux Foundation)
 - GSSoC 2026 Contributor (GirlScript Summer of Code)
-- Oracle Cloud Infrastructure (OCI) AI Foundations Associate (2025)
-- Oracle Cloud Infrastructure (OCI) 2025 AI Foundations Associate (2025)
+- Oracle Cloud Infrastructure (OCI) AI Foundations Associate - Issued 2025
+- Oracle Cloud Infrastructure (OCI) AI Foundations Associate - Issued Jun 2026
+- Deloitte Australia - Data Analytics Job Simulation (Forage, Issued Jul 2026)
 - JPMorgan Chase Software Engineering Job Simulation (2025)
 - JPMorgan Chase Investment Banking Job Simulation (2025)
 - Goldman Sachs Operations Job Simulation (2025)

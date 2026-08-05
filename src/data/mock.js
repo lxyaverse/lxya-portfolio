@@ -4,7 +4,7 @@
 export const personalInfo = {
   name: "Lakshya Mittal",
   roles: ["Full-Stack Developer", "LFX'26 Mentee @ Magma Core", "GSSoC'26 Contributor"],
-  bio: "Full-Stack Developer & AI/Cloud enthusiast at LNMIIT Jaipur. LFX 2026 Mentee at Magma Core (Linux Foundation) working on cloud-native telecom infrastructure. GSSoC '26 Contributor and Full-Stack Developer Intern at AZCURE Technologies. Building production-grade AI & Web products.",
+  bio: "Full-Stack Developer & AI/Cloud enthusiast at LNMIIT Jaipur. Completed a Full-Stack Developer Internship at Ascure Technologies, and selected as an LFX 2026 Mentee at Magma Core (Linux Foundation) working on cloud-native telecom infrastructure. GSSoC '26 Contributor. Building production-grade AI & Web products.",
   email: "lakshyamittal583@gmail.com",
   phone: "+91 9461504250",
   location: "Jaipur, Rajasthan, India",
@@ -90,10 +90,10 @@ export const experience = [
     id: 1,
     type: "work",
     title: "Full-Stack Developer Intern",
-    company: "AZCURE Technologies",
+    company: "Ascure Technologies",
     location: "Remote, India",
-    period: "2026 - Present",
-    description: "Building production-grade features using Next.js, React, TypeScript, and Firebase. Implementing authentication flows, REST APIs, and full-stack modules shipped to real users."
+    period: "Jun 2026 - Jul 2026",
+    description: "Built production-grade features using Next.js, React, TypeScript, and Firebase. Implemented authentication flows, REST APIs, and Full-Stack modules shipped to real users."
   },
   {
     id: 2,
@@ -101,8 +101,8 @@ export const experience = [
     title: "LFX 2026 Mentee",
     company: "Magma Core — Linux Foundation",
     location: "Remote",
-    period: "2026",
-    description: "Selected for the Linux Foundation Mentorship (LFX) program contributing to cloud-native telecom infrastructure. Working with Kubernetes, Docker, and networking layers; contributing documentation, debugging, and open-source collaboration."
+    period: "Jun 2026 - Jul 2026",
+    description: "Selected for the Linux Foundation Mentorship (LFX) program contributing to cloud-native telecom infrastructure. Worked with Kubernetes, Docker, Wireshark, and networking layers; contributed documentation, debugging, and open-source collaboration."
   },
   {
     id: 3,
@@ -110,8 +110,8 @@ export const experience = [
     title: "Open Source Contributor",
     company: "GirlScript Summer of Code 2026",
     location: "Remote",
-    period: "2026",
-    description: "Contributing bug fixes, documentation improvements, and feature development across open-source repositories. Participating in code reviews and collaborating with the GSSoC community."
+    period: "May 2026 - Jul 2026",
+    description: "Contributing bug fixes, documentation improvements, and feature development across open-source repositories. Participating in code reviews and collaborating with the GSSoC community. Earned the official GSSoC 2026 Contributor acceptance badge."
   }
 ];
 
@@ -128,13 +128,14 @@ export const education = [
 ];
 
 export const achievements = [
-  { id: 1, title: "LFX 2026 Mentee", org: "Linux Foundation", year: "2026" },
-  { id: 2, title: "GSSoC 2026 Contributor", org: "GirlScript Summer of Code", year: "2026" },
-  { id: 3, title: "OCI AI Foundations Associate", org: "Oracle Cloud Infrastructure", year: "2025" },
-  { id: 4, title: "OCI 2025 AI Foundations Associate", org: "Oracle Cloud Infrastructure", year: "2025" },
-  { id: 5, title: "Software Engineering Job Simulation", org: "JPMorgan Chase", year: "2025" },
-  { id: 6, title: "Investment Banking Job Simulation", org: "JPMorgan Chase", year: "2025" },
-  { id: 7, title: "Operations Job Simulation", org: "Goldman Sachs", year: "2025" }
+  { id: 1, title: "LFX 2026 Mentee", org: "Linux Foundation", year: "Jun 2026 - Jul 2026" },
+  { id: 2, title: "GSSoC 2026 Contributor", org: "GirlScript Summer of Code", year: "May 2026 - Jul 2026" },
+  { id: 3, title: "OCI AI Foundations Associate", org: "Oracle Cloud Infrastructure", year: "Issued 2025" },
+  { id: 4, title: "OCI AI Foundations Associate", org: "Oracle Cloud Infrastructure", year: "Issued Jun 2026" },
+  { id: 5, title: "Deloitte Australia - Data Analytics Job Simulation", org: "Forage", year: "Issued Jul 2026" },
+  { id: 6, title: "Software Engineering Job Simulation", org: "JPMorgan Chase", year: "2025" },
+  { id: 7, title: "Investment Banking Job Simulation", org: "JPMorgan Chase", year: "2025" },
+  { id: 8, title: "Operations Job Simulation", org: "Goldman Sachs", year: "2025" }
 ];
 
 
