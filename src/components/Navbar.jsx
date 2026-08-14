@@ -1,132 +1,174 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun } from 'lucide-react';
-import { Button } from './ui/button';
-import { personalInfo } from '../data/mock';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import { personalInfo, sections } from '../data/mock';
+
+const STORAGE_KEY = 'lm-theme';
+
+const getInitialTheme = () => {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'dark' || stored === 'light') return stored;
+  } catch (error) {
+    /* storage unavailable, fall through to the media query */
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Resume', href: '#resume' },
-    { name: 'Contact', href: '#contact' }
-  ];
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState('work');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme);
+    } catch (error) {
+      /* nothing to persist to, the class is already applied */
+    }
+  }, [theme]);
+
+  // Highlight the section currently under the top of the viewport.
+  useEffect(() => {
+    const ids = sections.map((section) => section.id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach((entry) => setActive(entry.target.id));
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+    );
+
+    ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+      .forEach((node) => observer.observe(node));
+
+    return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDarkMode]);
-
-  const scrollToSection = (e, href) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setIsMobileMenuOpen(false);
-    }
-  };
+  const go = useCallback((event, id) => {
+    event.preventDefault();
+    const node = document.getElementById(id);
+    if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setIsOpen(false);
+  }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-gray-900/95 backdrop-blur-md shadow-lg border-b border-purple-500/20'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
+    <>
+      <a
+        href="#work"
+        onClick={(event) => go(event, 'work')}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-on-accent"
+      >
+        Skip to content
+      </a>
+
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex max-w-5xl items-center gap-3 rounded-full border border-rule/70 bg-surface/85 px-4 py-2.5 backdrop-blur-xl sm:px-5"
+          style={{ boxShadow: 'var(--shadow-card)' }}
+        >
           <a
-            href="#home"
-            onClick={(e) => scrollToSection(e, '#home')}
-            className="text-xl md:text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent hover:from-purple-300 hover:to-blue-400 transition-all duration-300"
+            href="#top"
+            onClick={(event) => {
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setIsOpen(false);
+            }}
+            className="font-display text-lg tracking-tight text-ink"
           >
-            {personalInfo.name.split(' ')[0]}
+            {personalInfo.initials}
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => scrollToSection(e, link.href)}
-                className="px-3 lg:px-4 py-2 text-sm lg:text-base text-gray-300 hover:text-white transition-colors duration-200 relative group"
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-blue-500 group-hover:w-full transition-all duration-300"></span>
-              </a>
+          <ul className="mx-auto hidden items-center gap-1 md:flex">
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  onClick={(event) => go(event, section.id)}
+                  aria-current={active === section.id ? 'true' : undefined}
+                  className={`rounded-full px-3.5 py-2 text-sm transition-colors duration-200 lg:px-4 ${
+                    active === section.id
+                      ? 'bg-paper-alt text-ink'
+                      : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {section.nav}
+                </a>
+              </li>
             ))}
-            
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className="ml-2 text-gray-300 hover:text-white hover:bg-purple-500/20"
-            >
-              {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </Button>
-          </div>
+          </ul>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-2 md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className="text-gray-300 hover:text-white hover:bg-purple-500/20"
+          <div className="ml-auto flex items-center gap-2 md:ml-0">
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-all duration-200 hover:brightness-110 sm:inline-flex"
             >
-              {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-300 hover:text-white hover:bg-purple-500/20"
-            >
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
-        </div>
-      </div>
+              Resume
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-gray-900/98 backdrop-blur-md border-t border-purple-500/20">
-          <div className="px-4 pt-2 pb-4 space-y-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => scrollToSection(e, link.href)}
-                className="block px-4 py-3 text-base text-gray-300 hover:text-white hover:bg-purple-500/20 rounded-lg transition-all duration-200"
-              >
-                {link.name}
-              </a>
-            ))}
+            <button
+              type="button"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="rounded-full p-2 text-ink-muted transition-colors duration-200 hover:bg-paper-alt hover:text-ink"
+            >
+              {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen((open) => !open)}
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
+              className="rounded-full p-2 text-ink-muted transition-colors duration-200 hover:bg-paper-alt hover:text-ink md:hidden"
+            >
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
-        </div>
-      )}
-    </nav>
+        </nav>
+
+        {isOpen && (
+          <div
+            className="mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-rule/70 bg-surface/95 p-2 backdrop-blur-xl md:hidden"
+            style={{ boxShadow: 'var(--shadow-card)' }}
+          >
+            <ul>
+              {sections.map((section) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    onClick={(event) => go(event, section.id)}
+                    className="flex items-baseline gap-3 rounded-2xl px-4 py-3 text-ink-muted transition-colors hover:bg-paper-alt hover:text-ink"
+                  >
+                    <span className="font-mono text-[0.62rem] text-accent">{section.number}</span>
+                    {section.nav}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 flex items-center justify-center gap-1.5 rounded-2xl bg-accent px-4 py-3 text-sm font-medium text-on-accent"
+            >
+              Resume
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+      </header>
+    </>
   );
 };
 
 export default Navbar;
-

@@ -1,45 +1,37 @@
-import React, { useEffect } from "react";
-import "./App.css";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Resume from "./components/Resume";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import { Toaster } from "./components/ui/toaster";
-import { Analytics } from "@vercel/analytics/react";
-import { track } from "@vercel/analytics";
+import React from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Work from './components/Work';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Method from './components/Method';
+import Wins from './components/Wins';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import ScrollProgress from './components/ScrollProgress';
+import useReveal from './hooks/useReveal';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
-  useEffect(() => {
-    // Set dark mode by default
-    document.documentElement.classList.add('dark');
-
-    // Track each app visit so traffic appears in analytics events.
-    track("site_visit", {
-      path: window.location.pathname,
-      referrer: document.referrer || "direct",
-    });
-  }, []);
+  useReveal();
 
   return (
-    <div className="App min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-paper">
       <Navbar />
       <main>
         <Hero />
+        <Work />
+        <Experience />
         <Skills />
-        <Projects />
-        <Resume />
+        <Method />
+        <Wins />
         <Contact />
       </main>
       <Footer />
-      <Toaster />
+      <ScrollProgress />
       <Analytics />
     </div>
   );
 }
 
 export default App;
-
-
