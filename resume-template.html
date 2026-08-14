@@ -4,400 +4,270 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Lakshya Mittal - Resume</title>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  :root {
+    --ink: #000;
+    --link: #1a1aae;
+    --rule: #000;
+    --base: 9.3pt;
+  }
+
   body {
-    background: #e8e8e8;
-    font-family: 'Lato', sans-serif;
-    color: #333;
-    padding: 24px 14px;
-    min-height: 100vh;
+    background: #b6b6b6;
+    font-family: "Computer Modern Serif", "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", Times, serif;
+    color: var(--ink);
+    padding: 26px 12px;
     display: flex;
     justify-content: center;
     align-items: flex-start;
   }
 
-  .page-wrapper {
-    background: #e8e8e8;
-    width: 100%;
-    max-width: 760px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .resume-card {
+  .page {
     background: #fff;
     width: 100%;
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
+    max-width: 794px;          /* A4 width at 96dpi */
+    padding: 30px 40px 34px;
+    box-shadow: 0 2px 22px rgba(0, 0, 0, 0.25);
+    font-size: var(--base);
+    line-height: 1.31;
   }
 
-  .header {
-    padding: 22px 28px 18px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    border-bottom: 1px solid #e0e0e0;
-  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
 
-  .profile-pic {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #ddd;
-    background: #c8d8e8;
-    display: block;
-    flex-shrink: 0;
-  }
-
-  .header-info { flex: 1; min-width: 0; }
-
-  .header-name {
-    font-family: 'Raleway', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: #222;
-    letter-spacing: 0.5px;
-    line-height: 1.2;
-  }
-
-  .header-role {
-    font-size: 12.5px;
-    color: #777;
-    font-weight: 400;
-    margin-top: 2px;
-    margin-bottom: 8px;
-  }
-
-  .header-contacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px 12px;
-    font-size: 11px;
-    color: #555;
-    align-items: center;
-  }
-
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    white-space: nowrap;
-  }
-
-  .contact-item a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .contact-item a:hover {
-    text-decoration: underline;
-  }
-
-  .contact-item svg { flex-shrink: 0; opacity: 0.6; }
-
-  .section-header {
-    background: #efefef;
-    padding: 8px 28px;
+  /* ---------- header ---------- */
+  .name {
     text-align: center;
-  }
-
-  .section-header h2 {
-    font-family: 'Raleway', sans-serif;
-    font-size: 11px;
+    font-size: 23pt;
     font-weight: 700;
-    letter-spacing: 2.4px;
-    text-transform: uppercase;
-    color: #444;
+    letter-spacing: 0.4px;
+    line-height: 1.1;
   }
 
-  .section-body { padding: 13px 28px 11px; }
-
-  .about-text {
-    font-size: 11.4px;
-    line-height: 1.56;
-    color: #555;
+  .contact {
+    text-align: center;
+    font-size: 9.2pt;
+    margin-top: 4px;
+    color: var(--link);
   }
 
-  .timeline-item {
+  .contact .sep { color: #555; padding: 0 2px; }
+
+  /* ---------- sections ---------- */
+  .section { margin-top: 7px; }
+
+  .section h2 {
+    font-size: 10.8pt;
+    font-weight: 400;
+    font-variant: small-caps;
+    letter-spacing: 0.4px;
+    line-height: 1.2;
+    padding-bottom: 1px;
+    border-bottom: 1.1px solid var(--rule);
+    margin-bottom: 4px;
+  }
+
+  .entry { margin-bottom: 5px; page-break-inside: avoid; }
+  .entry:last-child { margin-bottom: 2px; }
+
+  .row {
     display: flex;
-    gap: 16px;
-    margin-bottom: 11px;
-    page-break-inside: avoid;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
   }
 
-  .timeline-item:last-child { margin-bottom: 0; }
+  .row .left { min-width: 0; }
+  .row .right { flex-shrink: 0; white-space: nowrap; }
 
-  .timeline-year {
-    flex-shrink: 0;
-    width: 118px;
-    font-size: 11px;
-    color: #888;
-    padding-top: 1px;
-    text-align: right;
-    line-height: 1.45;
-    white-space: nowrap;
+  .org { font-weight: 700; font-size: 10.1pt; }
+  .place { font-size: 9.7pt; }
+  .role { font-style: italic; font-size: 9.3pt; }
+  .date { font-style: italic; font-size: 9.3pt; }
+
+  .proj-title { font-weight: 700; font-size: 10.1pt; }
+  .proj-meta { font-style: italic; font-size: 9.1pt; }
+  .thin { color: #444; padding: 0 3px; }
+
+  /* ---------- bullets ---------- */
+  ul { list-style: none; margin: 1px 0 0 12px; }
+
+  li {
+    position: relative;
+    padding-left: 11px;
+    margin-bottom: 1px;
+    text-align: justify;
+    font-size: 9.2pt;
+    line-height: 1.33;
   }
 
-  .timeline-content {
-    flex: 1;
-    border-left: 1px solid #ddd;
-    padding-left: 12px;
-    min-width: 0;
+  li::before {
+    content: "\2013";           /* en dash, LaTeX itemize look */
+    position: absolute;
+    left: 0;
+    top: 0;
   }
 
-  .timeline-institution {
-    font-size: 11px;
-    font-weight: 700;
-    color: #444;
-    text-transform: uppercase;
-    letter-spacing: 0.35px;
-    margin-bottom: 3px;
-    line-height: 1.42;
-  }
+  .skill-line { margin-bottom: 2px; font-size: 9.2pt; line-height: 1.33; }
+  .skill-line b { font-weight: 700; }
 
-  .timeline-desc {
-    font-size: 11px;
-    color: #666;
-    line-height: 1.5;
-  }
-
-  .projects-list { display: flex; flex-direction: column; gap: 8px; }
-
-  .project-item { display: flex; gap: 16px; page-break-inside: avoid; }
-
-  .project-name-col {
-    flex-shrink: 0;
-    width: 88px;
-    font-size: 11px;
-    color: #888;
-    padding-top: 1px;
-    text-align: right;
-    line-height: 1.45;
-  }
-
-  .project-content {
-    flex: 1;
-    border-left: 1px solid #ddd;
-    padding-left: 12px;
-    min-width: 0;
-  }
-
-  .project-title {
-    font-size: 11px;
-    font-weight: 700;
-    color: #444;
-    text-transform: uppercase;
-    letter-spacing: 0.35px;
-    margin-bottom: 2px;
-    line-height: 1.42;
-  }
-
-  .project-desc {
-    font-size: 10.9px;
-    color: #666;
-    line-height: 1.46;
-  }
-
-  .project-links {
-    font-size: 10.7px;
-    color: #555;
-    margin-top: 2px;
-  }
-
-  .project-links a {
-    color: #555;
-    text-decoration: none;
-  }
-
-  .project-links a:hover { text-decoration: underline; }
-
-  .project-stack {
-    font-size: 10.5px;
-    color: #8a8a8a;
-    margin-top: 2px;
-    font-style: italic;
-    line-height: 1.4;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px 8px;
-  }
-
-  .skill-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-    font-size: 11px;
-    color: #555;
-    padding: 1px 0;
-    line-height: 1.35;
-  }
-
-  .skill-bullet {
-    width: 5px;
-    height: 5px;
-    background: #888;
-    border-radius: 50%;
-    margin-top: 5px;
-    flex-shrink: 0;
-  }
+  .plain { font-size: 9.5pt; line-height: 1.36; margin-top: 1px; }
 
   @media print {
-    @page { size: A4; margin: 8mm; }
-    body { background: #fff; padding: 0; }
-    .resume-card { box-shadow: none; border-radius: 0; }
+    @page { size: A4; margin: 11mm 12mm; }
+    body { background: #fff; padding: 0; display: block; }
+    .page { box-shadow: none; max-width: none; width: auto; padding: 0; }
+    a { color: var(--link); }
   }
 </style>
 </head>
 <body>
-<div class="page-wrapper">
-  <div class="resume-card">
+<div class="page">
 
-    <div class="header">
-      <img class="profile-pic" src="./profile_pic.jpeg" alt="Lakshya Mittal" />
-      <div class="header-info">
-        <div class="header-name">Lakshya Mittal</div>
-        <div class="header-role">Full-Stack Developer Intern @ Ascure | LFX'26 Mentee @ Magma Core | GSSoC'26 Contributor | CSE @ LNMIIT</div>
-        <div class="header-contacts">
-          <div class="contact-item">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-            <a href="tel:+919461504250">+91 9461504250</a>
-          </div>
-          <div class="contact-item">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:lakshyamittal583@gmail.com">lakshyamittal583@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Jaipur, Rajasthan, India
-          </div>
-          <div class="contact-item">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/lakshya-mittal-369120327/" target="_blank" rel="noopener noreferrer">linkedin.com/in/lakshya-mittal-369120327</a>
-          </div>
-          <div class="contact-item">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-            <a href="https://github.com/lxyaverse" target="_blank" rel="noopener noreferrer">github.com/lxyaverse</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><h2>About Me</h2></div>
-      <div class="section-body">
-        <p class="about-text">Full-Stack Developer and AI/Cloud enthusiast who completed a Full-Stack Developer internship at Ascure Technologies and was selected as an LFX 2026 Mentee at Magma Core (Linux Foundation). GSSoC '26 open-source contributor. Experienced building production-grade web applications with Next.js, React, TypeScript, Firebase, and PostgreSQL. Interested in cloud-native systems, AI integration, and scalable Full-Stack engineering.</p>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><h2>Education</h2></div>
-      <div class="section-body">
-        <div class="timeline-item">
-          <div class="timeline-year">2024 - 2028</div>
-          <div class="timeline-content">
-            <div class="timeline-institution">The LNM Institute Of Information Technology | B.Tech - Computer Science &amp; Engineering</div>
-            <div class="timeline-desc">Studied core software engineering, algorithms, and data structures while building Full-Stack and AI-powered projects.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><h2>Work Experience</h2></div>
-      <div class="section-body">
-        <div class="timeline-item">
-          <div class="timeline-year">Jun 2026 - Jul 2026</div>
-          <div class="timeline-content">
-            <div class="timeline-institution">Ascure Technologies | Full-Stack Developer Intern</div>
-            <div class="timeline-desc">Built production-grade features using Next.js, React, TypeScript, and Firebase. Implemented authentication flows, REST APIs, and Full-Stack modules.</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">Jun 2026 - Jul 2026</div>
-          <div class="timeline-content">
-            <div class="timeline-institution">Magma Core — Linux Foundation | LFX 2026 Mentee</div>
-            <div class="timeline-desc">Selected for LFX Mentorship program contributing to cloud-native telecom infrastructure using Kubernetes, Docker, Wireshark, and networking layers.</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">May 2026 - Jul 2026</div>
-          <div class="timeline-content">
-            <div class="timeline-institution">GirlScript Summer of Code 2026 | Open Source Contributor</div>
-            <div class="timeline-desc">Contributing bug fixes, documentation improvements, and feature developments across diverse repositories. Earned the official GSSoC 2026 Contributor acceptance badge.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><h2>Projects</h2></div>
-      <div class="section-body">
-        <div class="projects-list">
-          <div class="project-item">
-            <div class="project-name-col">Bridgr</div>
-            <div class="project-content">
-              <div class="project-title">Bridgr - AI Freelance Marketplace</div>
-              <div class="project-desc">AI freelance marketplace connecting startups with early-career devs using transparent matching, AI project planning, NVIDIA NIM, Stripe, and AWS.</div>
-              <div class="project-links"><a href="https://github.com/lxyaverse/bridgr-marketplace" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://bridgr-marketplace.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
-              <div class="project-stack">Next.js 16, React 19, TypeScript, PostgreSQL, NVIDIA NIM, Stripe, AWS</div>
-            </div>
-          </div>
-          <div class="project-item">
-            <div class="project-name-col">KleosAI</div>
-            <div class="project-content">
-              <div class="project-title">KleosAI - AI Financial Companion</div>
-              <div class="project-desc">Student spending assistant with smart purchase validation, goal tracking, transaction visualization, and behavioral insights.</div>
-              <div class="project-links"><a href="https://github.com/lxyaverse/Kleos-AI" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://kleosai-delta.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
-              <div class="project-stack">Next.js, React, Node.js, Firebase, AI-assisted analysis</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><h2>Skills</h2></div>
-      <div class="section-body">
-        <div class="skills-grid">
-          <div class="skill-item"><div class="skill-bullet"></div>React 19 / Next.js 16</div>
-          <div class="skill-item"><div class="skill-bullet"></div>TypeScript / JavaScript</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Python / SQL</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Node.js / Express.js</div>
-          <div class="skill-item"><div class="skill-bullet"></div>PostgreSQL / Amazon Aurora</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Tailwind CSS v4</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Kubernetes / Docker</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Wireshark / Networking</div>
-          <div class="skill-item"><div class="skill-bullet"></div>AWS Cloud</div>
-          <div class="skill-item"><div class="skill-bullet"></div>NVIDIA NIM / AI Integration</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Firebase / MongoDB</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Stripe Escrow</div>
-          <div class="skill-item"><div class="skill-bullet"></div>REST APIs / Git</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><h2>Certifications</h2></div>
-      <div class="section-body" style="padding-top: 8px; padding-bottom: 8px;">
-        <div class="skills-grid" style="grid-template-columns: 1fr 1fr;">
-          <div class="skill-item"><div class="skill-bullet"></div>OCI AI Foundations Associate (Issued 2025)</div>
-          <div class="skill-item"><div class="skill-bullet"></div>JPMorgan Software Engineering Simulation (2025)</div>
-          <div class="skill-item"><div class="skill-bullet"></div>OCI AI Foundations Associate (Issued Jun 2026)</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Deloitte Australia - Data Analytics Job Simulation (Forage, Issued Jul 2026)</div>
-          <div class="skill-item"><div class="skill-bullet"></div>Goldman Sachs Operations Simulation (2025)</div>
-        </div>
-      </div>
-    </div>
-
+  <div class="name">Lakshya Mittal</div>
+  <div class="contact">
+    <a href="tel:+919461504250">+91 9461504250</a><span class="sep">|</span><a href="mailto:lakshyamittal583@gmail.com">lakshyamittal583@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/lakshya-mittal-369120327/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="sep">|</span><a href="https://github.com/lxyaverse" target="_blank" rel="noopener noreferrer">GitHub</a><span class="sep">|</span><span style="color:#333">Jaipur, India</span>
   </div>
+
+  <!-- ================= EDUCATION ================= -->
+  <div class="section">
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left org">The LNM Institute of Information Technology</div>
+        <div class="right place">Jaipur, India</div>
+      </div>
+      <div class="row">
+        <div class="left role">Bachelor of Technology, B.Tech in Computer Science and Engineering</div>
+        <div class="right date">Expected May 2028</div>
+      </div>
+      <ul>
+        <li>Relevant Coursework: Object Oriented Programming (OOPS), Database Management Systems (DBMS), Discrete
+          Mathematics (DISMAT), Data Structures and Algorithms (DSA), Design and Analysis of Algorithms (DAA),
+          Operating Systems (OS), Computer Networks (CN).</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left org">Board of Secondary Education, Rajasthan (RBSE)</div>
+        <div class="right place">Rajasthan, India</div>
+      </div>
+      <div class="row">
+        <div class="left role">Senior Secondary, Class XII (Science)</div>
+        <div class="right date">Percentage: <b>94%</b></div>
+      </div>
+      <ul>
+        <li>JEE Main: <b>98.2</b> percentile.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <div class="section">
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left"><span class="org">Ascure Technologies</span><span class="thin">|</span><span class="proj-meta">Full-Stack Developer Intern</span></div>
+        <div class="right date">Jun 2026 - Jul 2026</div>
+      </div>
+      <ul>
+        <li>Built production-grade features using Next.js, React, TypeScript, and Firebase, shipped to real users.</li>
+        <li>Implemented authentication flows, REST APIs, and reusable Full-Stack modules across the product.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left"><span class="org">Magma Core, Linux Foundation</span><span class="thin">|</span><span class="proj-meta">LFX 2026 Mentee</span></div>
+        <div class="right date">Jun 2026 - Jul 2026</div>
+      </div>
+      <ul>
+        <li>Selected for the Linux Foundation Mentorship (LFX) program contributing to cloud-native telecom infrastructure.</li>
+        <li>Worked across Kubernetes, Docker, Wireshark, and networking layers; contributed documentation, debugging,
+          and open-source collaboration.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left"><span class="org">GirlScript Summer of Code 2026</span><span class="thin">|</span><span class="proj-meta">Open Source Contributor</span></div>
+        <div class="right date">May 2026 - Jul 2026</div>
+      </div>
+      <ul>
+        <li>Contributed bug fixes, documentation improvements, and feature development across open-source repositories.</li>
+        <li>Participated in code reviews and community collaboration; earned the official GSSoC 2026 Contributor badge.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= PROJECTS ================= -->
+  <div class="section">
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left">
+          <span class="proj-title">Bridgr, AI-Powered Freelance Marketplace</span><span class="thin">|</span><span class="proj-meta">Next.js, React, TypeScript, PostgreSQL</span><span class="thin">|</span><span class="proj-meta">(<a href="https://github.com/lxyaverse/bridgr-marketplace" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://bridgr-marketplace.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a>)</span>
+        </div>
+        <div class="right date">2026</div>
+      </div>
+      <ul>
+        <li>Built an AI-powered freelance marketplace connecting startups with verified early-career developers.</li>
+        <li>Implemented transparent skill matching and AI-assisted project planning using NVIDIA NIM.</li>
+        <li>Integrated Stripe escrow payments and Amazon Aurora PostgreSQL on AWS for secure, scalable transactions.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left">
+          <span class="proj-title">KleosAI, Intelligent Financial Companion</span><span class="thin">|</span><span class="proj-meta">Next.js, React, Node.js, Firebase</span><span class="thin">|</span><span class="proj-meta">(<a href="https://github.com/lxyaverse/Kleos-AI" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://kleosai-delta.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a>)</span>
+        </div>
+        <div class="right date">2026</div>
+      </div>
+      <ul>
+        <li>Built an AI-powered financial companion focused on student spending decisions.</li>
+        <li>Implemented smart purchase validation to evaluate spending viability before purchase, plus goal tracking
+          and transaction visualization for actionable insights.</li>
+        <li>Added a behavioral insight layer to explain spending patterns, with fast onboarding via transaction JSON upload.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= HONORS ================= -->
+  <div class="section">
+    <h2>Honors, Achievements and Certifications</h2>
+    <div class="entry">
+      <ul>
+        <li><b>LFX 2026 Mentee</b>, Linux Foundation: selected for the Magma Core cloud-native telecom project.</li>
+        <li><b>GSSoC 2026 Contributor</b>, GirlScript Summer of Code: official contributor acceptance badge.</li>
+        <li><b>JEE Main: 98.2 percentile</b>; RBSE Class XII: 94%.</li>
+        <li><b>Certifications:</b> Oracle Cloud Infrastructure (OCI) AI Foundations Associate, Oracle (2025, reissued
+          Jun 2026); Data Analytics Job Simulation, Deloitte Australia via Forage (Jul 2026); Software Engineering and
+          Investment Banking Job Simulations, JPMorgan Chase (2025); Operations Job Simulation, Goldman Sachs (2025).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= SKILLS ================= -->
+  <div class="section">
+    <h2>Technical Skills</h2>
+    <div class="entry">
+      <div class="skill-line"><b>Programming Languages:</b> JavaScript, TypeScript, Python, SQL, HTML5, CSS3.</div>
+      <div class="skill-line"><b>Frontend Development:</b> React 19, Next.js 16 (App Router), Tailwind CSS v4, Framer Motion, Responsive and Adaptive UI Design, SPA Development, REST API Integration.</div>
+      <div class="skill-line"><b>Backend &amp; Databases:</b> Node.js, Express.js, FastAPI, REST APIs, PostgreSQL, Amazon Aurora, MongoDB, Firebase, Backend Authorization, Access Control.</div>
+      <div class="skill-line"><b>Cloud, AI &amp; DevOps:</b> AWS, Kubernetes, Docker, GitHub Actions, NVIDIA NIM, AI Integration, Stripe Escrow.</div>
+      <div class="skill-line"><b>Tools &amp; Platforms:</b> Git, GitHub, Vercel, Hugo, Wireshark, Chrome DevTools, SEO.</div>
+      <div class="skill-line"><b>Other:</b> Data Structures and Algorithms, Object-Oriented Design, Database Management, Computer Networks, Operating Systems, Cloud-Native Systems.</div>
+    </div>
+  </div>
+
 </div>
 </body>
 </html>

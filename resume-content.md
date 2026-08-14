@@ -61,9 +61,17 @@ Live: https://kleosai-delta.vercel.app/
 
 ### Bachelor of Technology (Computer Science and Engineering)
 **The LNM Institute of Information Technology**, Jaipur, Rajasthan  
-2024 - 2028
+2024 - Expected May 2028
+- Relevant Coursework: Object Oriented Programming (OOPS), Database Management Systems (DBMS), Discrete Mathematics (DISMAT), Data Structures and Algorithms (DSA), Design and Analysis of Algorithms (DAA), Operating Systems (OS), Computer Networks (CN).
+
+### Senior Secondary, Class XII (Science)
+**Board of Secondary Education, Rajasthan (RBSE)**, Rajasthan, India
+- Percentage: 94%
+- JEE Main: 98.2 percentile
 
 ## Certifications & Achievements
+- JEE Main: 98.2 percentile
+- RBSE Class XII: 94%
 - LFX 2026 Mentee (Linux Foundation)
 - GSSoC 2026 Contributor (GirlScript Summer of Code)
 - Oracle Cloud Infrastructure (OCI) AI Foundations Associate - Issued 2025
