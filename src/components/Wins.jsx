@@ -15,10 +15,11 @@ const Wins = () => {
         />
 
         <ul className="mt-14 sm:mt-16">
-          {wins.map((win) => (
+          {wins.map((win, i) => (
             <li
               key={win.id}
               className="reveal grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-rule py-5 sm:grid-cols-[9rem_1fr_auto] sm:py-6"
+              style={{ '--reveal-delay': `${Math.min(i, 5) * 60}ms`, '--reveal-lift': '12px' }}
             >
               <span className="label order-2 sm:order-none sm:pt-1">{win.kind}</span>
 

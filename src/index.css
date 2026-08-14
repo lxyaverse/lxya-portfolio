@@ -127,6 +127,16 @@
     box-shadow: var(--shadow-card);
   }
 
+  /* One cell of the work bento grid */
+  .tile {
+    @apply flex flex-col rounded-2xl border border-rule/70 bg-surface p-5 sm:p-6;
+    box-shadow: var(--shadow-card);
+  }
+
+  .tile-label {
+    @apply font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-faint;
+  }
+
   /* Oversized ghost word sitting behind a section heading */
   .watermark {
     @apply pointer-events-none absolute select-none font-display leading-[0.8] tracking-tight;
@@ -156,15 +166,26 @@
    Motion
    ============================================================ */
 @layer utilities {
+  /* Scroll reveal.
+     Anything that needs its own resting transform (a card tilt, say) sets
+     --reveal-tilt rather than an inline `transform`: an inline transform
+     outranks this rule and silently cancels the animation. */
   .reveal {
+    --reveal-tilt: 0deg;
+    --reveal-lift: 18px;
+    --reveal-scale: 1;
+
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(var(--reveal-lift)) scale(var(--reveal-scale)) rotate(var(--reveal-tilt));
     transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
   }
 
   .reveal.is-visible {
     opacity: 1;
-    transform: none;
+    /* the tilt is a resting state, so it outlives the transition */
+    transform: translateY(0) scale(1) rotate(var(--reveal-tilt));
   }
 }
 
@@ -183,6 +204,7 @@
 
   .reveal {
     opacity: 1;
-    transform: none;
+    transform: rotate(var(--reveal-tilt));
+    transition-delay: 0ms;
   }
 }

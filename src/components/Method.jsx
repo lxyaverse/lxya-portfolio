@@ -19,7 +19,12 @@ const Method = () => {
             <article
               key={item.id}
               className="reveal card-paper flex flex-col p-7 sm:p-8"
-              style={{ transform: `rotate(${(i % 3) - 1 ? ((i % 3) - 1) * 0.45 : 0}deg)` }}
+              style={{
+                '--reveal-tilt': `${((i % 3) - 1) * 0.45}deg`,
+                '--reveal-scale': '0.985',
+                '--reveal-lift': '16px',
+                '--reveal-delay': `${(i % 3) * 90}ms`
+              }}
             >
               <span className="font-display text-4xl leading-none text-ink-faint/60">{item.index}</span>
 

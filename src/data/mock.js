@@ -31,6 +31,14 @@ export const heroProof = [
   { label: 'CSE 2028', detail: 'LNMIIT Jaipur' }
 ];
 
+// Notes on the newer fields, all consumed by components/Work.jsx:
+//   duration     optional, renders after the year as "2026 · 3 months". Left blank
+//                until you fill in the real build time.
+//   metricLabel  small caps label above the big stat.
+//   metricValue  the stat itself. Keep it to two or three words so it holds the
+//                display face. Swap these for harder numbers when you have them.
+//   builtFor     one line, who the thing is actually for.
+//   tone         panel tint, must be a key of TONES in components/Work.jsx.
 export const projects = [
   {
     id: 1,
@@ -40,6 +48,11 @@ export const projects = [
     description:
       'A marketplace that connects startups with verified early-career developers. Skill matching is transparent rather than opaque, project planning is AI-assisted, and every payment moves through escrow instead of trust.',
     proof: 'Stripe escrow · Amazon Aurora on AWS',
+    metricLabel: 'Payment rail',
+    metricValue: 'Stripe escrow',
+    builtFor: 'Startups hiring early-career developers',
+    tone: 'indigo',
+    duration: '',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'PostgreSQL', 'NVIDIA NIM', 'Stripe', 'AWS'],
     githubUrl: 'https://github.com/lxyaverse/bridgr-marketplace',
     liveUrl: 'https://bridgr-marketplace.vercel.app/',
@@ -53,6 +66,11 @@ export const projects = [
     description:
       'A spending companion built for students. It validates a purchase before the money leaves, tracks goals, visualizes transactions, and explains the behaviour behind the numbers instead of only reporting them.',
     proof: 'Onboards from a single transaction JSON upload',
+    metricLabel: 'Onboarding',
+    metricValue: '1 upload',
+    builtFor: 'Students watching their own spending',
+    tone: 'moss',
+    duration: '',
     tags: ['Next.js', 'React', 'Node.js', 'Firebase', 'FinTech', 'AI'],
     githubUrl: 'https://github.com/lxyaverse/Kleos-AI',
     liveUrl: 'https://kleosai-delta.vercel.app/',

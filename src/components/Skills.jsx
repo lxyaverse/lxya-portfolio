@@ -15,8 +15,12 @@ const Skills = () => {
         />
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule/70 bg-rule/70 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group) => (
-            <div key={group.id} className="reveal bg-paper p-7 sm:p-8">
+          {skillGroups.map((group, i) => (
+            <div
+              key={group.id}
+              className="reveal bg-paper p-7 sm:p-8"
+              style={{ '--reveal-delay': `${(i % 3) * 80}ms` }}
+            >
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-[0.62rem] tracking-[0.16em] text-accent">
                   {String(group.id).padStart(2, '0')}
