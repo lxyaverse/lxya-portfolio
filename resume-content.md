@@ -39,23 +39,19 @@ May 2026 - Jul 2026
 - Earned the official GSSoC 2026 Contributor acceptance badge.
 ## Projects
 
-### Bridgr - AI-Powered Freelance Marketplace
-GitHub: https://github.com/lxyaverse/bridgr-marketplace  
-Live: https://bridgr-marketplace.vercel.app/  
-- Built an AI-powered freelance marketplace connecting startups with verified early-career developers.
-- Implemented transparent skill matching and AI-assisted project planning.
-- Integrated NVIDIA NIM, Stripe escrow payments, and Amazon Aurora PostgreSQL on AWS.
-- Stack: Next.js 16, React 19, TypeScript, PostgreSQL, NVIDIA NIM, Stripe, AWS.
+### Synapse AI - Adaptive Learning & Tutor Platform
+GitHub: https://github.com/lxyaverse/synapse-ai  
+- Built an AI-powered adaptive learning and knowledge intelligence platform that turns study materials into a citing tutor.
+- Implemented grounded RAG pipeline with grounding reliability scores.
+- Created interactive concept graph visualization and an adaptive quiz engine using Gemini API and FAISS.
+- Stack: Next.js, React, FastAPI, Python, FAISS, Gemini API, SQLite.
 
-### KleosAI - Intelligent Financial Companion
-GitHub: https://github.com/lxyaverse/Kleos-AI  
-Live: https://kleosai-delta.vercel.app/
-- Built an AI-powered financial companion focused on student spending decisions.
-- Implemented smart purchase validation to evaluate spending viability before purchase.
-- Created goal tracking and transaction visualization for actionable financial insights.
-- Added behavioral insight layer to explain spending patterns and habit trends.
-- Enabled fast onboarding with transaction JSON upload.
-- Stack: Next.js, React, Node.js, Firebase (auth), local DB, AI-assisted analysis.
+### AtlasHub - Interactive Labs & MCP Recommendation Server
+GitHub: https://github.com/lxyaverse/atlashub  
+- Developed an educational platform hosting over 200 interactive physics, biology, chemistry, and math HTML simulations.
+- Implemented an Express + Model Context Protocol (MCP) server for intelligent local lab search and recommendations.
+- Integrated multi-tab side-by-side viewer and Netlify Edge Functions for serverless endpoint access.
+- Stack: HTML5, CSS3, JavaScript, Node.js, Express, Model Context Protocol (MCP).
 
 ## Education
 
@@ -74,6 +70,7 @@ Live: https://kleosai-delta.vercel.app/
 - RBSE Class XII: 94%
 - LFX 2026 Mentee (Linux Foundation)
 - GSSoC 2026 Contributor (GirlScript Summer of Code)
+- Google AI Fundamentals (Issued Aug 2026, Credential ID: PH2X1AXPB7L3)
 - Oracle Cloud Infrastructure (OCI) AI Foundations Associate - Issued 2025
 - Oracle Cloud Infrastructure (OCI) AI Foundations Associate - Issued Jun 2026
 - Deloitte Australia - Data Analytics Job Simulation (Forage, Issued Jul 2026)
