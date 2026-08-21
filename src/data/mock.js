@@ -43,37 +43,37 @@ export const projects = [
   {
     id: 1,
     index: '01',
-    title: 'Bridgr',
-    subtitle: 'AI-powered freelance marketplace',
+    title: 'Synapse AI',
+    subtitle: 'Adaptive learning & tutor platform',
     description:
-      'A marketplace that connects startups with verified early-career developers. Skill matching is transparent rather than opaque, project planning is AI-assisted, and every payment moves through escrow instead of trust.',
-    proof: 'Stripe escrow · Amazon Aurora on AWS',
-    metricLabel: 'Payment rail',
-    metricValue: 'Stripe escrow',
-    builtFor: 'Startups hiring early-career developers',
-    tone: 'indigo',
+      'An AI-powered adaptive learning and knowledge intelligence platform that turns study materials into a citing tutor, builds relational concept graphs, and generates personalized study paths.',
+    proof: 'Grounded RAG with grounding reliability scores',
+    metricLabel: 'Grounding',
+    metricValue: 'Reliable citations',
+    builtFor: 'Students & professionals managing course material',
+    tone: 'moss',
     duration: '',
-    tags: ['Next.js 16', 'React 19', 'TypeScript', 'PostgreSQL', 'NVIDIA NIM', 'Stripe', 'AWS'],
-    githubUrl: 'https://github.com/lxyaverse/bridgr-marketplace',
-    liveUrl: 'https://bridgr-marketplace.vercel.app/',
+    tags: ['Next.js', 'React', 'FastAPI', 'Python', 'FAISS', 'Gemini API', 'SQLite'],
+    githubUrl: 'https://github.com/lxyaverse/synapse-ai',
+    liveUrl: '#',
     year: '2026'
   },
   {
     id: 2,
     index: '02',
-    title: 'KleosAI',
-    subtitle: 'Intelligent financial companion',
+    title: 'AtlasHub',
+    subtitle: 'Interactive labs & MCP recommendation server',
     description:
-      'A spending companion built for students. It validates a purchase before the money leaves, tracks goals, visualizes transactions, and explains the behaviour behind the numbers instead of only reporting them.',
-    proof: 'Onboards from a single transaction JSON upload',
-    metricLabel: 'Onboarding',
-    metricValue: '1 upload',
-    builtFor: 'Students watching their own spending',
-    tone: 'moss',
+      'An educational and productivity platform providing over 200 interactive science and math HTML simulations. Features an Express + Model Model Context Protocol (MCP) server for intelligent local search and recommendations.',
+    proof: 'Over 200 standalone HTML labs & simulations',
+    metricLabel: 'Content scale',
+    metricValue: '200+ active labs',
+    builtFor: 'Students, educators and AI agents',
+    tone: 'indigo',
     duration: '',
-    tags: ['Next.js', 'React', 'Node.js', 'Firebase', 'FinTech', 'AI'],
-    githubUrl: 'https://github.com/lxyaverse/Kleos-AI',
-    liveUrl: 'https://kleosai-delta.vercel.app/',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'Model Context Protocol'],
+    githubUrl: 'https://github.com/lxyaverse/atlashub',
+    liveUrl: '#',
     year: '2026'
   }
 ];
@@ -195,23 +195,23 @@ export const method = [
   {
     id: 3,
     index: '03',
-    title: 'Money paths get escrow, not optimism',
-    body: 'Bridgr moves payments between strangers. Stripe escrow and Aurora on AWS exist because a marketplace that only works when everyone behaves is not a marketplace.',
-    source: 'Bridgr'
+    title: 'Study copilots need grounding, not hallucinations',
+    body: 'Synapse AI operates on raw study documents. A RAG pipeline with grounding reliability scores means every answer is traceable back to a source chunk and page, not a model hallucination.',
+    source: 'Synapse AI'
   },
   {
     id: 4,
     index: '04',
-    title: 'AI should narrow a decision, not make it',
-    body: 'KleosAI validates a purchase and explains the pattern behind it. Bridgr matches on stated skills and shows its reasoning. The user still decides.',
-    source: 'KleosAI, Bridgr'
+    title: 'Recommendations should follow a map, not a guess',
+    body: 'AtlasHub hosts over 200 distinct educational simulations. An Express + Model Context Protocol (MCP) server indexes the local labs and matches requests to the precise math or physics concept needed.',
+    source: 'AtlasHub'
   },
   {
     id: 5,
     index: '05',
-    title: 'Onboarding is a feature',
-    body: 'KleosAI takes a transaction JSON upload and starts producing insight immediately, because a finance tool that needs an afternoon of setup never gets a second session.',
-    source: 'KleosAI'
+    title: 'Adapt difficulty to mastery, not age',
+    body: 'Synapse AI adaptively generates quiz questions whose difficulty responds to the student\'s mastery level, updating their learning path automatically after each graded attempt.',
+    source: 'Synapse AI'
   },
   {
     id: 6,
@@ -227,10 +227,11 @@ export const wins = [
   { id: 2, title: 'GSSoC 2026 Contributor', org: 'GirlScript Summer of Code', year: '2026', kind: 'Open source' },
   { id: 3, title: 'JEE Main, 98.2 percentile', org: 'National Testing Agency', year: '2024', kind: 'Academic' },
   { id: 4, title: 'Class XII, 94%', org: 'RBSE, Rajasthan', year: '2024', kind: 'Academic' },
-  { id: 5, title: 'OCI AI Foundations Associate', org: 'Oracle Cloud Infrastructure', year: '2025, 2026', kind: 'Certification' },
-  { id: 6, title: 'Data Analytics Job Simulation', org: 'Deloitte Australia via Forage', year: '2026', kind: 'Certification' },
-  { id: 7, title: 'Software Engineering Simulation', org: 'JPMorgan Chase', year: '2025', kind: 'Certification' },
-  { id: 8, title: 'Operations Job Simulation', org: 'Goldman Sachs', year: '2025', kind: 'Certification' }
+  { id: 5, title: 'AI Fundamentals', org: 'Google', year: 'Aug 2026', kind: 'Certification' },
+  { id: 6, title: 'OCI AI Foundations Associate', org: 'Oracle Cloud Infrastructure', year: '2025, 2026', kind: 'Certification' },
+  { id: 7, title: 'Data Analytics Job Simulation', org: 'Deloitte Australia via Forage', year: '2026', kind: 'Certification' },
+  { id: 8, title: 'Software Engineering Simulation', org: 'JPMorgan Chase', year: '2025', kind: 'Certification' },
+  { id: 9, title: 'Operations Job Simulation', org: 'Goldman Sachs', year: '2025', kind: 'Certification' }
 ];
 
 export const sections = [
