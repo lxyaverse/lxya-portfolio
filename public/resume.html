@@ -12,7 +12,7 @@
     --ink: #000;
     --link: #1a1aae;
     --rule: #000;
-    --base: 9.3pt;
+    --base: 7.7pt;
   }
 
   body {
@@ -29,10 +29,10 @@
     background: #fff;
     width: 100%;
     max-width: 794px;          /* A4 width at 96dpi */
-    padding: 30px 40px 34px;
+    padding: 10px 36px 12px;
     box-shadow: 0 2px 22px rgba(0, 0, 0, 0.25);
     font-size: var(--base);
-    line-height: 1.31;
+    line-height: 1.12;
   }
 
   a { color: var(--link); text-decoration: none; }
@@ -41,67 +41,67 @@
   /* ---------- header ---------- */
   .name {
     text-align: center;
-    font-size: 23pt;
+    font-size: 20pt;
     font-weight: 700;
     letter-spacing: 0.4px;
-    line-height: 1.1;
+    line-height: 1.05;
   }
 
   .contact {
     text-align: center;
-    font-size: 9.2pt;
-    margin-top: 4px;
+    font-size: 9pt;
+    margin-top: 2px;
     color: var(--link);
   }
 
   .contact .sep { color: #555; padding: 0 2px; }
 
   /* ---------- sections ---------- */
-  .section { margin-top: 7px; }
+  .section { margin-top: 3px; }
 
   .section h2 {
-    font-size: 10.8pt;
+    font-size: 9.8pt;
     font-weight: 400;
     font-variant: small-caps;
     letter-spacing: 0.4px;
-    line-height: 1.2;
-    padding-bottom: 1px;
+    line-height: 1.1;
+    padding-bottom: 0;
     border-bottom: 1.1px solid var(--rule);
-    margin-bottom: 4px;
+    margin-bottom: 1px;
   }
 
-  .entry { margin-bottom: 5px; page-break-inside: avoid; }
-  .entry:last-child { margin-bottom: 2px; }
+  .entry { margin-bottom: 1px; page-break-inside: avoid; }
+  .entry:last-child { margin-bottom: 0; }
 
   .row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 14px;
+    gap: 10px;
   }
 
   .row .left { min-width: 0; }
   .row .right { flex-shrink: 0; white-space: nowrap; }
 
-  .org { font-weight: 700; font-size: 10.1pt; }
-  .place { font-size: 9.7pt; }
-  .role { font-style: italic; font-size: 9.3pt; }
-  .date { font-style: italic; font-size: 9.3pt; }
+  .org { font-weight: 700; font-size: 9.4pt; }
+  .place { font-size: 9pt; }
+  .role { font-style: italic; font-size: 8.8pt; }
+  .date { font-style: italic; font-size: 8.8pt; }
 
-  .proj-title { font-weight: 700; font-size: 10.1pt; }
-  .proj-meta { font-style: italic; font-size: 9.1pt; }
+  .proj-title { font-weight: 700; font-size: 9.4pt; }
+  .proj-meta { font-style: italic; font-size: 8.6pt; }
   .thin { color: #444; padding: 0 3px; }
 
   /* ---------- bullets ---------- */
-  ul { list-style: none; margin: 1px 0 0 12px; }
+  ul { list-style: none; margin: 0 0 0 12px; }
 
   li {
     position: relative;
     padding-left: 11px;
-    margin-bottom: 1px;
+    margin-bottom: 0;
     text-align: justify;
-    font-size: 9.2pt;
-    line-height: 1.33;
+    font-size: 8.3pt;
+    line-height: 1.12;
   }
 
   li::before {
@@ -111,13 +111,13 @@
     top: 0;
   }
 
-  .skill-line { margin-bottom: 2px; font-size: 9.2pt; line-height: 1.33; }
+  .skill-line { margin-bottom: 1px; font-size: 8.3pt; line-height: 1.14; }
   .skill-line b { font-weight: 700; }
 
   .plain { font-size: 9.5pt; line-height: 1.36; margin-top: 1px; }
 
   @media print {
-    @page { size: A4; margin: 11mm 12mm; }
+    @page { size: A4; margin: 6mm 11mm; }
     body { background: #fff; padding: 0; display: block; }
     .page { box-shadow: none; max-width: none; width: auto; padding: 0; }
     a { color: var(--link); }
@@ -146,9 +146,7 @@
         <div class="right date">Expected May 2028</div>
       </div>
       <ul>
-        <li>Relevant Coursework: Object Oriented Programming (OOPS), Database Management Systems (DBMS), Discrete
-          Mathematics (DISMAT), Data Structures and Algorithms (DSA), Design and Analysis of Algorithms (DAA),
-          Operating Systems (OS), Computer Networks (CN).</li>
+        <li>Relevant Coursework: OOPS, DBMS, Discrete Mathematics, Data Structures &amp; Algorithms, Design and Analysis of Algorithms, Operating Systems, Computer Networks.</li>
       </ul>
     </div>
 
@@ -218,9 +216,8 @@
         <div class="right date">2026</div>
       </div>
       <ul>
-        <li>Built an AI-powered adaptive learning and knowledge intelligence platform that turns study materials into a citing tutor.</li>
-        <li>Implemented a grounded RAG pipeline with grounding reliability scores and an adaptive quiz engine using the Gemini API and FAISS.</li>
-        <li>Created an interactive concept graph visualization for exploring connections across study material topics.</li>
+        <li>Built an AI-powered adaptive learning platform turning study materials into a citing tutor with a grounded RAG pipeline.</li>
+        <li>Implemented an adaptive quiz engine and concept graph using the Gemini API and FAISS.</li>
       </ul>
     </div>
 
@@ -233,8 +230,33 @@
       </div>
       <ul>
         <li>Developed an educational platform hosting 200+ interactive physics, biology, chemistry, and math HTML simulations.</li>
-        <li>Implemented an Express + Model Context Protocol (MCP) server for intelligent local lab search and recommendations.</li>
-        <li>Integrated a multi-tab side-by-side viewer and Netlify Edge Functions for serverless endpoint access.</li>
+        <li>Implemented an Express + Model Context Protocol (MCP) server for intelligent local lab search and recommendations, with a multi-tab viewer.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left">
+          <span class="proj-title">WardWatch, AI-Triaged Civic Issue Reporting Plugin</span><span class="thin">|</span><span class="proj-meta">WordPress, PHP, MySQL, WP REST API, Gemini API</span><span class="thin">|</span><span class="proj-meta">(<a href="https://github.com/lxyaverse/wardwatch" target="_blank" rel="noopener noreferrer">GitHub</a>)</span>
+        </div>
+        <div class="right date">2026</div>
+      </div>
+      <ul>
+        <li>Built an installable WordPress plugin letting citizens report civic issues with a photo and geotag.</li>
+        <li>Used the Gemini API to auto-categorize and route reports via the WP REST API, with a public Leaflet.js status board.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div class="left">
+          <span class="proj-title">BedGrid, Real-Time Hospital Bed &amp; Emergency Resource Coordinator</span><span class="thin">|</span><span class="proj-meta">CodeIgniter 4, PHP, MySQL, WebSockets</span><span class="thin">|</span><span class="proj-meta">(<a href="https://github.com/lxyaverse/bedgrid" target="_blank" rel="noopener noreferrer">GitHub</a>)</span>
+        </div>
+        <div class="right date">2026</div>
+      </div>
+      <ul>
+        <li>Built a CodeIgniter 4 platform giving hospitals a shared, real-time view of bed, oxygen, and blood-bank capacity.</li>
+        <li>Implemented WebSocket-driven live sync and a REST API so ambulance dispatch can route patients to hospitals with capacity, on a Chart.js dashboard.</li>
       </ul>
     </div>
   </div>
@@ -248,9 +270,7 @@
         <li><b>GSSoC 2026 Contributor</b>, GirlScript Summer of Code: official contributor acceptance badge.</li>
         <li><b>Google AI Fundamentals</b>, Google: issued Aug 2026.</li>
         <li><b>JEE Main: 98.2 percentile</b>; RBSE Class XII: 94%.</li>
-        <li><b>Certifications:</b> Oracle Cloud Infrastructure (OCI) AI Foundations Associate, Oracle (2025, reissued
-          Jun 2026); Data Analytics Job Simulation, Deloitte Australia via Forage (Jul 2026); Software Engineering and
-          Investment Banking Job Simulations, JPMorgan Chase (2025); Operations Job Simulation, Goldman Sachs (2025).</li>
+        <li><b>Certifications:</b> OCI AI Foundations Associate, Oracle (2025-26); Data Analytics Job Simulation, Deloitte via Forage (2026); Software Engineering Simulation, JPMorgan Chase (2025); Operations Job Simulation, Goldman Sachs (2025).</li>
       </ul>
     </div>
   </div>
@@ -258,10 +278,10 @@
   <!-- ================= SKILLS ================= -->
   <div class="section">
     <h2>Technical Skills</h2>
-    <div class="entry">
+    <div class="entry" style="page-break-inside: auto;">
       <div class="skill-line"><b>Programming Languages:</b> JavaScript, TypeScript, Python, SQL, HTML5, CSS3.</div>
       <div class="skill-line"><b>Frontend Development:</b> React 19, Next.js 16 (App Router), Tailwind CSS v4, Framer Motion, Responsive and Adaptive UI Design, SPA Development, REST API Integration.</div>
-      <div class="skill-line"><b>Backend &amp; Databases:</b> Node.js, Express.js, FastAPI, REST APIs, PostgreSQL, Amazon Aurora, MongoDB, Firebase, Backend Authorization, Access Control.</div>
+      <div class="skill-line"><b>Backend &amp; Databases:</b> Node.js, Express.js, FastAPI, CodeIgniter, WordPress, REST APIs, PostgreSQL, Amazon Aurora, MongoDB, Firebase, Backend Authorization, Access Control.</div>
       <div class="skill-line"><b>Cloud, AI &amp; DevOps:</b> AWS, Kubernetes, Docker, GitHub Actions, NVIDIA NIM, AI Integration, Stripe Escrow.</div>
       <div class="skill-line"><b>Tools &amp; Platforms:</b> Git, GitHub, Vercel, Hugo, Wireshark, Chrome DevTools, SEO.</div>
       <div class="skill-line"><b>Other:</b> Data Structures and Algorithms, Object-Oriented Design, Database Management, Computer Networks, Operating Systems, Cloud-Native Systems.</div>
