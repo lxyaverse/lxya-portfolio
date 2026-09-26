@@ -264,6 +264,7 @@ export const wins = [
   { id: 3, title: 'JEE Main, 98.2 percentile', org: 'National Testing Agency', year: '2024', kind: 'Academic' },
   { id: 4, title: 'Class XII, 94%', org: 'RBSE, Rajasthan', year: '2024', kind: 'Academic' },
   { id: 5, title: 'AI Fundamentals', org: 'Google', year: 'Aug 2026', kind: 'Certification' },
+  { id: 10, title: 'Neural Networks and Deep Learning', org: 'DeepLearning.AI', year: 'Sep 2026', kind: 'Certification' },
   { id: 6, title: 'OCI AI Foundations Associate', org: 'Oracle Cloud Infrastructure', year: '2025, 2026', kind: 'Certification' },
   { id: 7, title: 'Data Analytics Job Simulation', org: 'Deloitte Australia via Forage', year: '2026', kind: 'Certification' },
   { id: 8, title: 'Software Engineering Simulation', org: 'JPMorgan Chase', year: '2025', kind: 'Certification' },
