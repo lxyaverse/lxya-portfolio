@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Github, Search } from 'lucide-react';
 import SectionHeader from './SectionHeader';
+import TiltCard from './ui/TiltCard';
 import { projects } from '../data/mock';
 
 /**
@@ -83,25 +84,27 @@ const Work = () => {
 
                   {/* bento: description spans both rows, stats and links fill the right */}
                   <div className="mt-6 grid gap-3 sm:gap-4 lg:grid-cols-12">
-                    <div
-                      className={`relative flex flex-col overflow-hidden rounded-2xl p-6 sm:p-7 lg:col-span-5 lg:row-span-2 ${tone.panel}`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-y-6 left-0 w-[3px] rounded-full ${tone.bar}`}
-                      />
-                      <Search className={`h-4 w-4 ${tone.mark}`} aria-hidden="true" />
-                      <p className="mt-5 font-display text-lg leading-relaxed text-ink sm:text-xl">
-                        {project.description}
-                      </p>
-
-                      {project.proof && (
-                        <p className="mt-8 pt-5 text-sm leading-relaxed text-ink-muted lg:mt-auto">
-                          <span className="label mr-2 text-ink-faint">Proof</span>
-                          {project.proof}
+                    <TiltCard className="lg:col-span-5 lg:row-span-2" max={4}>
+                      <div
+                        className={`relative flex h-full flex-col overflow-hidden rounded-2xl p-6 sm:p-7 ${tone.panel}`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-y-6 left-0 w-[3px] rounded-full ${tone.bar}`}
+                        />
+                        <Search className={`h-4 w-4 ${tone.mark}`} aria-hidden="true" />
+                        <p className="mt-5 font-display text-lg leading-relaxed text-ink sm:text-xl">
+                          {project.description}
                         </p>
-                      )}
-                    </div>
+
+                        {project.proof && (
+                          <p className="mt-8 pt-5 text-sm leading-relaxed text-ink-muted lg:mt-auto">
+                            <span className="label mr-2 text-ink-faint">Proof</span>
+                            {project.proof}
+                          </p>
+                        )}
+                      </div>
+                    </TiltCard>
 
                     <div className="tile lg:col-span-4">
                       <span className="tile-label">{project.metricLabel}</span>
