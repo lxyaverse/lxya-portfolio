@@ -93,24 +93,6 @@ export const projects = [
     githubUrl: 'https://github.com/lxyaverse/wardwatch',
     liveUrl: '#',
     year: '2026'
-  },
-  {
-    id: 4,
-    index: '04',
-    title: 'BedGrid',
-    subtitle: 'Real-time hospital bed & emergency resource coordinator',
-    description:
-      'A CodeIgniter 4 platform that gives hospitals a shared, real-time view of ICU/general bed availability, oxygen and blood-bank stock, so ambulances and disaster-response teams can route patients to the nearest hospital with capacity instead of calling around.',
-    proof: 'Multi-hospital dashboard with live capacity sync, built for a disaster-response hackathon track',
-    metricLabel: 'Hospitals synced',
-    metricValue: 'Live in one view',
-    builtFor: 'Hospital admins, ambulance dispatch and disaster-relief coordinators',
-    tone: 'indigo',
-    duration: '2026 · Hackathon build',
-    tags: ['CodeIgniter 4', 'PHP', 'MySQL', 'REST APIs', 'Bootstrap', 'Chart.js', 'WebSockets'],
-    githubUrl: 'https://github.com/lxyaverse/bedgrid',
-    liveUrl: '#',
-    year: '2026'
   }
 ];
 
@@ -193,7 +175,7 @@ export const skillGroups = [
   {
     id: 3,
     title: 'Backend & Data',
-    items: ['Node.js', 'Express.js', 'FastAPI', 'CodeIgniter', 'WordPress', 'REST APIs', 'PostgreSQL', 'Amazon Aurora', 'MongoDB', 'Firebase']
+    items: ['Node.js', 'Express.js', 'FastAPI', 'WordPress', 'REST APIs', 'PostgreSQL', 'Amazon Aurora', 'MongoDB', 'Firebase']
   },
   {
     id: 4,
