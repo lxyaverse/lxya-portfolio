@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Music, Pause, Volume2, VolumeX } from 'lucide-react';
 
-const SRC = `${process.env.PUBLIC_URL}/music/ambient.wav`;
+const SRC = `${process.env.PUBLIC_URL}/audio/background.mp3`;
 
 /**
  * Floating background-music toggle. Browsers refuse audible autoplay, so if the
