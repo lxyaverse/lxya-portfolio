@@ -6,12 +6,12 @@ const SRC = `${process.env.PUBLIC_URL}/audio/background.mp3`;
 /**
  * Floating background-music toggle. Browsers refuse audible autoplay, so if the
  * first attempt is blocked, playback starts on the visitor's first interaction.
- * Renders nothing visible until the track has actually loaded.
+ * The control is rendered immediately so it remains discoverable while the
+ * browser loads the track.
  */
 const MusicPlayer = () => {
   const audioRef = useRef(null);
   const controlsRef = useRef(null);
-  const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.35);
 
@@ -51,15 +51,12 @@ const MusicPlayer = () => {
         src={SRC}
         loop
         preload="auto"
-        onLoadedMetadata={() => setReady(true)}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
       <div
         ref={controlsRef}
-        className={`group fixed bottom-6 left-6 z-40 flex h-12 items-center rounded-full border border-rule bg-surface/90 px-[3px] backdrop-blur ${
-          ready ? '' : 'hidden'
-        }`}
+        className="group fixed bottom-6 left-6 z-40 flex h-12 items-center rounded-full border border-rule bg-surface/90 px-[3px] backdrop-blur"
         style={{ boxShadow: 'var(--shadow-card)' }}
       >
         <button
