@@ -1,7 +1,10 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
 import TiltCard from './ui/TiltCard';
+import SkillGlobe from './three/SkillGlobe';
 import { skillGroups } from '../data/mock';
+
+const globeItems = skillGroups.slice(0, 5).flatMap((group) => group.items);
 
 const Skills = () => {
   return (
@@ -15,7 +18,9 @@ const Skills = () => {
           intro="Listed without proficiency percentages, because a number I invented for myself proves nothing. Everything here appears in the projects and roles above."
         />
 
-        <div className="mt-14 grid gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
+        <SkillGlobe items={globeItems} />
+
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => (
             <div key={group.id} className="reveal" style={{ '--reveal-delay': `${(i % 3) * 80}ms` }}>
               <TiltCard className="h-full" max={9}>

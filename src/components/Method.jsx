@@ -1,11 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import SectionHeader from './SectionHeader';
+import { WireCube } from './three/Extras';
 import { method } from '../data/mock';
 
 const Method = () => {
+  const [flipped, setFlipped] = useState(null);
+
   return (
     <section id="method" className="relative overflow-hidden bg-paper-alt py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <WireCube className="right-[8%] top-24" size={110} />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
           number="04"
           label="Method"
@@ -16,24 +20,29 @@ const Method = () => {
 
         <div className="mt-14 grid gap-6 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
           {method.map((item, i) => (
-            <article
-              key={item.id}
-              className="reveal card-paper flex flex-col p-7 sm:p-8"
-              style={{
-                '--reveal-tilt': `${((i % 3) - 1) * 0.45}deg`,
-                '--reveal-scale': '0.985',
-                '--reveal-lift': '16px',
-                '--reveal-delay': `${(i % 3) * 90}ms`
-              }}
-            >
-              <span className="font-display text-4xl leading-none text-ink-faint/60">{item.index}</span>
+            <div key={item.id} className="reveal" style={{ '--reveal-delay': `${(i % 3) * 90}ms` }}>
+              <button
+                type="button"
+                className={`flip ${flipped === item.id ? 'flip-on' : ''}`}
+                onClick={() => setFlipped(flipped === item.id ? null : item.id)}
+                aria-pressed={flipped === item.id}
+              >
+                <span className="flip-inner">
+                  <span className="flip-face card-paper">
+                    <span className="font-display text-6xl leading-none text-accent">{item.index}</span>
+                    <span className="mt-auto block font-display text-[1.6rem] leading-[1.15] text-ink">
+                      {item.title}
+                    </span>
+                    <span className="label mt-5 block">Flip to read</span>
+                  </span>
 
-              <h3 className="mt-6 font-display text-[1.6rem] leading-[1.15] text-ink">{item.title}</h3>
-
-              <p className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-ink-muted">{item.body}</p>
-
-              <p className="label mt-7 border-t border-rule/70 pt-5">From {item.source}</p>
-            </article>
+                  <span className="flip-face flip-back card-paper">
+                    <span className="block text-[0.95rem] leading-relaxed text-ink-muted">{item.body}</span>
+                    <span className="label mt-auto block border-t border-rule/70 pt-5">From {item.source}</span>
+                  </span>
+                </span>
+              </button>
+            </div>
           ))}
         </div>
 
