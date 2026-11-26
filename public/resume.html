@@ -119,7 +119,9 @@
   @media print {
     @page { size: A4; margin: 6mm 11mm; }
     body { background: #fff; padding: 0; display: block; }
-    .page { box-shadow: none; max-width: none; width: auto; padding: 0; }
+    .page { box-shadow: none; max-width: none; width: auto; padding: 0; zoom: 1.14; }
+    .section { margin-top: 6px; }
+    .entry { margin-bottom: 3px; }
     a { color: var(--link); }
   }
 </style>
@@ -234,6 +236,18 @@
       </ul>
     </div>
 
+    <div class="entry">
+      <div class="row">
+        <div class="left">
+          <span class="proj-title">Kleos AI, Intelligent Financial Companion</span><span class="thin">|</span><span class="proj-meta">Next.js, React, Firebase, Gemini API</span><span class="thin">|</span><span class="proj-meta">(<a href="https://github.com/lxyaverse/Kleos-AI" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://kleosai-delta.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a>)</span>
+        </div>
+        <div class="right date">2026</div>
+      </div>
+      <ul>
+        <li>Built an AI-powered financial companion that checks whether a purchase is affordable before the money is spent.</li>
+        <li>Implemented goal tracking, transaction visualization and spending insights, with onboarding from a transaction JSON upload.</li>
+      </ul>
+    </div>
   </div>
 
   <!-- ================= HONORS ================= -->
