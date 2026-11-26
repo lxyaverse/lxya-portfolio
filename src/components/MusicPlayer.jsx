@@ -56,7 +56,7 @@ const MusicPlayer = () => {
       />
       <div
         ref={controlsRef}
-        className="group fixed bottom-6 left-6 z-40 flex h-12 items-center rounded-full border border-rule bg-surface/90 px-[3px] backdrop-blur"
+        className="group fixed bottom-6 left-6 z-40 hidden h-12 items-center rounded-full border border-rule bg-surface/90 px-[3px] backdrop-blur sm:flex"
         style={{ boxShadow: 'var(--shadow-card)' }}
       >
         <button
@@ -73,7 +73,7 @@ const MusicPlayer = () => {
           )}
         </button>
         {/* Opens on hover or keyboard focus; stays open where there is no hover. */}
-        <div className="flex max-w-0 items-center gap-3 overflow-hidden opacity-0 transition-all duration-300 group-hover:max-w-[12rem] group-hover:pl-3 group-hover:pr-3 group-hover:opacity-100 group-has-[:focus-visible]:max-w-[12rem] group-has-[:focus-visible]:pl-3 group-has-[:focus-visible]:pr-3 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:max-w-[12rem] [@media(hover:none)]:pl-3 [@media(hover:none)]:pr-3 [@media(hover:none)]:opacity-100">
+        <div className="flex max-w-0 items-center gap-3 overflow-hidden opacity-0 transition-all duration-300 group-hover:max-w-[12rem] group-hover:pl-3 group-hover:pr-3 group-hover:opacity-100 group-has-[:focus-visible]:max-w-[12rem] group-has-[:focus-visible]:pl-3 group-has-[:focus-visible]:pr-3 group-has-[:focus-visible]:opacity-100">
           {volume > 0 ? (
             <Volume2 className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           ) : (
