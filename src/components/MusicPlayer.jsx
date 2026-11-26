@@ -56,7 +56,7 @@ const MusicPlayer = () => {
       />
       <div
         ref={controlsRef}
-        className="group fixed bottom-6 left-6 z-40 hidden h-12 items-center rounded-full border border-rule bg-surface/90 px-[3px] backdrop-blur sm:flex"
+        className="group fixed bottom-6 left-6 z-40 flex h-12 items-center rounded-full border border-rule bg-surface/90 px-[3px] backdrop-blur"
         style={{ boxShadow: 'var(--shadow-card)' }}
       >
         <button
