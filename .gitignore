@@ -2,3 +2,5 @@ node_modules
 build
 dist
 .env
+# local-only music (not licensed for redistribution)
+public/audio/

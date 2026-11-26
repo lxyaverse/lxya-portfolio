@@ -35,7 +35,7 @@ const Work = () => {
           label="Selected work"
           title="Things I built"
           watermark="Work"
-          intro="Two products carried past the prototype stage: one moves money between strangers, the other tells a student whether they can afford the thing in their cart."
+          intro="An adaptive AI tutor, a library of interactive labs, and a companion that helps students decide before they spend."
         />
 
         <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-24">

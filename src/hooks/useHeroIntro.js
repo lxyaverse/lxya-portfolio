@@ -29,7 +29,7 @@ export default function useHeroIntro(refs) {
         if (splitTagline) gsap.set(splitTagline.words, { yPercent: 100, opacity: 0 });
         if (bioRef?.current) gsap.set(bioRef.current, { y: 14, opacity: 0 });
         if (ctaRef?.current) gsap.set(ctaRef.current.children, { y: 14, opacity: 0 });
-        if (portraitRef?.current) gsap.set(portraitRef.current, { scale: 0.92, opacity: 0, rotate: -2 });
+        if (portraitRef?.current) gsap.set(portraitRef.current, { scale: 0.8, opacity: 0 });
 
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
@@ -42,7 +42,7 @@ export default function useHeroIntro(refs) {
         });
 
         if (portraitRef?.current) {
-          tl.to(portraitRef.current, { scale: 1, opacity: 1, rotate: 0, duration: 1 }, 0.1);
+          tl.to(portraitRef.current, { scale: 1, opacity: 1, duration: 1.4 }, 0.1);
         }
 
         if (splitTagline) {

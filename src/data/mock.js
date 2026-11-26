@@ -14,13 +14,12 @@ export const personalInfo = {
   email: 'lakshyamittal583@gmail.com',
   phone: '+91 9461504250',
   location: 'Jaipur, Rajasthan, India',
-  profileImage: process.env.PUBLIC_URL + '/profile_pic.jpeg',
   social: {
     github: 'https://github.com/lxyaverse',
     linkedin: 'https://www.linkedin.com/in/lakshya-mittal-369120327/',
     email: 'mailto:lakshyamittal583@gmail.com'
   },
-  resumeUrl: '/resume.pdf'
+  resumeUrl: 'https://drive.google.com/file/d/1peHtRMgPccR7kMWBHIz1U5-1f6bxMUUP/view?usp=sharing'
 };
 
 // Short credibility markers shown under the hero.
@@ -79,19 +78,19 @@ export const projects = [
   {
     id: 3,
     index: '03',
-    title: 'WardWatch',
-    subtitle: 'AI-triaged civic issue reporting, as a WordPress plugin',
+    title: 'Kleos AI',
+    subtitle: 'Intelligent financial companion',
     description:
-      'A WordPress plugin that lets citizens report local civic issues (potholes, garbage, broken streetlights) with a photo and geotag, auto-categorizes and prioritizes reports with AI, and routes them to the right municipal department on a public status board.',
-    proof: 'AI triage cut manual sorting to zero at demo scale, built as an installable WP plugin',
-    metricLabel: 'Time to route',
-    metricValue: 'Under 5 seconds',
-    builtFor: 'City residents, ward officers and civic-tech hackathon judges',
+      'A spending companion built for students. It validates a purchase before the money leaves, tracks goals, visualizes transactions, and explains the behaviour behind the numbers instead of only reporting them.',
+    proof: 'Onboards from a single transaction JSON upload',
+    metricLabel: 'Onboarding',
+    metricValue: '1 upload',
+    builtFor: 'Students watching their own spending',
     tone: 'clay',
-    duration: '2026 · Hackathon build',
-    tags: ['WordPress', 'PHP', 'WP REST API', 'MySQL', 'JavaScript', 'Leaflet.js', 'Gemini API'],
-    githubUrl: 'https://github.com/lxyaverse/wardwatch',
-    liveUrl: '#',
+    duration: '',
+    tags: ['Next.js', 'React', 'Firebase', 'Gemini API', 'Recharts', 'FinTech'],
+    githubUrl: 'https://github.com/lxyaverse/Kleos-AI',
+    liveUrl: 'https://kleosai-delta.vercel.app/',
     year: '2026'
   }
 ];
