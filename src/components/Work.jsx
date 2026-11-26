@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUpRight, Github, Search } from 'lucide-react';
 import SectionHeader from './SectionHeader';
+import { WireCube } from './three/Extras';
 import TiltCard from './ui/TiltCard';
+import { useScrollUnfold } from '../hooks/useScrollFX';
 import { projects } from '../data/mock';
 
 /**
@@ -27,9 +29,13 @@ const TONES = {
 };
 
 const Work = () => {
+  const listRef = useRef(null);
+  useScrollUnfold(listRef, '.unfold', () => ({ rotateX: 28, y: 60, z: -220 }));
+
   return (
     <section id="work" className="relative overflow-hidden bg-paper py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <WireCube className="right-[6%] top-40" size={80} delay={-6} />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
           number="01"
           label="Selected work"
@@ -38,19 +44,14 @@ const Work = () => {
           intro="An adaptive AI tutor, a library of interactive labs, and a companion that helps students decide before they spend."
         />
 
-        <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-24">
+        <div ref={listRef} className="mt-16 space-y-20 sm:mt-20 sm:space-y-24">
           {projects.map((project, i) => {
             const tone = TONES[project.tone] || TONES.clay;
 
             return (
               <article
                 key={project.id}
-                className="reveal relative"
-                style={{
-                  '--reveal-scale': '0.985',
-                  '--reveal-lift': '16px',
-                  '--reveal-delay': `${i * 90}ms`
-                }}
+                className="unfold relative"
               >
                 {/* project name, ghosted behind the heading */}
                 <span

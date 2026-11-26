@@ -228,6 +228,202 @@
   }
 }
 
+@layer components {
+  /* ---------- 3D ring ---------- */
+  .ring-stage {
+    --ring-radius: 25rem;
+    @apply relative h-[19rem] cursor-grab touch-pan-y select-none active:cursor-grabbing;
+    perspective: 1300px;
+  }
+
+  .ring {
+    @apply absolute left-1/2 top-6 h-56 w-56;
+    margin-left: -7rem;
+    transform-style: preserve-3d;
+  }
+
+  .ring-card {
+    @apply absolute inset-0 flex flex-col rounded-2xl border border-rule/70 bg-surface/95 p-5;
+    box-shadow: var(--shadow-card);
+    backface-visibility: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .ring-card-front {
+    @apply border-accent;
+    box-shadow: 0 0 40px -8px rgb(var(--accent) / 0.55);
+  }
+
+  .ring-floor {
+    @apply pointer-events-none absolute inset-x-[15%] bottom-0 h-10 rounded-[100%] bg-accent/25 blur-2xl;
+  }
+
+  /* ---------- skill globe ---------- */
+  .globe {
+    @apply relative mx-auto mt-10 h-[22rem] max-w-3xl cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[28rem];
+  }
+
+  .globe::before {
+    @apply absolute inset-[18%] rounded-full bg-accent/10 blur-3xl;
+    content: '';
+  }
+
+  .globe-item {
+    @apply absolute left-1/2 top-1/2 whitespace-nowrap rounded-full border border-rule/70 bg-surface px-3 py-1.5
+           font-mono text-[0.68rem] text-ink;
+    will-change: transform, opacity;
+  }
+
+  /* ---------- 3D timeline ---------- */
+  .timeline {
+    @apply relative space-y-10;
+  }
+
+  .timeline::before {
+    @apply absolute bottom-0 left-3 top-0 w-px md:left-1/2;
+    content: '';
+    background: linear-gradient(transparent, rgb(var(--accent)), transparent);
+  }
+
+  .timeline-row {
+    @apply relative pl-12 md:w-1/2 md:pl-0 md:pr-12;
+  }
+
+  .timeline-row:nth-child(even) {
+    @apply md:ml-auto md:pl-12 md:pr-0;
+  }
+
+  .timeline-node {
+    @apply absolute left-3 top-8 -ml-2 md:left-full;
+    perspective: 200px;
+  }
+
+  .timeline-row:nth-child(even) .timeline-node {
+    @apply md:left-0;
+  }
+
+  .cube {
+    @apply relative block h-4 w-4;
+    transform-style: preserve-3d;
+    animation: tumble 8s linear infinite;
+  }
+
+  .cube i {
+    @apply absolute inset-0 border border-accent bg-accent/30;
+  }
+
+  .cube i:nth-child(1) { transform: translateZ(8px); }
+  .cube i:nth-child(2) { transform: rotateY(180deg) translateZ(8px); }
+  .cube i:nth-child(3) { transform: rotateY(90deg) translateZ(8px); }
+  .cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(8px); }
+  .cube i:nth-child(5) { transform: rotateX(90deg) translateZ(8px); }
+  .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(8px); }
+}
+
+@media (max-width: 640px) {
+  .ring-stage {
+    --ring-radius: 21rem;
+  }
+}
+
+@keyframes tumble {
+  to {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+@layer components {
+  /* ---------- flip cards ---------- */
+  .flip {
+    @apply block h-full w-full text-left;
+    perspective: 1100px;
+  }
+
+  .flip-inner {
+    @apply grid h-full min-h-[19rem];
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flip-on .flip-inner,
+  .flip:focus-visible .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  @media (hover: hover) {
+    .flip:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+  }
+
+  .flip-face {
+    @apply flex flex-col p-7 sm:p-8;
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+
+  /* ---------- wireframe scenery ---------- */
+  .wire-stage {
+    @apply pointer-events-none absolute hidden md:block;
+    width: var(--size);
+    height: var(--size);
+    perspective: 600px;
+  }
+
+  .wire-cube {
+    @apply relative block h-full w-full;
+    transform-style: preserve-3d;
+    animation: tumble 22s linear infinite;
+  }
+
+  .wire-cube i {
+    @apply absolute inset-0 border border-accent/40 bg-accent/5;
+  }
+
+  .wire-cube i:nth-child(1) { transform: translateZ(calc(var(--size) / 2)); }
+  .wire-cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+  .wire-cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+  .wire-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+  .wire-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+  .wire-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+  /* ---------- cursor light ---------- */
+  .cursor-glow {
+    @apply pointer-events-none fixed left-0 top-0 z-30 -ml-48 -mt-48 h-96 w-96 rounded-full opacity-0;
+    background: radial-gradient(circle, rgb(var(--accent) / 0.13), transparent 65%);
+    transition: transform 0.25s ease-out, opacity 0.4s;
+  }
+
+  @media (hover: none) {
+    .cursor-glow {
+      display: none;
+    }
+  }
+
+  /* ---------- extruded footer name ---------- */
+  .extrude-stage {
+    @apply flex select-none justify-center py-20;
+    perspective: 900px;
+  }
+
+  .extrude {
+    @apply relative grid font-display leading-none text-accent;
+    font-size: clamp(4rem, 17vw, 13rem);
+    transform-style: preserve-3d;
+    transform: rotateX(14deg);
+    transition: transform 0.3s ease-out;
+  }
+
+  .extrude span {
+    grid-area: 1 / 1;
+  }
+}
+
 @keyframes bob {
   50% {
     transform: translateY(-12px);

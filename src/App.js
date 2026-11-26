@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import MusicPlayer from './components/MusicPlayer';
 import TechRibbon from './components/three/TechRibbon';
+import { CursorGlow } from './components/three/Extras';
 import useReveal from './hooks/useReveal';
 import { Analytics } from '@vercel/analytics/react';
 
@@ -19,6 +20,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-paper">
+      <CursorGlow />
       <Navbar />
       <main>
         <Hero />

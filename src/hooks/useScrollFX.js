@@ -61,3 +61,29 @@ export function useParallax(ref, { distance = 80, scrub = 0.6 } = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 }
+
+/**
+ * Scroll-scrubbed 3D entrance: each `selector` match inside `ref` starts in the
+ * pose returned by `from(index)` and settles flat as it travels up the screen.
+ */
+export function useScrollUnfold(ref, selector, from) {
+  useLayoutEffect(() => {
+    if (!ref.current || prefersReducedMotion()) return undefined;
+
+    const { gsap } = ensureGsap();
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(selector, ref.current).forEach((el, i) => {
+        gsap.from(el, {
+          ...from(i),
+          opacity: 0.15,
+          transformPerspective: 1100,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 55%', scrub: 0.5 },
+        });
+      });
+    });
+
+    return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}

@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import SectionHeader from './SectionHeader';
+import { WireCube } from './three/Extras';
+import { useScrollUnfold } from '../hooks/useScrollFX';
 import { experience, education } from '../data/mock';
 
 const Experience = () => {
+  const timelineRef = useRef(null);
+  useScrollUnfold(timelineRef, '.timeline-card', (i) => ({
+    rotateY: i % 2 ? -42 : 42,
+    x: i % 2 ? 80 : -80,
+    z: -160,
+  }));
+
   return (
     <section id="experience" className="relative overflow-hidden bg-paper-alt py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <WireCube className="right-[10%] top-28" size={100} delay={-3} />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
           number="02"
           label="Experience"
@@ -14,21 +24,24 @@ const Experience = () => {
           intro="A product internship, a Linux Foundation mentorship on cloud-native telecom, and a summer of open source, all inside 2026."
         />
 
-        <ol className="mt-14 sm:mt-16">
+        <ol ref={timelineRef} className="timeline mt-14 sm:mt-16">
           {experience.map((item) => (
-            <li
-              key={item.id}
-              className="reveal grid gap-4 border-t border-rule py-8 sm:grid-cols-[11rem_1fr] sm:gap-10 sm:py-10"
-            >
-              <div>
-                <p className="font-mono text-[0.68rem] tracking-[0.14em] text-accent">{item.period}</p>
-                <p className="label mt-2">{item.location}</p>
-              </div>
+            <li key={item.id} className="timeline-row">
+              <span aria-hidden="true" className="timeline-node">
+                <span className="cube">
+                  {[0, 1, 2, 3, 4, 5].map((face) => (
+                    <i key={face} />
+                  ))}
+                </span>
+              </span>
 
-              <div>
-                <h3 className="font-display text-2xl leading-tight text-ink sm:text-[1.75rem]">
-                  {item.company}
-                </h3>
+              <article className="timeline-card card-paper p-6 sm:p-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="font-mono text-[0.68rem] tracking-[0.14em] text-accent">{item.period}</p>
+                  <p className="label">{item.location}</p>
+                </div>
+
+                <h3 className="mt-4 font-display text-2xl leading-tight text-ink">{item.company}</h3>
                 <p className="mt-1 text-base text-ink-muted">{item.role}</p>
 
                 <ul className="mt-5 space-y-2.5">
@@ -39,7 +52,7 @@ const Experience = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             </li>
           ))}
         </ol>

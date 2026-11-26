@@ -1,12 +1,14 @@
 import React from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo, sections } from '../data/mock';
+import { ExtrudedName } from './three/Extras';
 
 const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-rule bg-paper">
+    <footer className="overflow-hidden border-t border-rule bg-paper">
+      <ExtrudedName text={personalInfo.shortName} />
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
