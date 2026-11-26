@@ -1,17 +1,43 @@
-import React from 'react';
+import React, { Suspense, lazy, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo, heroProof } from '../data/mock';
+import useHeroIntro from '../hooks/useHeroIntro';
+import { useParallax } from '../hooks/useScrollFX';
+import Magnetic from './ui/Magnetic';
+
+// three.js is heavy, so it loads after the text has painted.
+const Scene3D = lazy(() => import('./three/Scene3D'));
+
+const FLOATING = [
+  { label: 'Next.js', position: 'left-[16%] top-[2%]' },
+  { label: 'TypeScript', position: 'right-0 top-[40%]' },
+  { label: 'Kubernetes', position: 'left-0 top-[48%]' },
+  { label: 'AWS', position: 'right-[28%] bottom-0' },
+];
 
 const Hero = () => {
   const mailto = `mailto:${personalInfo.email}`;
+
+  const blobRef = useRef(null);
+  const headingRef = useRef(null);
+  const taglineRef = useRef(null);
+  const bioRef = useRef(null);
+  const ctaRef = useRef(null);
+  const sceneRef = useRef(null);
+
+  useParallax(blobRef, { distance: 120, scrub: 0.8 });
+  useHeroIntro({ headingRef, taglineRef, bioRef, ctaRef, portraitRef: sceneRef });
 
   return (
     <section id="top" className="relative overflow-hidden bg-paper pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-48">
       {/* warm wash behind the fold */}
       <div
+        ref={blobRef}
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-24 h-[34rem] w-[34rem] rounded-full bg-accent/10 blur-3xl"
       />
+
+      <div aria-hidden="true" className="grid-floor" />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex items-center gap-4 sm:gap-6">
@@ -20,31 +46,35 @@ const Hero = () => {
           <span className="label">{personalInfo.location}</span>
         </div>
 
-        <div className="mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-          <div className="reveal">
+        <div className="mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div>
             <p className="label mb-6">{personalInfo.title} · CSE 2028</p>
 
-            <h1 className="font-display text-display font-normal text-ink">
+            <h1 ref={headingRef} className="font-display text-display font-normal text-ink">
               {personalInfo.shortName}
               <span className="block text-accent">Mittal</span>
             </h1>
 
-            <p className="mt-8 max-w-prose font-display text-xl leading-snug text-ink sm:text-2xl">
+            <p ref={taglineRef} className="mt-8 max-w-prose font-display text-xl leading-snug text-ink sm:text-2xl">
               {personalInfo.tagline}
             </p>
 
-            <p className="mt-5 max-w-prose text-base leading-relaxed text-ink-muted">
+            <p ref={bioRef} className="mt-5 max-w-prose text-base leading-relaxed text-ink-muted">
               {personalInfo.bio}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#work" className="btn-accent">
-                See the work
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a href={mailto} className="btn-ghost">
-                Get in touch
-              </a>
+            <div ref={ctaRef} className="mt-9 flex flex-wrap items-center gap-3">
+              <Magnetic strength={10}>
+                <a href="#work" className="btn-accent">
+                  See the work
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={10}>
+                <a href={mailto} className="btn-ghost">
+                  Get in touch
+                </a>
+              </Magnetic>
 
               <div className="ml-1 flex items-center gap-1">
                 <a
@@ -76,24 +106,24 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* portrait, offset frame */}
-          <div className="reveal order-first lg:order-none">
-            <div className="relative mx-auto w-fit">
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-3 -right-3 h-full w-full rounded-[2rem] border border-accent/40"
-              />
-              <img
-                src={personalInfo.profileImage}
-                alt={`${personalInfo.name}, Full-Stack Developer`}
-                width="384"
-                height="440"
-                loading="eager"
-                decoding="async"
-                className="relative h-[19rem] w-[16.5rem] rounded-[2rem] object-cover sm:h-[24rem] sm:w-[21rem]"
-                style={{ boxShadow: 'var(--shadow-card)' }}
-              />
+          {/* interactive 3D scene */}
+          <div ref={sceneRef} className="relative order-first lg:order-none">
+            <div className="relative mx-auto h-[19rem] w-full max-w-[32rem] sm:h-[28rem]">
+              <Suspense fallback={null}>
+                <Scene3D />
+              </Suspense>
+              {FLOATING.map((chip, i) => (
+                <span
+                  key={chip.label}
+                  aria-hidden="true"
+                  className={`float-chip ${chip.position}`}
+                  style={{ animationDelay: `${i * -1.4}s` }}
+                >
+                  {chip.label}
+                </span>
+              ))}
             </div>
+            <p className="label mt-2 text-center">Drag to rotate</p>
           </div>
         </div>
 

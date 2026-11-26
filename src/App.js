@@ -9,6 +9,8 @@ import Wins from './components/Wins';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
+import MusicPlayer from './components/MusicPlayer';
+import TechRibbon from './components/three/TechRibbon';
 import useReveal from './hooks/useReveal';
 import { Analytics } from '@vercel/analytics/react';
 
@@ -20,6 +22,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <TechRibbon />
         <Work />
         <Experience />
         <Skills />
@@ -29,6 +32,7 @@ function App() {
       </main>
       <Footer />
       <ScrollProgress />
+      <MusicPlayer />
       <Analytics />
     </div>
   );
