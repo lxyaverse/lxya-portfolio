@@ -404,24 +404,6 @@
       display: none;
     }
   }
-
-  /* ---------- extruded footer name ---------- */
-  .extrude-stage {
-    @apply flex select-none justify-center py-20;
-    perspective: 900px;
-  }
-
-  .extrude {
-    @apply relative grid font-display leading-none text-accent;
-    font-size: clamp(4rem, 17vw, 13rem);
-    transform-style: preserve-3d;
-    transform: rotateX(14deg);
-    transition: transform 0.3s ease-out;
-  }
-
-  .extrude span {
-    grid-area: 1 / 1;
-  }
 }
 
 @keyframes bob {
