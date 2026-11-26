@@ -1,14 +1,35 @@
 import React from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo, sections } from '../data/mock';
-import { ExtrudedName } from './three/Extras';
 
 const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="overflow-hidden border-t border-rule bg-paper">
-      <ExtrudedName text={personalInfo.shortName} />
+    <footer className="border-t border-rule bg-paper">
+      <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-16">
+        <div className="card-paper flex flex-col gap-8 p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="label">Open to opportunities</p>
+            <p className="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              Have a role or a project in mind?
+            </p>
+            <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-ink-muted">
+              Send me the details and I will get back to you.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={`mailto:${personalInfo.email}`} className="btn-accent">
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Email me
+            </a>
+            <a href={personalInfo.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              View resume
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
