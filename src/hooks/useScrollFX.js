@@ -115,7 +115,8 @@ export function useTimelineReveal(ref) {
         gsap.from(row.querySelector('.timeline-card'), {
           opacity: 0,
           x: side * 48,
-          y: side ? 0 : 28,
+          y: side ? 0 : 56,
+          scale: side ? 1 : 0.96,
           duration: 0.9,
           ease: 'power3.out',
           scrollTrigger: { trigger: row, start: 'top 82%', once: true },

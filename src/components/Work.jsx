@@ -51,7 +51,7 @@ const Work = () => {
             return (
               <div
                 key={project.id}
-                className="stack-item mb-8 sm:mb-12 lg:sticky"
+                className="stack-item reveal mb-8 sm:mb-12 lg:sticky"
                 style={{ '--stack-top': `${6.25 + i * 0.9}rem` }}
               >
               <article className="stack-card relative rounded-3xl border border-rule/70 bg-paper-alt p-5 sm:p-8">
