@@ -50,11 +50,16 @@
     scroll-padding-top: 6.5rem;
   }
 
-  html,
+  html {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* `clip` avoids creating a scroll container, which would break position: sticky. */
   body,
   #root {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -280,9 +285,13 @@
   }
 
   .timeline::before {
-    @apply absolute bottom-0 left-3 top-0 w-px md:left-1/2;
+    @apply absolute bottom-0 left-3 top-0 w-px bg-rule md:left-1/2;
     content: '';
-    background: linear-gradient(transparent, rgb(var(--accent)), transparent);
+  }
+
+  .timeline-progress {
+    @apply absolute bottom-0 left-3 top-0 w-px bg-accent md:left-1/2;
+    transform-origin: top;
   }
 
   .timeline-row {
@@ -402,6 +411,14 @@
   @media (hover: none) {
     .cursor-glow {
       display: none;
+    }
+  }
+}
+
+@layer components {
+  @media (min-width: 1024px) {
+    .stack-item {
+      top: var(--stack-top);
     }
   }
 }

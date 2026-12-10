@@ -3,7 +3,7 @@ import { ArrowUpRight, Github, Search } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { WireCube } from './three/Extras';
 import TiltCard from './ui/TiltCard';
-import { useScrollUnfold } from '../hooks/useScrollFX';
+import { useStackScale } from '../hooks/useScrollFX';
 import { projects } from '../data/mock';
 
 /**
@@ -30,10 +30,10 @@ const TONES = {
 
 const Work = () => {
   const listRef = useRef(null);
-  useScrollUnfold(listRef, '.unfold', () => ({ rotateX: 28, y: 60, z: -220 }));
+  useStackScale(listRef);
 
   return (
-    <section id="work" className="relative overflow-hidden bg-paper py-24 sm:py-32">
+    <section id="work" className="relative overflow-x-clip bg-paper py-24 sm:py-32">
       <WireCube className="right-[6%] top-40" size={80} delay={-6} />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
@@ -44,23 +44,17 @@ const Work = () => {
           intro="An adaptive AI tutor, a library of interactive labs, and a companion that helps students decide before they spend."
         />
 
-        <div ref={listRef} className="mt-16 space-y-20 sm:mt-20 sm:space-y-24">
+        <div ref={listRef} className="mt-16 sm:mt-20">
           {projects.map((project, i) => {
             const tone = TONES[project.tone] || TONES.clay;
 
             return (
-              <article
+              <div
                 key={project.id}
-                className="unfold relative"
+                className="stack-item mb-8 sm:mb-12 lg:sticky"
+                style={{ '--stack-top': `${6.25 + i * 0.9}rem` }}
               >
-                {/* project name, ghosted behind the heading */}
-                <span
-                  aria-hidden="true"
-                  className="watermark -top-10 left-10 hidden text-[clamp(4rem,9vw,7.5rem)] sm:left-14 sm:block"
-                >
-                  {project.title}
-                </span>
-
+              <article className="stack-card relative rounded-3xl border border-rule/70 bg-paper-alt p-5 sm:p-8">
                 <div className="relative">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                     <div className="flex items-baseline gap-4 sm:gap-6">
@@ -178,6 +172,7 @@ const Work = () => {
 
                 </div>
               </article>
+              </div>
             );
           })}
         </div>
@@ -192,7 +187,7 @@ const Work = () => {
           >
             GitHub
           </a>
-          , including open-source work from GSSoC 2026.
+          .
         </p>
       </div>
     </section>

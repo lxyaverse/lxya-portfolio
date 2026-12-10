@@ -63,25 +63,71 @@ export function useParallax(ref, { distance = 80, scrub = 0.6 } = {}) {
 }
 
 /**
- * Scroll-scrubbed 3D entrance: each `selector` match inside `ref` starts in the
- * pose returned by `from(index)` and settles flat as it travels up the screen.
+ * Stacked project cards: on large screens every `.stack-item` pins near the top,
+ * and the card underneath recedes a little as the next one slides over it.
  */
-export function useScrollUnfold(ref, selector, from) {
+export function useStackScale(ref) {
+  useLayoutEffect(() => {
+    if (!ref.current || prefersReducedMotion()) return undefined;
+
+    const { gsap } = ensureGsap();
+    const media = gsap.matchMedia();
+    media.add('(min-width: 1024px)', () => {
+      const items = gsap.utils.toArray('.stack-item', ref.current);
+      items.slice(0, -1).forEach((item, i) => {
+        gsap.to(item.querySelector('.stack-card'), {
+          scale: 0.94,
+          filter: 'brightness(0.6)',
+          transformOrigin: 'center top',
+          ease: 'none',
+          scrollTrigger: { trigger: items[i + 1], start: 'top 85%', end: 'top 25%', scrub: true },
+        });
+      });
+    });
+
+    return () => media.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
+
+/**
+ * Experience timeline: the spine fills as you scroll, and each card eases in once
+ * from its own side. Transform and opacity only, so it stays smooth.
+ */
+export function useTimelineReveal(ref) {
   useLayoutEffect(() => {
     if (!ref.current || prefersReducedMotion()) return undefined;
 
     const { gsap } = ensureGsap();
     const ctx = gsap.context(() => {
-      gsap.utils.toArray(selector, ref.current).forEach((el, i) => {
-        gsap.from(el, {
-          ...from(i),
-          opacity: 0.15,
-          transformPerspective: 1100,
+      gsap.fromTo(
+        '.timeline-progress',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
           ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 55%', scrub: 0.5 },
+          scrollTrigger: { trigger: ref.current, start: 'top 70%', end: 'bottom 70%', scrub: true },
+        }
+      );
+
+      gsap.utils.toArray('.timeline-row', ref.current).forEach((row, i) => {
+        const side = window.matchMedia('(min-width: 768px)').matches ? (i % 2 ? 1 : -1) : 0;
+        gsap.from(row.querySelector('.timeline-card'), {
+          opacity: 0,
+          x: side * 48,
+          y: side ? 0 : 28,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: row, start: 'top 82%', once: true },
+        });
+        gsap.from(row.querySelector('.timeline-node'), {
+          scale: 0,
+          duration: 0.6,
+          ease: 'back.out(2)',
+          scrollTrigger: { trigger: row, start: 'top 82%', once: true },
         });
       });
-    });
+    }, ref);
 
     return () => ctx.revert();
     // eslint-disable-next-line react-hooks/exhaustive-deps
