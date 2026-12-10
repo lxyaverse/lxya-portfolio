@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import MusicPlayer from './components/MusicPlayer';
+import Intro from './components/Intro';
 import TechRibbon from './components/three/TechRibbon';
 import { CursorGlow } from './components/three/Extras';
 import useReveal from './hooks/useReveal';
@@ -20,6 +21,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-paper">
+      <Intro />
       <CursorGlow />
       <Navbar />
       <main>
