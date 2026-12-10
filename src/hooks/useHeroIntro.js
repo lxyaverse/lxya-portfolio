@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { ensureGsap, prefersReducedMotion } from '../lib/gsapSetup';
+import { introWillPlay } from '../components/Intro';
 
 /**
  * One-shot entrance animation for the hero, built on SplitText so the name
@@ -31,7 +32,7 @@ export default function useHeroIntro(refs) {
         if (ctaRef?.current) gsap.set(ctaRef.current.children, { y: 14, opacity: 0 });
         if (portraitRef?.current) gsap.set(portraitRef.current, { scale: 0.8, opacity: 0 });
 
-        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: introWillPlay() ? 2.1 : 0 });
 
         tl.to(splitHeading.chars, {
           yPercent: 0,

@@ -160,6 +160,10 @@ const Scene3D = () => {
     };
 
     const draw = (t) => {
+      const away = Math.min(window.scrollY / (window.innerHeight * 0.9), 1);
+      world.position.y = away * 1.6;
+      world.scale.setScalar(1 - away * 0.35);
+      dust.material.opacity = 0.7 * (1 - away * 0.6);
       morph(t);
       spin.y += spin.velocity;
       spin.velocity *= 0.93;

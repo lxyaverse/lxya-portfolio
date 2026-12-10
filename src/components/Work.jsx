@@ -1,10 +1,12 @@
-import React, { useRef } from 'react';
+import React, { Suspense, lazy, useRef } from 'react';
 import { ArrowUpRight, Github, Search } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { WireCube } from './three/Extras';
 import TiltCard from './ui/TiltCard';
 import { useStackScale } from '../hooks/useScrollFX';
 import { projects } from '../data/mock';
+
+const ProjectEmblem = lazy(() => import('./three/ProjectEmblem'));
 
 /**
  * Panel tints, one per project. The class strings are written out in full
@@ -69,10 +71,15 @@ const Work = () => {
                       </div>
                     </div>
 
-                    <span className="label">
-                      {project.year}
-                      {project.duration ? ` · ${project.duration}` : ''}
-                    </span>
+                    <div className="flex items-center gap-4">
+                      <span className="label">
+                        {project.year}
+                        {project.duration ? ` · ${project.duration}` : ''}
+                      </span>
+                      <Suspense fallback={<span className="h-20 w-20 sm:h-28 sm:w-28" />}>
+                        <ProjectEmblem kind={i % 3} className="h-20 w-20 sm:h-28 sm:w-28" />
+                      </Suspense>
+                    </div>
                   </div>
 
                   <div className="mt-7 h-px w-full bg-rule" aria-hidden="true" />
