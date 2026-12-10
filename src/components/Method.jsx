@@ -15,7 +15,7 @@ const Method = () => {
           label="Method"
           title="How I work"
           watermark="Method"
-          intro="Six things I've come to believe, each one lifted from something already built rather than written for this page."
+          intro="Five things I've come to believe, each one lifted from something already built rather than written for this page."
         />
 
         <div className="mt-14 grid gap-6 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">

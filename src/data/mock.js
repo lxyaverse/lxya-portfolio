@@ -8,7 +8,7 @@ export const personalInfo = {
   shortName: 'Lakshya',
   initials: 'LM',
   title: 'Full-Stack Developer',
-  roles: ['Full-Stack Developer', "LFX'26 Mentee @ Magma Core", "GSSoC'26 Contributor"],
+  roles: ['Full-Stack Developer', "LFX'26 Mentee @ Magma Core"],
   tagline: 'I build production web products, then keep them running.',
   bio: "Full-Stack Developer and CSE undergraduate at LNMIIT Jaipur. I shipped user-facing features as a Full-Stack Developer Intern at Ascure Technologies, and I was selected as an LFX 2026 Mentee at Magma Core, the Linux Foundation's cloud-native telecom project. In between, I build AI-assisted products with Next.js, TypeScript, PostgreSQL, and AWS.",
   email: 'lakshyamittal583@gmail.com',
@@ -26,7 +26,7 @@ export const personalInfo = {
 export const heroProof = [
   { label: 'LFX 2026 Mentee', detail: 'Linux Foundation' },
   { label: 'Full-Stack Intern', detail: 'Ascure Technologies' },
-  { label: 'GSSoC 2026', detail: 'Open Source Contributor' },
+  { label: 'JEE Main', detail: '98.2 percentile' },
   { label: 'CSE 2028', detail: 'LNMIIT Jaipur' }
 ];
 
@@ -116,17 +116,6 @@ export const experience = [
     points: [
       'Selected for the Linux Foundation Mentorship program on cloud-native telecom infrastructure.',
       'Worked across Kubernetes, Docker, Wireshark, and networking layers; contributed documentation, debugging, and open-source collaboration.'
-    ]
-  },
-  {
-    id: 3,
-    role: 'Open Source Contributor',
-    company: 'GirlScript Summer of Code 2026',
-    location: 'Remote',
-    period: 'May 2026 - Jul 2026',
-    points: [
-      'Contributed bug fixes, documentation improvements, and feature work across open-source repositories.',
-      'Participated in code review and community collaboration; earned the official GSSoC 2026 Contributor badge.'
     ]
   }
 ];
@@ -229,19 +218,11 @@ export const method = [
     title: 'Adapt difficulty to mastery, not age',
     body: 'Synapse AI adaptively generates quiz questions whose difficulty responds to the student\'s mastery level, updating their learning path automatically after each graded attempt.',
     source: 'Synapse AI'
-  },
-  {
-    id: 6,
-    index: '06',
-    title: 'Open source is code review at scale',
-    body: 'GSSoC put my patches in front of maintainers who had no reason to be gentle. That review loop taught me more about writing readable code than any solo project did.',
-    source: 'GSSoC 2026'
   }
 ];
 
 export const wins = [
   { id: 1, title: 'LFX 2026 Mentee', org: 'Linux Foundation, Magma Core', year: '2026', kind: 'Selection' },
-  { id: 2, title: 'GSSoC 2026 Contributor', org: 'GirlScript Summer of Code', year: '2026', kind: 'Open source' },
   { id: 3, title: 'JEE Main, 98.2 percentile', org: 'National Testing Agency', year: '2024', kind: 'Academic' },
   { id: 4, title: 'Class XII, 94%', org: 'RBSE, Rajasthan', year: '2024', kind: 'Academic' },
   { id: 5, title: 'AI Fundamentals', org: 'Google', year: 'Aug 2026', kind: 'Certification' },
