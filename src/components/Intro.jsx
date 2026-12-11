@@ -71,8 +71,7 @@ const Intro = () => {
           <span className="inline-block">L</span>
           <span className="inline-block text-accent">M</span>
         </p>
-        <p className="label mt-6">Full-Stack Developer</p>
-        <div className="mt-8 h-px w-full bg-rule">
+        <div className="mt-10 h-px w-full bg-rule">
           <div ref={barRef} className="h-px origin-left bg-accent" style={{ transform: 'scaleX(0)' }} />
         </div>
         <p ref={countRef} className="mt-3 font-mono text-[0.68rem] tracking-[0.2em] text-ink-faint">
