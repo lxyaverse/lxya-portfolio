@@ -54,7 +54,7 @@ export const projects = [
     duration: '',
     tags: ['Next.js', 'React', 'FastAPI', 'Python', 'FAISS', 'Gemini API', 'SQLite'],
     githubUrl: 'https://github.com/lxyaverse/synapse-ai',
-    liveUrl: '#',
+    liveUrl: 'https://synapse-ai-three-omega.vercel.app/',
     year: '2026'
   },
   {
@@ -72,7 +72,7 @@ export const projects = [
     duration: '',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'Model Context Protocol'],
     githubUrl: 'https://github.com/lxyaverse/atlashub',
-    liveUrl: '#',
+    liveUrl: 'https://atlashub-beige.vercel.app/',
     year: '2026'
   },
   {
