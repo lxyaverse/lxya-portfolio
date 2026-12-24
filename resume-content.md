@@ -46,12 +46,11 @@ GitHub: https://github.com/lxyaverse/synapse-ai
 - Created interactive concept graph visualization and an adaptive quiz engine using Gemini API and FAISS.
 - Stack: Next.js, React, FastAPI, Python, FAISS, Gemini API, SQLite.
 
-### AtlasHub - Interactive Labs & MCP Recommendation Server
-GitHub: https://github.com/lxyaverse/atlashub  
-- Developed an educational platform hosting over 200 interactive physics, biology, chemistry, and math HTML simulations.
-- Implemented an Express + Model Context Protocol (MCP) server for intelligent local lab search and recommendations.
-- Integrated multi-tab side-by-side viewer and Netlify Edge Functions for serverless endpoint access.
-- Stack: HTML5, CSS3, JavaScript, Node.js, Express, Model Context Protocol (MCP).
+### Driftline - Esports Scouting Tool
+GitHub: https://github.com/lxyaverse/driftline  
+- Used AI coding agents to build a League of Legends scouting tool that detects when a team's play changed, instead of reporting season averages.
+- Tested its Bayesian change-point detector on synthetic match data: it found 5 of 6 planted shifts, with a false-positive rate of at most 1.3%.
+- Stack: Python, FastAPI, DuckDB, React, TypeScript.
 
 ## Education
 

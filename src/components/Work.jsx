@@ -43,7 +43,7 @@ const Work = () => {
           label="Selected work"
           title="Things I built"
           watermark="Work"
-          intro="An adaptive AI tutor, a library of interactive labs, and a companion that helps students decide before they spend."
+          intro="An adaptive AI tutor, a scouting tool that spots when a team changes, and a companion that helps students decide before they spend."
         />
 
         <div ref={listRef} className="mt-16 sm:mt-20">
@@ -126,11 +126,17 @@ const Work = () => {
                     </div>
 
                     <a
-                      href={project.liveUrl}
+                      href={project.liveUrl || project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="tile group justify-between transition-colors duration-200 hover:border-accent/60 lg:col-span-2"
-                      aria-label={`Open the live ${project.title} site`}
+                      className={`tile group justify-between transition-colors duration-200 hover:border-accent/60 ${
+                        project.liveUrl ? 'lg:col-span-2' : 'lg:col-span-3'
+                      }`}
+                      aria-label={
+                        project.liveUrl
+                          ? `Open the live ${project.title} site`
+                          : `Open the ${project.title} source on GitHub`
+                      }
                     >
                       <span className="flex items-start justify-between gap-2">
                         <span className="text-sm text-ink-muted">Visit</span>
@@ -139,9 +145,12 @@ const Work = () => {
                           aria-hidden="true"
                         />
                       </span>
-                      <span className="mt-6 font-display text-xl leading-none text-ink">Live</span>
+                      <span className="mt-6 font-display text-xl leading-none text-ink">
+                        {project.liveUrl ? 'Live' : 'Source'}
+                      </span>
                     </a>
 
+                    {project.liveUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
@@ -154,6 +163,7 @@ const Work = () => {
                         aria-hidden="true"
                       />
                     </a>
+                    )}
 
                     <div className="tile lg:col-span-3">
                       <span className="tile-label">Built for</span>

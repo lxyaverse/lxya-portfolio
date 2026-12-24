@@ -37,6 +37,7 @@ export const heroProof = [
 //   metricValue  the stat itself. Keep it to two or three words so it holds the
 //                display face. Swap these for harder numbers when you have them.
 //   builtFor     one line, who the thing is actually for.
+//   liveUrl      optional. Left blank, the card links to the source instead.
 //   tone         panel tint, must be a key of TONES in components/Work.jsx.
 export const projects = [
   {
@@ -60,19 +61,19 @@ export const projects = [
   {
     id: 2,
     index: '02',
-    title: 'AtlasHub',
-    subtitle: 'Interactive labs & MCP recommendation server',
+    title: 'Driftline',
+    subtitle: 'Esports scouting tool',
     description:
-      'An educational and productivity platform providing over 200 interactive science and math HTML simulations. Features an Express + Model Model Context Protocol (MCP) server for intelligent local search and recommendations.',
-    proof: 'Over 200 standalone HTML labs & simulations',
-    metricLabel: 'Content scale',
-    metricValue: '200+ active labs',
-    builtFor: 'Students, educators and AI agents',
+      "A League of Legends scouting tool that detects when a team's play changed, instead of reporting season averages. I used AI coding agents to build it, and every change it reports carries a probability.",
+    proof: 'Found 5 of 6 shifts planted in synthetic match data',
+    metricLabel: 'False positives',
+    metricValue: '1.3% at most',
+    builtFor: 'Coaches and analysts preparing for a match',
     tone: 'indigo',
     duration: '',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'Model Context Protocol'],
-    githubUrl: 'https://github.com/lxyaverse/atlashub',
-    liveUrl: 'https://atlashub-beige.vercel.app/',
+    tags: ['Python', 'FastAPI', 'DuckDB', 'React', 'TypeScript'],
+    githubUrl: 'https://github.com/lxyaverse/driftline',
+    liveUrl: '',
     year: '2026'
   },
   {
@@ -208,9 +209,9 @@ export const method = [
   {
     id: 4,
     index: '04',
-    title: 'Recommendations should follow a map, not a guess',
-    body: 'AtlasHub hosts over 200 distinct educational simulations. An Express + Model Context Protocol (MCP) server indexes the local labs and matches requests to the precise math or physics concept needed.',
-    source: 'AtlasHub'
+    title: 'Say how sure you are',
+    body: 'Driftline puts a probability on every change it reports. Its validation run checks those reports against shifts planted in synthetic data, and it counts the ones it missed.',
+    source: 'Driftline'
   },
   {
     id: 5,
