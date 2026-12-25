@@ -43,7 +43,7 @@ const Work = () => {
           label="Selected work"
           title="Things I built"
           watermark="Work"
-          intro="An adaptive AI tutor, a scouting tool that spots when a team changes, and a companion that helps students decide before they spend."
+          intro="An adaptive AI tutor, a scouting tool that spots when a team changes, and a multiplayer town for studying with friends."
         />
 
         <div ref={listRef} className="mt-16 sm:mt-20">
@@ -130,7 +130,7 @@ const Work = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`tile group justify-between transition-colors duration-200 hover:border-accent/60 ${
-                        project.liveUrl ? 'lg:col-span-2' : 'lg:col-span-3'
+                        project.liveUrl && project.githubUrl ? 'lg:col-span-2' : 'lg:col-span-3'
                       }`}
                       aria-label={
                         project.liveUrl
@@ -150,7 +150,7 @@ const Work = () => {
                       </span>
                     </a>
 
-                    {project.liveUrl && (
+                    {project.liveUrl && project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"

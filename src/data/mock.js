@@ -37,7 +37,7 @@ export const heroProof = [
 //   metricValue  the stat itself. Keep it to two or three words so it holds the
 //                display face. Swap these for harder numbers when you have them.
 //   builtFor     one line, who the thing is actually for.
-//   liveUrl      optional. Left blank, the card links to the source instead.
+//   liveUrl, githubUrl  give at least one. A blank one is left off the card.
 //   tone         panel tint, must be a key of TONES in components/Work.jsx.
 export const projects = [
   {
@@ -79,19 +79,19 @@ export const projects = [
   {
     id: 3,
     index: '03',
-    title: 'Kleos AI',
-    subtitle: 'Intelligent financial companion',
+    title: 'Maplewood',
+    subtitle: 'Multiplayer study town',
     description:
-      'A spending companion built for students. It validates a purchase before the money leaves, tracks goals, visualizes transactions, and explains the behaviour behind the numbers instead of only reporting them.',
-    proof: 'Onboards from a single transaction JSON upload',
-    metricLabel: 'Onboarding',
-    metricValue: '1 upload',
-    builtFor: 'Students watching their own spending',
+      'A calm study town you walk through in the browser. Meet friends in an autumn forest, then sit down in a café or the library and run a focus timer together. I built it with AI coding agents.',
+    proof: 'Everyone in a town moves in real time over WebSockets',
+    metricLabel: 'Players per town',
+    metricValue: 'Up to 24',
+    builtFor: 'Students who study better with company',
     tone: 'clay',
     duration: '',
-    tags: ['Next.js', 'React', 'Firebase', 'Gemini API', 'Recharts', 'FinTech'],
-    githubUrl: 'https://github.com/lxyaverse/Kleos-AI',
-    liveUrl: 'https://kleosai-delta.vercel.app/',
+    tags: ['Three.js', 'JavaScript', 'Node.js', 'WebSockets', 'Discord Sign-in'],
+    githubUrl: '',
+    liveUrl: 'https://maplewood.onrender.com/',
     year: '2026'
   }
 ];
