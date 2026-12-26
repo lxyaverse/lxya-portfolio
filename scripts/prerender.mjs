@@ -27,7 +27,7 @@ const link = template.match(/<link href="(\/static\/css\/[^"]+)" rel="stylesheet
 if (!link) throw new Error('Stylesheet link not found in build/index.html');
 const css = (await readFile(path.join(out, link[1]), 'utf8')).replace(/\/\*# sourceMappingURL.*?\*\//, '');
 const fonts = (await readdir(path.join(out, 'static/media'))).filter((name) =>
-  /^(inter|fraunces)-latin-wght-normal\..+\.woff2$/.test(name)
+  /^special-gothic(-expanded-one)?-latin-(wght|400)-normal\..+\.woff2$/.test(name)
 );
 const preload = fonts
   .map((name) => `<link rel="preload" href="/static/media/${name}" as="font" type="font/woff2" crossorigin>`)

@@ -1,0 +1,49 @@
+/* Each project has a room: a ground colour, its text, and the six colours its blocks may use.
+   The blocks keep their colours in both themes; only the room gets darker.
+   --accent is the room's colour made safe for text on the plain page below it. */
+[data-room='driftline'] {
+  --room: 242 107 44; --room-ink: 27 16 10; --accent: 172 60 12;
+  --b0: #fff2e0; --b1: #d6521a; --b2: #22150f; --b3: #ffcf4a; --b4: #ffffff; --b5: #8f3410;
+}
+[data-room='synapse-ai'] {
+  --room: 21 101 67; --room-ink: 244 250 240; --accent: 21 101 67;
+  --b0: #f7f4e8; --b1: #0f5437; --b2: #0a3323; --b3: #ffd23a; --b4: #0c452d; --b5: #a9bfae;
+}
+[data-room='maplewood'] {
+  --room: 178 217 230; --room-ink: 14 36 44; --accent: 22 92 116;
+  --b0: #e37d2c; --b1: #c5501f; --b2: #7c3519; --b3: #f3b733; --b4: #fdf6ea; --b5: #1f4d5c;
+}
+[data-room='bridgr'] {
+  --room: 248 200 54; --room-ink: 30 23 4; --accent: 128 90 0;
+  --b0: #1d2f55; --b1: #e0aa14; --b2: #e5532b; --b3: #fffaf0; --b4: #edbb2e; --b5: #a87c06;
+}
+[data-room='decisiongraph'] {
+  --room: 43 79 224; --room-ink: 243 246 255; --accent: 43 79 224;
+  --b0: #f1f4ff; --b1: #2341c2; --b2: #0f1c55; --b3: #ff8a3a; --b4: #8ea6ff; --b5: #ffd766;
+}
+[data-room='proofrail'] {
+  --room: 44 48 56; --room-ink: 241 243 245; --accent: 60 66 78;
+  --b0: #e6e9ec; --b1: #3d434d; --b2: #15171b; --b3: #35c480; --b4: #ff5b4c; --b5: #ffc445;
+}
+[data-room='work'], [data-room='lost'] {
+  --room: 229 232 235; --room-ink: 20 23 26; --accent: 60 66 78;
+  --b0: #f26b2c; --b1: #156543; --b2: #f8c836; --b3: #2b4fe0; --b4: #2c3038; --b5: #8cc4d8;
+}
+[data-room='about'] {
+  --room: 246 178 194; --room-ink: 44 10 20; --accent: 168 34 74;
+  --b0: #fff6f4; --b1: #2c0a14; --b2: #d92b50; --b3: #ffcb3d; --b4: #ee9ab0; --b5: #7a1a36;
+}
+[data-room='contact'] {
+  --room: 158 224 200; --room-ink: 8 40 31; --accent: 12 104 78;
+  --b0: #fffaf0; --b1: #84cfb3; --b2: #e0452f; --b3: #2457b8; --b4: #e2d9c4; --b5: #0c684e;
+}
+
+.dark [data-room='driftline'] { --room: 158 56 14; --room-ink: 255 240 226; --accent: 255 158 108; }
+.dark [data-room='synapse-ai'] { --room: 11 62 41; --room-ink: 236 247 234; --accent: 131 208 164; }
+.dark [data-room='maplewood'] { --room: 24 66 82; --room-ink: 226 243 249; --accent: 143 205 226; }
+.dark [data-room='bridgr'] { --room: 116 82 0; --room-ink: 255 245 214; --accent: 246 202 80; }
+.dark [data-room='decisiongraph'] { --room: 24 44 140; --room-ink: 236 241 255; --accent: 158 178 255; }
+.dark [data-room='proofrail'] { --room: 24 26 31; --room-ink: 236 239 242; --accent: 190 198 210; }
+.dark [data-room='work'], .dark [data-room='lost'] { --room: 34 38 43; --room-ink: 238 240 242; --accent: 190 198 210; }
+.dark [data-room='about'] { --room: 118 28 58; --room-ink: 255 234 239; --accent: 255 160 184; }
+.dark [data-room='contact'] { --room: 14 78 60; --room-ink: 226 248 239; --accent: 126 214 184; }

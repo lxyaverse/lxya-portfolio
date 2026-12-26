@@ -1,17 +1,19 @@
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { targetModel } from '../blocks/models';
+import { Frame, useModel } from '../blocks/Stage';
 import { education, experience, principles, skillGroups, wins } from '../data/about';
 import type { Skill } from '../data/about';
 import { getProject } from '../data/projects';
 import { person } from '../data/site';
 
 const Section = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
-  <section id={id} aria-labelledby={`${id}-title`} className="section grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-    <h2 id={`${id}-title`} className="text-heading">
+  <section id={id} aria-labelledby={`${id}-title`} className="wrap grid gap-x-12 gap-y-8 lg:grid-cols-12">
+    <h2 id={`${id}-title`} className="text-section lg:col-span-4">
       {title}
     </h2>
-    <div>{children}</div>
+    <div className="lg:col-span-8">{children}</div>
   </section>
 );
 
@@ -36,30 +38,43 @@ const UsedIn = ({ skill }: { skill: Skill }) => (
   </>
 );
 
-const About = () => (
-  <div className="wrap fade">
-    <header className="pt-16 sm:pt-24">
-      <h1 tabIndex={-1} className="text-title">
-        About
-      </h1>
-      <div className="mt-6 max-w-read space-y-4">
-        <p className="text-subhead">
-          I am a full-stack developer and a computer science undergraduate at LNMIIT Jaipur, graduating in 2028.
-        </p>
-        <p>
-          In summer 2026 I shipped features to real users as an intern at Ascure Technologies, and worked on open-source
-          telecom infrastructure as an LFX mentee at Magma Core. Alongside that, I build my own products and write down
-          where they fall short.
-        </p>
-        <p>{person.status}</p>
-      </div>
-    </header>
+const About = () => {
+  useModel(useMemo(targetModel, []));
+  return (
+    <>
+      <header className="wrap grid items-center gap-x-12 pb-14 lg:min-h-[calc(100svh-72px)] lg:grid-cols-12 lg:pb-8">
+        <div className="rise relative z-10 pt-4 lg:col-span-6 lg:pt-0">
+          <h1 tabIndex={-1} className="text-title">
+            Lakshya is Hindi for target
+          </h1>
+          <div className="mt-6 max-w-read space-y-4">
+            <p className="text-lead">
+              I am a full-stack developer and a computer science undergraduate at LNMIIT Jaipur, graduating in 2028.
+            </p>
+            <p>
+              In summer 2026 I shipped features to real users as an intern at Ascure Technologies, and worked on
+              open-source telecom infrastructure as an LFX mentee at Magma Core. Alongside that, I build my own products
+              and write down where they fall short.
+            </p>
+          </div>
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <a className="button" href={person.resume} target="_blank" rel="noopener noreferrer">
+              Open my resume
+            </a>
+            <Link to="/contact" className="link">
+              Write to me
+            </Link>
+          </div>
+        </div>
+        <Frame room="about" alt="An archery target made of blocks, with an arrow in the middle." className="mt-8 h-[22rem] lg:col-span-6 lg:mt-0 lg:h-[calc(100svh-120px)]" />
+      </header>
 
+      <div className="sheet space-y-24 py-20 lg:space-y-32 lg:py-32">
     <Section id="experience" title="Experience">
       <ul className="space-y-10">
         {experience.map((job) => (
           <li key={job.place}>
-            <h3 className="text-subhead">
+            <h3 className="text-lead">
               {job.role}, {job.place}
             </h3>
             <p className="mt-1 text-small text-muted">
@@ -79,7 +94,7 @@ const About = () => (
       <ul className="space-y-8">
         {education.map((school) => (
           <li key={school.title}>
-            <h3 className="text-subhead">{school.title}</h3>
+            <h3 className="text-lead">{school.title}</h3>
             <p className="mt-1 text-small text-muted">
               {school.place}. {school.when}.
             </p>
@@ -93,7 +108,7 @@ const About = () => (
       <ul className="max-w-read space-y-6">
         {principles.map((principle) => (
           <li key={principle.title}>
-            <h3 className="text-subhead">{principle.title}</h3>
+            <h3 className="text-lead">{principle.title}</h3>
             <p className="mt-1 text-muted">{principle.body}</p>
           </li>
         ))}
@@ -104,8 +119,8 @@ const About = () => (
       <p className="max-w-read text-muted">Each one is listed with where I used it.</p>
       {skillGroups.map((group) => (
         <div key={group.title} className="mt-8">
-          <h3 className="text-subhead">{group.title}</h3>
-          <dl className="mt-3 border-t border-rule">
+          <h3 className="text-lead">{group.title}</h3>
+          <dl className="mt-3 border-t-2 border-ink">
             {group.skills.map((skill) => (
               <div key={skill.name} className="grid gap-x-6 border-b border-rule py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                 <dt>{skill.name}</dt>
@@ -123,9 +138,9 @@ const About = () => (
       <div className="space-y-8">
         {wins.map((group) => (
           <div key={group.title}>
-            <h3 className="text-subhead">{group.title}</h3>
+            <h3 className="text-lead">{group.title}</h3>
             {group.note && <p className="text-small text-muted">{group.note}</p>}
-            <ul className="mt-3 border-t border-rule">
+            <ul className="mt-3 border-t-2 border-ink">
               {group.items.map((item) => (
                 <li key={item.name} className="border-b border-rule py-3 sm:flex sm:justify-between sm:gap-x-6">
                   <span>{item.name}</span>
@@ -139,7 +154,9 @@ const About = () => (
         ))}
       </div>
     </Section>
-  </div>
-);
+      </div>
+    </>
+  );
+};
 
 export default About;

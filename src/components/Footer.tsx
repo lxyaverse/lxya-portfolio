@@ -1,32 +1,26 @@
 import { person } from '../data/site';
 
+const links = [
+  { label: 'Email', href: `mailto:${person.email}` },
+  { label: 'GitHub', href: person.github },
+  { label: 'LinkedIn', href: person.linkedin },
+  { label: 'Resume', href: person.resume },
+];
+
 const Footer = () => (
-  <footer className="mt-24 border-t border-rule">
-    <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-small">
-      <p className="text-muted">
-        {person.name}, {person.location}
+  <footer className="relative z-[2] bg-room">
+    <div className="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-6 py-12">
+      <p className="max-w-[30rem]">
+        Made by {person.name} in {person.location.split(',')[0]}. Every page here is built from the same 720 blocks, drawn with Three.js.
       </p>
       <ul className="flex flex-wrap gap-x-6">
-        <li>
-          <a className="link" href={`mailto:${person.email}`}>
-            Email
-          </a>
-        </li>
-        <li>
-          <a className="link" href={person.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-        </li>
-        <li>
-          <a className="link" href={person.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-        </li>
-        <li>
-          <a className="link" href={person.resume} target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
-        </li>
+        {links.map(({ label, href }) => (
+          <li key={label}>
+            <a className="link" href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+              {label}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </footer>

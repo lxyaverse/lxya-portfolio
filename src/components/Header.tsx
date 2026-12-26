@@ -13,7 +13,7 @@ const toggleTheme = () => {
 };
 
 const linkStyle =
-  'flex min-h-[44px] items-center text-small underline-offset-8 hover:underline aria-[current=page]:text-rust aria-[current=page]:underline';
+  'flex min-h-[44px] items-center underline-offset-8 hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-[3px]';
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -34,20 +34,15 @@ const Header = () => {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-rule bg-paper">
+    <header className="relative z-20">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6">
-        <Link to="/" className="flex min-h-[64px] items-center font-display text-subhead">
+        <Link to="/" className="flex min-h-[72px] items-center font-display text-[1.125rem]">
           {person.name}
         </Link>
 
-        <div className="ml-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="js-only grid h-11 w-11 place-items-center text-muted hover:text-ink"
-            aria-label="Switch between light and dark theme"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <div className="ml-auto flex items-center gap-1">
+          <button type="button" onClick={toggleTheme} className="js-only grid h-11 w-11 place-items-center rounded hover:bg-fg/15" aria-label="Switch between light and dark theme">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="10" cy="10" r="7.5" />
               <path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none" />
             </svg>
@@ -58,7 +53,7 @@ const Header = () => {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="site-nav"
-            className="js-only min-h-[44px] px-2 text-small underline-offset-8 hover:underline sm:hidden"
+            className="js-only min-h-[44px] rounded px-3 font-semibold hover:bg-fg/15 sm:hidden"
           >
             {open ? 'Close' : 'Menu'}
           </button>
@@ -67,7 +62,7 @@ const Header = () => {
         <nav
           id="site-nav"
           aria-label="Main"
-          className={`${open ? 'block' : 'hidden'} w-full border-t border-rule py-2 sm:block sm:w-auto sm:border-0 sm:py-0`}
+          className={`${open ? 'block' : 'hidden'} w-full border-y-2 border-fg bg-room py-2 sm:block sm:w-auto sm:border-0 sm:bg-transparent sm:py-0`}
         >
           <ul className="sm:flex sm:gap-8">
             {nav.map(({ to, label }) => (

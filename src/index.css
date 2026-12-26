@@ -1,5 +1,6 @@
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/inter';
+@import '@fontsource/special-gothic-expanded-one/latin-400.css';
+@import '@fontsource-variable/special-gothic/wght.css';
+@import './rooms.css';
 
 @tailwind base;
 @tailwind components;
@@ -8,70 +9,60 @@
 @layer base {
   :root {
     color-scheme: light;
-    --paper: 246 243 236;
-    --surface: 255 253 248;
-    --ink: 28 25 23;
-    --muted: 98 89 80;
-    --rule: 217 209 194;
-    --field: 138 128 115;
-    --rust: 168 71 42;
-    --on-rust: 255 253 248;
-    --project: 168 71 42;
+    --paper: 246 247 247;
+    --surface: 255 255 255;
+    --ink: 22 25 28;
+    --muted: 86 93 100;
+    --rule: 212 217 220;
+    --field: 118 126 134;
   }
 
   .dark {
     color-scheme: dark;
-    --paper: 21 18 16;
-    --surface: 31 26 23;
-    --ink: 245 241 234;
-    --muted: 179 168 156;
-    --rule: 58 50 44;
-    --field: 133 122 110;
-    --rust: 229 138 102;
-    --on-rust: 24 16 12;
-    --project: 229 138 102;
+    --paper: 17 19 22;
+    --surface: 27 30 34;
+    --ink: 238 240 242;
+    --muted: 166 173 180;
+    --rule: 52 57 63;
+    --field: 122 130 138;
   }
 
-  [data-project='driftline'] { --project: 31 95 122; }
-  [data-project='synapse-ai'] { --project: 75 102 52; }
-  [data-project='maplewood'] { --project: 138 90 0; }
-  [data-project='bridgr'] { --project: 122 59 94; }
-  [data-project='decisiongraph'] { --project: 65 74 140; }
-  [data-project='proofrail'] { --project: 29 107 87; }
-
-  .dark [data-project='driftline'] { --project: 127 186 212; }
-  .dark [data-project='synapse-ai'] { --project: 169 196 138; }
-  .dark [data-project='maplewood'] { --project: 224 179 85; }
-  .dark [data-project='bridgr'] { --project: 220 157 191; }
-  .dark [data-project='decisiongraph'] { --project: 167 174 234; }
-  .dark [data-project='proofrail'] { --project: 124 201 179; }
-
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
+  html,
   body {
-    @apply bg-paper font-sans text-body text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-paper font-sans text-body antialiased;
     overflow-wrap: break-word;
   }
 
   h1,
-  h2,
+  h2 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+    min-width: 0;
+  }
+
   h3 {
-    @apply font-display font-normal text-ink;
+    @apply font-semibold;
     text-wrap: balance;
   }
 
   ::selection {
-    background: rgb(var(--rust));
-    color: rgb(var(--on-rust));
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--rust));
+    outline: 3px solid rgb(var(--fg));
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   /* Page headings take focus after a page change so screen readers announce them. */
@@ -81,44 +72,154 @@
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  /* Two grounds: a coloured room with the blocks in it, and a plain sheet for reading. */
+  .room {
+    --fg: var(--room-ink);
+    --bg: var(--room);
+    position: relative;
+    isolation: isolate;
+    background: rgb(var(--room));
+    color: rgb(var(--room-ink));
+    transition: background-color 700ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms linear;
   }
 
-  .section {
-    @apply mt-16 sm:mt-24;
+  .sheet {
+    --fg: var(--ink);
+    --bg: var(--paper);
+    position: relative;
+    z-index: 2;
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+  }
+
+  .blocks,
+  .block-labels {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: max(100vh, 52rem);
+    height: max(100svh, 52rem);
+  }
+
+  .blocks {
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 260ms linear;
+  }
+
+  [data-blocks='live'] > .blocks {
+    opacity: 1;
+  }
+
+  .block-labels {
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 260ms linear;
+  }
+
+  .block-labels span {
+    @apply absolute left-0 top-0 whitespace-nowrap text-small;
+    will-change: transform;
+  }
+
+  .block-labels span[data-strong] {
+    @apply rounded px-2 py-0.5 font-semibold;
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
+  }
+
+  .frame {
+    position: relative;
+    z-index: 1;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .frame > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    transition: opacity 260ms linear;
+  }
+
+  [data-blocks='live'] .frame > img {
+    opacity: 0;
+    animation: none;
+  }
+
+  .wrap {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
   }
 
   .link {
-    @apply inline-flex min-h-[44px] items-center text-rust underline decoration-1 underline-offset-4 hover:decoration-2;
+    @apply inline-flex min-h-[44px] items-center underline decoration-1 underline-offset-4 hover:decoration-[3px];
   }
 
   /* For links inside sentences and lists, where a tall target would break the line. */
   .link-inline {
-    @apply text-rust underline decoration-1 underline-offset-4 hover:decoration-2;
+    @apply underline decoration-1 underline-offset-4 hover:decoration-[3px];
+  }
+
+  .sheet .link,
+  .sheet .link-inline {
+    color: rgb(var(--accent));
   }
 
   .button {
-    @apply inline-flex min-h-[44px] items-center justify-center rounded bg-rust px-6 text-small font-medium text-on-rust;
+    @apply inline-flex min-h-[48px] items-center justify-center rounded px-6 font-semibold;
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
+    border: 2px solid rgb(var(--fg));
+    transition: background-color 140ms linear, color 140ms linear;
   }
 
   .button:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    background: transparent;
+    color: rgb(var(--fg));
+  }
+
+  .button:active {
+    transform: translateY(2px);
   }
 
   .button[disabled] {
-    opacity: 0.7;
-    text-decoration: none;
+    opacity: 0.6;
+  }
+
+  /* A choice in a model's controls. */
+  .chip {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center rounded px-4 text-small;
+    border: 1.5px solid rgb(var(--fg));
+    transition: background-color 140ms linear, color 140ms linear;
+  }
+
+  .chip:hover {
+    background: rgb(var(--fg) / 0.12);
+  }
+
+  .chip[aria-pressed='true'],
+  input:checked + .chip {
+    @apply font-semibold;
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
+  }
+
+  input:focus-visible + .chip {
+    outline: 3px solid rgb(var(--fg));
+    outline-offset: 3px;
   }
 
   .input {
-    @apply block w-full rounded border border-field bg-surface px-4 py-3 text-body text-ink;
+    @apply block min-h-[48px] w-full rounded px-4 py-3 text-body;
+    background: rgb(var(--surface));
+    color: rgb(var(--ink));
+    border: 2px solid rgb(var(--fg));
   }
 
   .input[aria-invalid='true'] {
-    @apply border-rust;
-    border-width: 2px;
+    border-style: dashed;
   }
 }
 
@@ -131,55 +232,37 @@ html:not(.js) #site-nav {
   display: block;
 }
 
-/* Line figures. The finished drawing is the default; JavaScript only holds it back briefly
-   for figures further down a large screen. */
-.figure {
-  @apply block h-auto w-full text-project;
+/* On the home page the visitor watches the first model being built, so its finished picture waits.
+   It steps in only if the blocks are slow to load or cannot run. */
+html.js .room:not([data-blocks]) .frame[data-build] > img {
+  opacity: 0;
+  animation: step-in 400ms linear 2600ms forwards;
 }
 
-.figure [data-line] {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
+@keyframes step-in {
+  to {
+    opacity: 1;
+  }
 }
 
-.figure[data-draw='wait'] [data-line] {
-  stroke-dashoffset: 1;
-}
-
-.figure[data-draw='go'] [data-line] {
-  transition: stroke-dashoffset 900ms ease-out;
-}
-
-/* Page changes: a quick fade, only after the first page has loaded. */
-@keyframes fade {
+/* Text on a new page rises a little while the blocks are still flying. Only after the first page. */
+@keyframes rise {
   from {
     opacity: 0;
+    transform: translateY(14px);
   }
 }
 
-[data-moved] .fade {
-  animation: fade 160ms ease-out;
+[data-moved] .rise {
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-/* How-it-works diagram: arrows point down on phones and across on wide screens. */
-.flow li + li::before {
-  content: '';
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border: solid rgb(var(--project));
-  border-width: 0 2px 2px 0;
-  top: -21px;
-  left: 28px;
-  transform: rotate(45deg);
+[data-moved] .rise-2 {
+  animation-delay: 90ms;
 }
 
-@media (min-width: 1024px) {
-  .flow li + li::before {
-    top: 28px;
-    left: -19px;
-    transform: rotate(-45deg);
-  }
+.swap {
+  animation: rise 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -188,5 +271,9 @@ html:not(.js) #site-nav {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  html.js .room:not([data-blocks]) .frame[data-build] > img {
+    opacity: 1;
   }
 }

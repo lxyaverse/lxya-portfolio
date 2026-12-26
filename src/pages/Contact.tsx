@@ -1,5 +1,7 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
+import { envelopeModel } from '../blocks/models';
+import { Frame, useModel } from '../blocks/Stage';
 import { person } from '../data/site';
 
 const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
@@ -23,6 +25,8 @@ const Contact = () => {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const element = useRef<HTMLFormElement>(null);
+  const gone = status === 'sent';
+  useModel(useMemo(() => envelopeModel(gone ? 'sent' : 'waiting'), [gone]));
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -77,52 +81,34 @@ const Contact = () => {
 
   const problem = (name: Field) =>
     errors[name] && (
-      <p id={`${name}-error`} className="mt-2 text-small text-rust">
+      <p id={`${name}-error`} className="mt-2 text-small font-semibold">
         {errors[name]}
       </p>
     );
 
   return (
-    <div className="wrap fade">
-      <header className="pt-16 sm:pt-24">
-        <h1 tabIndex={-1} className="text-title">
-          Contact
-        </h1>
-        <p className="mt-4 max-w-read text-subhead">{person.status}</p>
-      </header>
+    <div className="wrap grid gap-x-16 pb-20 lg:min-h-[calc(100svh-72px)] lg:grid-cols-12">
+      <div className="contents lg:col-span-6 lg:block lg:pt-8">
+        <header className="rise relative z-10 pt-4 lg:pt-0">
+          <h1 tabIndex={-1} className="text-title">
+            Write to me
+          </h1>
+          <p className="mt-4 max-w-read text-lead">{person.status}</p>
+          <p className="mt-3 flex flex-wrap items-center gap-x-6">
+            <a className="link break-all font-semibold" href={`mailto:${person.email}`}>
+              {person.email}
+            </a>
+            <a className="link" href={person.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a className="link" href={person.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </p>
+        </header>
 
-      <div className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <dl className="space-y-5">
-          <div>
-            <dt className="text-small text-muted">Email</dt>
-            <dd>
-              <a className="link break-all" href={`mailto:${person.email}`}>
-                {person.email}
-              </a>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-small text-muted">Elsewhere</dt>
-            <dd className="flex gap-x-6">
-              <a className="link" href={person.github} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-              <a className="link" href={person.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-small text-muted">Location</dt>
-            <dd className="mt-2">{person.location}</dd>
-          </div>
-        </dl>
-
-        <form ref={element} onSubmit={submit} noValidate aria-labelledby="form-title" className="js-only max-w-read">
-          <h2 id="form-title" className="text-heading">
-            Send a message
-          </h2>
-          <div className="mt-6 space-y-6">
+        <form ref={element} onSubmit={submit} noValidate aria-label="Send a message" className="rise rise-2 js-only relative z-10 order-last mt-6 max-w-[36rem]">
+          <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="name">Name</label>
               <input type="text" autoComplete="name" required {...bind('name')} />
@@ -133,24 +119,22 @@ const Contact = () => {
               <input type="email" autoComplete="email" required {...bind('email')} />
               {problem('email')}
             </div>
-            <div>
-              <label htmlFor="subject">
-                Subject <span className="text-muted">(optional)</span>
-              </label>
+            <div className="sm:col-span-2">
+              <label htmlFor="subject">Subject (optional)</label>
               <input type="text" {...bind('subject')} />
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor="message">Message</label>
-              <textarea rows={6} required {...bind('message')} />
+              <textarea rows={5} required {...bind('message')} />
               {problem('message')}
             </div>
           </div>
-          <button type="submit" className="button mt-6" disabled={status === 'sending'}>
+          <button type="submit" className="button mt-5" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending' : 'Send message'}
           </button>
           <div role="status" className="mt-4 min-h-[3rem]">
-            {status === 'sending' && <p className="text-muted">Sending your message.</p>}
-            {status === 'sent' && <p>Your message was sent. I will reply by email.</p>}
+            {status === 'sending' && <p>Sending your message.</p>}
+            {status === 'sent' && <p className="font-semibold">Your message was sent. I will reply by email.</p>}
             {status === 'failed' && (
               <p>
                 Your message was not sent. It is still in the form, or you can email me at{' '}
@@ -163,6 +147,11 @@ const Contact = () => {
           </div>
         </form>
       </div>
+      <Frame
+        room="contact"
+        alt={gone ? 'A large tick made of blocks.' : 'An airmail envelope made of blocks, closed with a red seal.'}
+        className="mt-6 h-[17rem] lg:sticky lg:top-0 lg:col-span-6 lg:mt-0 lg:h-[calc(100svh-104px)]"
+      />
     </div>
   );
 };

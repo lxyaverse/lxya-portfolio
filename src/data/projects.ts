@@ -13,6 +13,12 @@ export interface Project {
   kind: string;
   /** One line, used on cards, at the top of the page and in search results. */
   summary: string;
+  /** The question its model answers. */
+  question: string;
+  /** What the model stands for, for people who cannot see it. */
+  model: string;
+  /** Where the rule in the model comes from. */
+  origin: string;
   categories: Category[];
   stack: string[];
   liveUrl?: string;
@@ -41,6 +47,11 @@ export const projects: Project[] = [
     name: 'Driftline',
     kind: 'Esports scouting tool',
     summary: 'Finds when a League of Legends team changed how it plays, and says how sure it is.',
+    question: 'In which game did this team change?',
+    model:
+      'Forty games in a row, with blocks piled up behind the game where the team most likely changed.',
+    origin:
+      'This is Driftline’s own detector, rewritten for the browser and checked against the original on 150 random seasons. The games are made up.',
     categories: ['web-app'],
     stack: ['Python', 'FastAPI', 'DuckDB', 'React', 'TypeScript'],
     liveUrl: 'https://driftline-psi-gray.vercel.app/',
@@ -93,6 +104,11 @@ export const projects: Project[] = [
     name: 'Synapse AI',
     kind: 'Study tutor',
     summary: 'Turns your study notes into a tutor that shows the page behind each answer.',
+    question: 'Which page holds the answer?',
+    model:
+      'Six pages of notes made of blocks, one block a word. Pages that share words with the question rise up.',
+    origin:
+      'The word count and the label are Synapse AI’s own. The full app first finds passages by meaning, and then Gemini writes the answer. The notes are samples.',
     categories: ['ai', 'web-app'],
     stack: ['React', 'FastAPI', 'Python', 'FAISS', 'Gemini API', 'SQLite'],
     liveUrl: 'https://synapse-ai-three-omega.vercel.app/',
@@ -132,6 +148,11 @@ export const projects: Project[] = [
     name: 'Maplewood',
     kind: 'Multiplayer study town',
     summary: 'A calm autumn town in the browser where friends sit down and study together.',
+    question: 'How do your footprints reach a friend?',
+    model:
+      'Two copies of the same autumn ground side by side. A walker leaves footprints on the left, and the same prints appear on the right a moment later.',
+    origin:
+      'A small model of how the game does it, made for this page.',
     categories: ['web-app'],
     stack: ['Three.js', 'JavaScript', 'Node.js', 'WebSockets'],
     liveUrl: 'https://maplewood.onrender.com/',
@@ -184,6 +205,11 @@ export const projects: Project[] = [
     name: 'Bridgr',
     kind: 'Freelance marketplace',
     summary: 'Ranks developers for a project and shows how each score was worked out.',
+    question: 'Why did this developer come first?',
+    model:
+      'Six towers of blocks, one for each developer. Every block is one point for skills, budget or activity.',
+    origin:
+      'This is Bridgr’s own scoring, copied from the repo with its demo profiles. Nobody here is real.',
     categories: ['ai', 'web-app'],
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Amazon Aurora', 'NVIDIA NIM'],
     liveUrl: 'https://bridgr-marketplace.vercel.app/',
@@ -235,6 +261,11 @@ export const projects: Project[] = [
     name: 'DecisionGraph',
     kind: 'Jira app',
     summary: 'Warns you when a Jira issue goes against a decision your team already wrote down.',
+    question: 'Does this ticket break a rule?',
+    model:
+      'A ticket in front of five written decisions. A bridge of blocks runs to every decision the ticket touches.',
+    origin:
+      'This is DecisionGraph’s own matching rule with the demo decisions from its repo.',
     categories: ['ai', 'developer-tool'],
     stack: ['Atlassian Forge', 'JavaScript', 'React', 'Rovo', 'Jest'],
     sourceUrl: 'https://github.com/lxyaverse/decisiongraph-forge',
@@ -278,6 +309,11 @@ export const projects: Project[] = [
     name: 'ProofRail',
     kind: 'Command-line checker',
     summary: 'Checks an AI agent’s “done” against real files and test runs.',
+    question: 'The agent says it is done. Is it?',
+    model:
+      'A train carrying a claim rides through three checks and ends at a platform for pass, inconclusive or fail.',
+    origin:
+      'These are ProofRail’s own verdict rules. The evidence here is made up, while the real tool reads your files.',
     categories: ['developer-tool'],
     stack: ['Python', 'pytest', 'JavaScript'],
     sourceUrl: 'https://github.com/lxyaverse/stitch_proofrail_ai_verification_platform',
@@ -323,8 +359,6 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-export const featured: Slug[] = ['driftline', 'synapse-ai', 'maplewood'];
 
 export const getProject = (slug?: string) => projects.find((project) => project.slug === slug);
 

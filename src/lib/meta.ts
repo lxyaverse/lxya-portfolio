@@ -28,12 +28,12 @@ export const metaFor = (pathname: string): PageMeta => {
 
   switch (path) {
     case '/':
-      return page('/', `${person.name} | Full-stack developer`, `${person.pitch} ${person.intro}`, 'home');
+      return page('/', `${person.name} | Full-stack developer`, `Six projects you can run on the page. ${person.intro}`, 'home');
     case '/work':
       return page(
         path,
         `Work | ${person.name}`,
-        'Six projects by Lakshya Mittal: AI tools, web apps and developer tools, each with its proof and its limits.',
+        'Six projects by Lakshya Mittal that you can run on the page: AI tools, web apps and developer tools, each with its proof and its limits.',
         'work'
       );
     case '/about':
