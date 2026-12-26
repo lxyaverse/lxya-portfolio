@@ -16,7 +16,7 @@ export const personalInfo = {
   location: 'Jaipur, Rajasthan, India',
   social: {
     github: 'https://github.com/lxyaverse',
-    linkedin: 'https://www.linkedin.com/in/lakshya-mittal-369120327/',
+    linkedin: 'https://www.linkedin.com/in/lxyaverse/',
     email: 'mailto:lakshyamittal583@gmail.com'
   },
   resumeUrl: 'https://drive.google.com/file/d/1peHtRMgPccR7kMWBHIz1U5-1f6bxMUUP/view?usp=sharing'

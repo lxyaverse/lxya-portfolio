@@ -3,7 +3,7 @@
 Jaipur, Rajasthan, India  
 Phone: +91 9461504250  
 Email: lakshyamittal583@gmail.com  
-LinkedIn: https://www.linkedin.com/in/lakshya-mittal-369120327/  
+LinkedIn: https://www.linkedin.com/in/lxyaverse/  
 GitHub: https://github.com/lxyaverse  
 Portfolio: https://lxyaverse.me  
 
