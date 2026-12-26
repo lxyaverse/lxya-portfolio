@@ -1,7 +1,7 @@
 // Single source of truth for the site's content.
 // Every section reads from here, so copy changes never require touching a component.
 
-export const SITE_URL = 'https://lakshya-dev.vercel.app';
+export const SITE_URL = 'https://lxyaverse.me';
 
 export const personalInfo = {
   name: 'Lakshya Mittal',
