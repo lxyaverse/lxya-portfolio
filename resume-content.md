@@ -4,7 +4,8 @@ Jaipur, Rajasthan, India
 Phone: +91 9461504250  
 Email: lakshyamittal583@gmail.com  
 LinkedIn: https://www.linkedin.com/in/lakshya-mittal-369120327/  
-GitHub: https://github.com/lxyaverse
+GitHub: https://github.com/lxyaverse  
+Portfolio: https://lxyaverse.me  
 
 ## Professional Summary
 Full-Stack Developer and AI/Cloud enthusiast who completed a Full-Stack Developer internship at Ascure Technologies and was selected as an LFX 2026 Mentee at Magma Core (Linux Foundation). GSSoC '26 open-source contributor. Experienced building production-grade web applications with Next.js, React, TypeScript, Firebase, and PostgreSQL. Interested in cloud-native systems, AI integration, and scalable Full-Stack engineering.
