@@ -1540,7 +1540,7 @@ function updateWorld(dt) {
   WORLD.hallLight && (WORLD.hallLight.intensity = 3.4 * (1 + gold * 1.4) * (1 + Math.sin(clock * .43) * .045));
   WORLD.moon.material.color.copy(RED).lerp(GOLD, gold);
   WORLD.moonHalo.material.opacity = .44 + gold * .16 + Math.sin(clock * .34) * .05;
-  WORLD.moonHalo.material.color.setRGB(1, 1 + gold * .1, 1 - gold * .7);
+  WORLD.moonHalo.material.color.setRGB(1 + gold, 1 + gold * .05, 1 - gold * .6);
   WORLD.moonLight.color.setRGB(1, .36 + gold * .36, .2 + gold * .12);
 
   LANTERNS.forEach((L, i) => {
