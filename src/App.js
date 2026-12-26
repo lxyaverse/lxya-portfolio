@@ -14,10 +14,12 @@ import Intro from './components/Intro';
 import TechRibbon from './components/three/TechRibbon';
 import { CursorGlow } from './components/three/Extras';
 import useReveal from './hooks/useReveal';
+import useHashScroll from './hooks/useHashScroll';
 import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   useReveal();
+  useHashScroll();
 
   return (
     <div className="min-h-screen bg-paper">
