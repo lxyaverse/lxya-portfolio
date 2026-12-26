@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Figure from '../components/Figure';
 import { getProject, nextProject } from '../data/projects';
 import type { Project } from '../data/projects';
-import { land, prepareFlight, startFlight } from '../lib/figureFlight';
+import { land, startFlight } from '../lib/figureFlight';
 import NotFound from './NotFound';
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -28,10 +28,6 @@ const Story = ({ project }: { project: Project }) => {
   const next = nextProject(project.slug);
 
   useLayoutEffect(() => land(project.slug, figure.current), [project.slug]);
-  useEffect(() => {
-    const timer = window.setTimeout(prepareFlight, 1500);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   return (
     <article className="wrap" data-project={project.slug}>

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
+import { prepareOnFirstMove } from '../lib/figureFlight';
 import { applyMeta, metaFor } from '../lib/meta';
 import Footer from './Footer';
 import Header from './Header';
@@ -14,6 +15,8 @@ const Layout = () => {
   useLayoutEffect(() => {
     if (moved) document.documentElement.dataset.moved = '';
   }, [moved]);
+
+  useEffect(prepareOnFirstMove, []);
 
   // After moving to another page: update the tags and hand focus to the new heading.
   useEffect(() => {

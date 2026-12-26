@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/projects';
-import { prepareFlight, startFlight } from '../lib/figureFlight';
+import { startFlight } from '../lib/figureFlight';
 import Figure from './Figure';
 
 interface Props {
@@ -11,11 +11,6 @@ interface Props {
 
 const ProjectRow = ({ project, heading: Heading = 'h2' }: Props) => {
   const row = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const timer = window.setTimeout(prepareFlight, 1500);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   return (
     <article
@@ -31,8 +26,6 @@ const ProjectRow = ({ project, heading: Heading = 'h2' }: Props) => {
         <Heading className="mt-1 text-heading">
           <Link
             to={`/work/${project.slug}`}
-            onPointerEnter={prepareFlight}
-            onFocus={prepareFlight}
             onClick={() => row.current && startFlight(project.slug, row.current)}
             className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
           >
