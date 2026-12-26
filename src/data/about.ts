@@ -93,7 +93,6 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: 'PostgreSQL, Amazon Aurora', usedIn: ['bridgr'] },
       { name: 'MongoDB', usedIn: [repo('Placement Cell', 'TPC')] },
       { name: 'Firebase', usedIn: [ascure] },
-      { name: 'WordPress plugins', usedIn: [repo('WardWatch', 'wardwatch')] },
     ],
   },
   {

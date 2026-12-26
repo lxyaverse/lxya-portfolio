@@ -8,6 +8,7 @@ Read MASTER_PROMPT.md first, then continue from **Next**.
 
 ## Next
 - Merged into `main` on 26 December 2026, with Lakshya's approval. To undo it, revert the merge commit.
+- On `redesign/multipage` only, not merged: WordPress removed from the skills list.
 - Still open: the contact form under **Blocked**, and the questions at the end.
 
 ## Checks (26 December 2026, production build served locally)
@@ -34,7 +35,7 @@ Read MASTER_PROMPT.md first, then continue from **Next**.
 | AWS, Amazon Aurora | bridgr-marketplace `lib/db/db.ts` signs in to the database with AWS IAM |
 | MongoDB | TPC `backend/models` |
 | Express.js | alumni-mentorship-portal `server.js`, TPC `backend/server.js` |
-| WordPress | wardwatch plugin |
+| WordPress | **Not confirmed.** The only proof, the wardwatch plugin, was committed from an account Lakshya has not confirmed. Left out. |
 | Hugo, GitHub Actions | ai-with-lxya, `.github/workflows/hugo.yml` |
 | Stripe Escrow | **Not proven.** Bridgr simulates it in `lib/payments.ts`. Left out. |
 
@@ -56,8 +57,9 @@ Read MASTER_PROMPT.md first, then continue from **Next**.
 - `~/.claude/usage.json` does not exist. The status line only runs in Claude Code's terminal, so usage is unknown and the branch is pushed after every phase.
 
 ## Questions for Lakshya
-- Synapse AI: what was one hard technical choice, and why? The repo does not record one, so the section is left out.
-- Synapse AI: were AI coding agents used to build it? The page says nothing either way.
-- Screenshots wanted: Synapse AI after sign-in, DecisionGraph's Jira panel, and a Bridgr match list with the first row fully visible.
-- Stripe Escrow: is there a project that really uses it?
-- WardWatch (the WordPress proof) was committed from another GitHub account. Is that yours?
+Asked on 26 December 2026. The answer was "I don't know", so nothing was added to the pages.
+- Synapse AI, one hard technical choice and why: not known. The section stays out.
+- Synapse AI, were AI coding agents used: not known. The commits do not say, so the page says nothing either way.
+- Stripe Escrow: no project named. It stays out.
+- WardWatch account: not confirmed, so WordPress was removed from the skills list. A "yes" is enough to put it back.
+- Screenshots: none yet. Wanted: Synapse AI after sign-in, DecisionGraph's Jira panel, and a Bridgr match list with the first row fully visible.
