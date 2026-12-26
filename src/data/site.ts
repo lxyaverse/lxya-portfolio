@@ -10,7 +10,7 @@ export const person = {
   email: 'lakshyamittal583@gmail.com',
   location: 'Jaipur, Rajasthan, India',
   github: 'https://github.com/lxyaverse',
-  linkedin: 'https://www.linkedin.com/in/lakshya-mittal01/',
+  linkedin: 'https://www.linkedin.com/in/lxyaverse/',
   resume: 'https://drive.google.com/file/d/1peHtRMgPccR7kMWBHIz1U5-1f6bxMUUP/view?usp=sharing',
 };
 

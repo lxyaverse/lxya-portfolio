@@ -6,7 +6,7 @@
 - `main` is the old one-page site. The first redesign was merged on 26 December 2026 and taken back the same day.
 
 ## Before merging into `main`
-Revert commit `21ce7d5` on `main` first. It undid the first redesign, so without this git leaves out the
+Revert commit `21ce7d5` on `main` first, and keep the LinkedIn change `20c74e0`, which is already in this branch. It undid the first redesign, so without this git leaves out the
 older half of this branch.
 
 ## Checks (27 December 2026, production build served locally)
