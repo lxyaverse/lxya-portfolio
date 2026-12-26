@@ -11,7 +11,7 @@ const NotFound = () => {
         <h1 tabIndex={-1} className="text-title">
           This page fell apart
         </h1>
-        <p className="mt-5 max-w-read text-lead">Nothing lives at this address. You can kick the blocks, or pick a page that still stands.</p>
+        <p className="mt-5 max-w-read text-lead">Nothing lives at this address, but you can kick the blocks.</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
           <Link to="/" className="button">
             Go home

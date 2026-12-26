@@ -117,8 +117,9 @@ const About = () => {
 
     <Section id="skills" title="Skills">
       <p className="max-w-read text-muted">Each one is listed with where I used it.</p>
+      <div className="mt-8 grid gap-x-12 gap-y-12 xl:grid-cols-2">
       {skillGroups.map((group) => (
-        <div key={group.title} className="mt-8">
+        <div key={group.title}>
           <h3 className="text-lead">{group.title}</h3>
           <dl className="mt-3 border-t-2 border-ink">
             {group.skills.map((skill) => (
@@ -132,10 +133,11 @@ const About = () => {
           </dl>
         </div>
       ))}
+      </div>
     </Section>
 
     <Section id="wins" title="Results and certificates">
-      <div className="space-y-8">
+      <div className="grid gap-x-12 gap-y-12 xl:grid-cols-2">
         {wins.map((group) => (
           <div key={group.title}>
             <h3 className="text-lead">{group.title}</h3>

@@ -34,7 +34,7 @@ const Work = () => {
             Six projects came out of this box
           </h1>
           <p className="mt-5 max-w-read text-lead">
-            Open one and its page lets you run the idea first. After that come the problem, the proof and the limits.
+            Open one and run its idea before you read about it.
           </p>
           <div role="group" aria-label="Filter projects" className="js-only mt-7 flex flex-wrap gap-2">
             {filterButton(null, 'All')}

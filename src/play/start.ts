@@ -16,7 +16,7 @@ const season = (text: string) => [...text].map((mark) => mark === '1');
 export const seasons = [
   { label: 'Changed once', games: season('0010000100010000001000101110111101111011') },
   { label: 'Never changed', games: season('0110100101101001011010110010110100101101') },
-  { label: 'Changed twice', games: season('0000100000010111111101111100001000010000') },
+  { label: 'Changed twice', games: season('0000100000001111101111111110000010000000') },
 ];
 if (seasons.some(({ games }) => games.length !== GAMES)) throw new Error('Every season needs 40 games');
 

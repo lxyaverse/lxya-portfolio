@@ -27,7 +27,7 @@ module.exports = {
     },
     fontSize: {
       hero: ['clamp(2.5rem, 6.1vw, 5.75rem)', { lineHeight: '0.98', letterSpacing: '-0.02em' }],
-      title: ['clamp(2.25rem, 4.9vw, 4.5rem)', { lineHeight: '1', letterSpacing: '-0.02em' }],
+      title: ['clamp(min(2.25rem, 10.2vw), 4.9vw, 4.5rem)', { lineHeight: '1', letterSpacing: '-0.02em' }],
       section: ['clamp(1.75rem, 3.4vw, 3rem)', { lineHeight: '1.06', letterSpacing: '-0.015em' }],
       result: ['clamp(1.5rem, 2.2vw, 2rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
       lead: ['clamp(1.1875rem, 1.6vw, 1.4375rem)', { lineHeight: '1.45' }],

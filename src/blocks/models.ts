@@ -272,11 +272,12 @@ export const bridgrModel = (order: string[], ranked: Scored[], out: string[]): M
     const place = ranked.findIndex(({ person }) => person.id === id);
     return place < 0 ? ranked.length + out.indexOf(id) : place;
   };
-  const x = (id: string) => (seat(id) - 2.5) * 6.4;
+  // Best on the right, so the towers climb away from the words on the left of the page.
+  const x = (id: string) => (2.5 - seat(id)) * 6.4;
   return {
     key: 'bridgr',
     bounds: [-19.4, 0, -3.2, 19.4, 11.6, 3.2],
-    view: tilt([0.62, 0.4], [0.92, 0.5]),
+    view: tilt([-0.62, 0.4], [-0.92, 0.5]),
     draw: (put) => {
       order.forEach((id, person) => {
         const row = ranked.find((item) => item.person.id === id);
@@ -439,7 +440,7 @@ export const proofrailModel = (checks: Verdict[], verdict: Verdict): Model => {
       ...['Files', 'Tests', 'Values'].slice(0, checks.length).map((text, gate) => ({ text, at: [-13 + gate * 8, 9.9, 0] as [number, number, number] })),
       ...(['pass', 'inconclusive', 'fail'] as Verdict[]).map((name) => ({
         text: name[0].toUpperCase() + name.slice(1),
-        at: [23.5, name === verdict ? 5.4 : 3.2, lane[name] * 1.2] as [number, number, number],
+        at: [22.5, 3, lane[name] * 1.75] as [number, number, number],
         strong: name === verdict,
       })),
     ],

@@ -3,53 +3,38 @@
 This file is the final word. Advice from any tool that conflicts with it is ignored.
 
 ## Idea
-A quiet, printed-page look that lets the work speak. Each project owns one **line figure** and one
-**accent colour**. Both appear on its card and at the top of its page, and nowhere else.
+**One box of 720 blocks builds every page.** The blocks stay on screen while pages change: they fly apart and
+rebuild into the next model. Each project's model runs that project's own rule, so a visitor tries the idea
+before reading about it. Every project is a room with its own strong colour.
 
-## Keep
-Cream background, rust accent, serif headings, light and dark themes.
+## Rules for the models
+- Always exactly 720 blocks (`BLOCKS` in `src/blocks/types.ts`). A model that needs fewer hides none: it finds them a job.
+- A model shows a real result. The rule comes from the project's repo, rewritten in `src/rules/`, and
+  `npm run check:rules -- <folder with the repos>` must say it matches the original.
+- Made-up input is labelled as made up, on the page.
+- Everything a model shows is also written in the text beside it.
+- Reduced motion gets finished models with no flight. No WebGL or no JavaScript gets the still picture in `public/posters/`.
 
 ## Never
-Blurred blobs, floating pills, moving strips, flip cards, section numbers, carousels, spaced-out capitals,
-watermark words, gradients, glass effects, scroll hijacking, custom cursors, full-screen intros, music.
+Gradients, glows, glass, shadows on cards, blurred shapes, floating pills, moving strips, carousels, section numbers,
+spaced-out capitals, a coloured or italic word inside a heading, arrows on links, dots between facts, cards in cards,
+custom cursors, scroll hijacking, loading screens, music.
 
-## Colour (all text pairs meet WCAG AA, checked by `npm run check:contrast`)
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| paper | #F6F3EC | #151210 | page |
-| surface | #FFFDF8 | #1F1A17 | cards, form fields |
-| ink | #1C1917 | #F5F1EA | headings, body |
-| muted | #625950 | #B3A89C | secondary text |
-| rule | #D9D1C2 | #3A322C | hairlines |
-| field | #8A8073 | #857A6E | form borders (3:1) |
-| rust | #A8472A | #E58A66 | links, button, focus ring |
-
-Project accents: Driftline blue, Synapse AI moss, Maplewood ochre, Bridgr plum, DecisionGraph indigo,
-ProofRail green. Values live in `src/index.css` under `[data-project]`.
+## Colour
+- **Rooms:** `src/rooms.css`. Each has a ground, a text colour, a link colour for the plain sheets and six block colours, in both themes.
+- **Sheets:** `src/index.css`. Plain paper for reading: paper, surface, ink, muted, rule, field.
+- `npm run check:contrast` checks 48 pairs against WCAG AA.
 
 ## Type
-Fraunces for headings, Inter for everything else. Sentence case everywhere.
-| Name | Size | Line height |
-| --- | --- | --- |
-| hero | clamp(2.75rem, 7vw, 5rem) | 1 |
-| title | clamp(2.25rem, 5vw, 3.5rem) | 1.05 |
-| heading | clamp(1.5rem, 3vw, 2rem) | 1.2 |
-| subhead | 1.25rem | 1.35 |
-| body | 1.0625rem | 1.65 |
-| small | 0.9375rem | 1.5 |
+Special Gothic Expanded One for headings, Special Gothic for the rest (both SIL Open Font License). Sentence case.
+Sizes live in `tailwind.config.js`: hero, title, section, result, lead, body, small. Reading width is at most 38rem.
 
-Reading width is at most 40rem.
-
-## Space, shape, controls
-- Spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Sections sit 64 px apart on phones, 96 px on desktop.
-- One corner radius: 6 px. No shadows; hairlines separate things.
-- One button: solid rust. Every other action is an underlined text link.
-- Touch targets are at least 44 px tall. The focus ring is 2 px rust with a 3 px gap.
-
-## Figures
-SVG, 320 x 200, 2 px lines, round caps, drawn in the project accent. They draw themselves once when they
-come near the screen. Phones and reduced motion get the finished drawing. No WebGL anywhere.
+## Controls
+- One solid button for the main action. Other actions are underlined links. Choices inside a model are chips.
+- Targets are at least 44 px tall. Driftline's forty game squares are the one exception, at 36 px.
+- The focus ring is 3 px in the room's text colour. One corner radius: 8 px.
 
 ## Motion
-- Main moment: the figure moves from its card to the top of its page in 450 ms (GSAP, already in use).
-- Page changes otherwise fade in 160 ms. With reduced motion, pages change instantly.
+- The blocks are the only show: 1.25 s to rebuild, then still, unless a model is alive (Maplewood, ProofRail's train).
+- Text rises 14 px in 420 ms after a page change. The first page never waits for it.
+- The engine loads after the words, in small steps, and draws fewer pixels on slow devices.

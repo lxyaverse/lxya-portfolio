@@ -53,6 +53,8 @@ export const createEngine = ({ canvas, labels, still, tones }: EngineOptions) =>
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   let ratio = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
+  // Reading the shader log makes the page wait for the graphics card, so it is only read while developing.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== 'production';
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
 
@@ -322,6 +324,8 @@ export const createEngine = ({ canvas, labels, still, tones }: EngineOptions) =>
   let dragging = false;
   let pressed: { x: number; y: number; at: number } | null = null;
   let pointer: { x: number; y: number } | null = null;
+  // A resting mouse must not keep steering, or it would undo the walk buttons.
+  let pointed = false;
 
   const cast = (clientX: number, clientY: number) => {
     const own = canvas.getBoundingClientRect();
@@ -351,6 +355,7 @@ export const createEngine = ({ canvas, labels, still, tones }: EngineOptions) =>
 
   const onMove = (event: PointerEvent) => {
     pointer = { x: event.clientX, y: event.clientY };
+    pointed = true;
     if (pressed && !model?.onPoint) {
       const dx = event.clientX - pressed.x;
       if (!dragging && Math.abs(dx) > 6) dragging = true;
@@ -365,6 +370,7 @@ export const createEngine = ({ canvas, labels, still, tones }: EngineOptions) =>
   const onDown = (event: PointerEvent) => {
     pressed = { x: event.clientX, y: event.clientY, at: performance.now() };
     pointer = { x: event.clientX, y: event.clientY };
+    pointed = true;
     if (event.pointerType === 'mouse') frame?.setPointerCapture(event.pointerId);
     wake();
   };
@@ -394,7 +400,8 @@ export const createEngine = ({ canvas, labels, still, tones }: EngineOptions) =>
 
     if (pointer && frame && !dragging && (begun < 0 || clock - begun > FLIGHT)) {
       const { block, ground: point } = cast(pointer.x, pointer.y);
-      if (model.onPoint && point) model.onPoint(point.x, point.z);
+      if (pointed && model.onPoint && point) model.onPoint(point.x, point.z);
+      pointed = false;
       const grab = block >= 0 && model.canPick?.(block);
       frame.style.cursor = grab ? 'pointer' : model.onPoint ? 'crosshair' : 'grab';
     }
@@ -475,6 +482,8 @@ export const createEngine = ({ canvas, labels, still, tones }: EngineOptions) =>
   };
 
   return {
+    /** Prepares the materials without holding up the page. Wait for it before the first `show`. */
+    ready: () => renderer.compileAsync(scene, camera),
     /** `build` starts the very first model from a loose heap instead of standing finished.
         Same `key`: the blocks slide to their new places. New `key`: they take off and rebuild. */
     show(next: Model, build = false) {
@@ -493,7 +502,7 @@ export const createEngine = ({ canvas, labels, still, tones }: EngineOptions) =>
         start.set(now);
         hueStart.set(hue);
         begun = clock;
-        if (first) turn.x = -0.7;
+        if (first && !still) turn.x = -0.7;
       }
       // Arriving on a finished model: one soft wave to show that the picture is alive.
       if (first && !build) {

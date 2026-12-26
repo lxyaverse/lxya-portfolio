@@ -10,7 +10,7 @@
   :root {
     color-scheme: light;
     --paper: 246 247 247;
-    --surface: 255 255 255;
+    --surface: 253 254 254;
     --ink: 22 25 28;
     --muted: 86 93 100;
     --rule: 212 217 220;
@@ -52,6 +52,12 @@
   h3 {
     @apply font-semibold;
     text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -119,12 +125,13 @@
   }
 
   .block-labels span {
-    @apply absolute left-0 top-0 whitespace-nowrap text-small;
+    @apply absolute left-0 top-0 whitespace-nowrap rounded px-1.5 text-small;
+    background: rgb(var(--room) / 0.84);
     will-change: transform;
   }
 
   .block-labels span[data-strong] {
-    @apply rounded px-2 py-0.5 font-semibold;
+    @apply px-2 py-0.5 font-semibold;
     background: rgb(var(--fg));
     color: rgb(var(--bg));
   }
@@ -185,7 +192,10 @@
   }
 
   .button[disabled] {
-    opacity: 0.6;
+    background: transparent;
+    color: rgb(var(--fg));
+    border-style: dashed;
+    cursor: progress;
   }
 
   /* A choice in a model's controls. */

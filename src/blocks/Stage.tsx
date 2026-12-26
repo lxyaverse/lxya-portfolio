@@ -22,15 +22,8 @@ const roomFor = (pathname: string): Room => {
   return path === '/work' ? 'work' : path === '/about' ? 'about' : path === '/contact' ? 'contact' : 'lost';
 };
 
-const canDraw = () => {
-  try {
-    const context = document.createElement('canvas').getContext('webgl2');
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(context);
-  } catch (error) {
-    return false;
-  }
-};
+/** Lets the browser answer the visitor before the next piece of work. */
+const breath = () => new Promise((next) => setTimeout(next, 0));
 
 /** Holds the one canvas that stays in place while pages change, and paints the room around it. */
 export const StageProvider = ({ children }: { children: ReactNode }) => {
@@ -57,7 +50,7 @@ export const StageProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const wrapper = root.current;
     if (!wrapper || !canvas.current) return undefined;
-    if (!canDraw()) {
+    if (!('WebGL2RenderingContext' in window)) {
       wrapper.dataset.blocks = 'still';
       return undefined;
     }
@@ -67,9 +60,9 @@ export const StageProvider = ({ children }: { children: ReactNode }) => {
     };
     const begin = () =>
       import('./engine')
-        .then(({ createEngine }) => {
+        .then(async ({ createEngine }) => {
           if (gone || !canvas.current) return;
-          engine.current = createEngine({
+          const made = createEngine({
             canvas: canvas.current,
             labels: labels.current ?? undefined,
             still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -78,8 +71,17 @@ export const StageProvider = ({ children }: { children: ReactNode }) => {
               return [0, 1, 2, 3, 4, 5].map((i) => style.getPropertyValue(`--b${i}`).trim());
             },
           });
-          engine.current.setFrame(frame.current);
-          if (wanted.current) engine.current.show(wanted.current, window.location.pathname === '/');
+          // If the graphics card says no, createEngine throws and the still pictures stay.
+          await breath();
+          await made.ready();
+          await breath();
+          if (gone) {
+            made.destroy();
+            return;
+          }
+          engine.current = made;
+          made.setFrame(frame.current);
+          if (wanted.current) made.show(wanted.current, window.location.pathname === '/');
           wrapper.dataset.blocks = 'live';
         })
         .catch(fail);

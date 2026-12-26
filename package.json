@@ -31,6 +31,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:rules": "node scripts/check-rules.mjs",
+    "posters": "node scripts/posters.mjs",
     "share-images": "node scripts/share-images.mjs"
   },
   "eslintConfig": {
