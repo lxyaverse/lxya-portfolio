@@ -1,38 +1,39 @@
 /** @type {import('tailwindcss').Config} */
-const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
-
-// Every value here is described in DESIGN.md.
 module.exports = {
   darkMode: ['class'],
-  content: ['./src/**/*.{ts,tsx}', './public/index.html'],
+  content: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'],
   theme: {
-    colors: {
-      transparent: 'transparent',
-      current: 'currentColor',
-      paper: token('paper'),
-      surface: token('surface'),
-      ink: token('ink'),
-      muted: token('muted'),
-      rule: token('rule'),
-      field: token('field'),
-      rust: token('rust'),
-      'on-rust': token('on-rust'),
-      project: token('project'),
-    },
-    fontFamily: {
-      display: ['Fraunces Variable', 'Georgia', 'Times New Roman', 'serif'],
-      sans: ['Inter Variable', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-    },
-    fontSize: {
-      hero: ['clamp(2.75rem, 7vw, 5rem)', { lineHeight: '1', letterSpacing: '-0.02em' }],
-      title: ['clamp(2.25rem, 5vw, 3.5rem)', { lineHeight: '1.05', letterSpacing: '-0.015em' }],
-      heading: ['clamp(1.5rem, 3vw, 2rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
-      subhead: ['1.25rem', { lineHeight: '1.35' }],
-      body: ['1.0625rem', { lineHeight: '1.65' }],
-      small: ['0.9375rem', { lineHeight: '1.5' }],
-    },
-    borderRadius: { none: '0', DEFAULT: '6px' },
-    extend: { maxWidth: { page: '68rem', read: '40rem' } },
+    extend: {
+      colors: {
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        'paper-alt': 'rgb(var(--paper-alt) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        'ink-muted': 'rgb(var(--ink-muted) / <alpha-value>)',
+        'ink-faint': 'rgb(var(--ink-faint) / <alpha-value>)',
+        rule: 'rgb(var(--rule) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        'accent-soft': 'rgb(var(--accent-soft) / <alpha-value>)',
+        'on-accent': 'rgb(var(--on-accent) / <alpha-value>)'
+      },
+      fontFamily: {
+        display: ['Fraunces Variable', 'Fraunces', 'Georgia', 'Times New Roman', 'serif'],
+        sans: ['Inter Variable', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        mono: ['JetBrains Mono Variable', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+      },
+      fontSize: {
+        display: ['clamp(2.75rem, 7vw, 5.5rem)', { lineHeight: '0.95', letterSpacing: '-0.02em' }],
+        section: ['clamp(2rem, 4.6vw, 3.5rem)', { lineHeight: '1.02', letterSpacing: '-0.015em' }]
+      },
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)'
+      },
+      maxWidth: {
+        prose: '38rem'
+      }
+    }
   },
-  plugins: [],
+  plugins: []
 };
