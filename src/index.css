@@ -564,6 +564,24 @@
   }
 }
 
+/* Opening sequence (components/Intro.jsx) */
+html.intro-pending,
+html.intro-pending body {
+  background-color: rgb(var(--accent));
+}
+
+/* Hides each line until it rises, with room for descenders. Clipping keeps the
+   layout identical to the hero heading, which overflow: hidden would not. */
+.intro-mask {
+  display: block;
+  clip-path: inset(-0.08em -0.3em -0.2em -0.3em);
+}
+
+.intro-line {
+  display: block;
+  transform-origin: 0 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

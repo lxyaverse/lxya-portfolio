@@ -1,83 +1,131 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ensureGsap, prefersReducedMotion } from '../lib/gsapSetup';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { personalInfo } from '../data/mock';
+import { ensureGsap } from '../lib/gsapSetup';
+import { announceReveal, introWillPlay, markIntroSeen } from '../lib/intro';
 
-export const INTRO_KEY = 'lm-intro-seen';
+const FONT_TIMEOUT = 1200;
+const SKIP_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'resize'];
 
-/** Whether the opening sequence will play for this visit. */
-export const introWillPlay = () => {
-  try {
-    return !prefersReducedMotion() && !window.sessionStorage.getItem(INTRO_KEY);
-  } catch (error) {
-    return false;
+/** The box around the letters themselves; the heading's own box spans its whole column. */
+const textBox = (element) => {
+  const range = document.createRange();
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const rects = [];
+  while (walker.nextNode()) {
+    range.selectNodeContents(walker.currentNode);
+    rects.push(...range.getClientRects());
   }
+  const left = Math.min(...rects.map((rect) => rect.left));
+  const top = Math.min(...rects.map((rect) => rect.top));
+  return {
+    left,
+    top,
+    width: Math.max(...rects.map((rect) => rect.right)) - left,
+    height: Math.max(...rects.map((rect) => rect.bottom)) - top,
+  };
 };
 
 /**
- * A short opening sequence: monogram, a counting line, then a curtain that lifts
- * to reveal the page. Plays once per browser session, never under reduced motion.
+ * Opening sequence: the name rises on a solid accent screen, then travels into
+ * its place in the hero while a curved curtain lifts. The curtain holds an exact
+ * copy of the hero heading and both move together, so the colours flip along the
+ * curtain's edge. Any click, key or scroll fast-forwards it.
  */
 const Intro = () => {
   const [active, setActive] = useState(introWillPlay);
-  const rootRef = useRef(null);
-  const countRef = useRef(null);
-  const barRef = useRef(null);
+  const curtainRef = useRef(null);
+  const nameRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.documentElement.classList.remove('intro-pending');
     if (!active) return undefined;
-    const { gsap } = ensureGsap();
-    const counter = { value: 0 };
-    const previousOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          try {
-            window.sessionStorage.setItem(INTRO_KEY, '1');
-          } catch (error) {
-            // storage can be unavailable; the intro would just play again
-          }
-          setActive(false);
-        },
+    const { gsap } = ensureGsap();
+    const curtain = curtainRef.current;
+    const name = nameRef.current;
+    const heading = document.querySelector('[data-hero-name]');
+    let cancelled = false;
+    let ctx;
+    let timeline;
+
+    const finish = () => {
+      markIntroSeen();
+      announceReveal();
+      setActive(false);
+    };
+    // Scrolling also skips, but must not move the page: both names have to stay aligned.
+    const skip = (event) => {
+      if ((event.type === 'wheel' || event.type === 'touchmove') && event.cancelable) event.preventDefault();
+      timeline?.timeScale(4);
+    };
+
+    const play = () => {
+      if (cancelled) return;
+      if (!heading) {
+        finish();
+        return;
+      }
+
+      ctx = gsap.context(() => {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const box = heading.getBoundingClientRect();
+        const text = textBox(heading);
+
+        gsap.set(name, { left: box.left, top: box.top, width: box.width, visibility: 'visible' });
+
+        // Enlarge around the text's own corner, centred on screen.
+        const scale = Math.min((width * 0.82) / text.width, (height * 0.66) / text.height);
+        const names = [name, heading];
+        gsap.set(names, {
+          transformOrigin: `${text.left - box.left}px ${text.top - box.top}px`,
+          x: (width - text.width * scale) / 2 - text.left,
+          y: (height - text.height * scale) / 2 - text.top,
+          scale,
+          force3D: false,
+        });
+
+        const lift = { progress: 0 };
+        const drawCurtain = () => {
+          const edge = height * (1 - lift.progress);
+          const sag = Math.sin(Math.PI * lift.progress) * Math.min(height * 0.36, width * 0.5);
+          curtain.style.clipPath = `path("M0 0H${width}V${edge}Q${width / 2} ${edge + sag} 0 ${edge}Z")`;
+        };
+
+        timeline = gsap.timeline({ onComplete: finish });
+        timeline
+          .from('.intro-line', { yPercent: 125, rotate: 5, duration: 0.95, ease: 'expo.out', stagger: 0.12 }, 0.1)
+          .addLabel('lift', 1.0)
+          .call(announceReveal, null, 'lift+=0.45')
+          .to(names, { x: 0, y: 0, scale: 1, duration: 1.25, ease: 'power3.inOut', force3D: false }, 'lift')
+          .to(lift, { progress: 1, duration: 1.25, ease: 'power3.inOut', onUpdate: drawCurtain }, 'lift');
       });
 
-      tl.from('.intro-mark span', { yPercent: 110, duration: 0.7, ease: 'expo.out', stagger: 0.08 })
-        .to(counter, {
-          value: 100,
-          duration: 1.1,
-          ease: 'power2.inOut',
-          onUpdate: () => {
-            if (!countRef.current || !barRef.current) return;
-            countRef.current.textContent = String(Math.round(counter.value)).padStart(3, '0');
-            barRef.current.style.transform = `scaleX(${counter.value / 100})`;
-          },
-        }, 0.2)
-        .to('.intro-inner', { opacity: 0, y: -16, duration: 0.35, ease: 'power2.in' })
-        .to(rootRef.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '-=0.05');
-    }, rootRef);
+      SKIP_EVENTS.forEach((type) => window.addEventListener(type, skip, { passive: false }));
+    };
+
+    const fonts = document.fonts?.ready ?? Promise.resolve();
+    Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT))]).then(play);
 
     return () => {
-      ctx.revert();
-      document.documentElement.style.overflow = previousOverflow;
+      cancelled = true;
+      SKIP_EVENTS.forEach((type) => window.removeEventListener(type, skip));
+      ctx?.revert();
     };
   }, [active]);
 
   if (!active) return null;
 
   return (
-    <div ref={rootRef} aria-hidden="true" className="fixed inset-0 z-[100] grid place-items-center bg-paper">
-      <div className="intro-inner w-64 text-center">
-        <p className="intro-mark overflow-hidden font-display text-7xl leading-none text-ink">
-          <span className="inline-block">L</span>
-          <span className="inline-block text-accent">M</span>
-        </p>
-        <div className="mt-10 h-px w-full bg-rule">
-          <div ref={barRef} className="h-px origin-left bg-accent" style={{ transform: 'scaleX(0)' }} />
-        </div>
-        <p ref={countRef} className="mt-3 font-mono text-[0.68rem] tracking-[0.2em] text-ink-faint">
-          000
-        </p>
-      </div>
+    <div ref={curtainRef} aria-hidden="true" className="fixed inset-0 z-[100] touch-none overflow-hidden bg-accent">
+      <p ref={nameRef} className="invisible absolute font-display text-display font-normal text-paper">
+        <span className="intro-mask">
+          <span className="intro-line">{personalInfo.shortName}</span>
+        </span>
+        <span className="intro-mask">
+          <span className="intro-line">Mittal</span>
+        </span>
+      </p>
     </div>
   );
 };

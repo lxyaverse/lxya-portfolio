@@ -21,6 +21,7 @@ const Hero = () => {
 
   const sectionRef = useRef(null);
   const blobRef = useRef(null);
+  const roleRef = useRef(null);
   const headingRef = useRef(null);
   const taglineRef = useRef(null);
   const bioRef = useRef(null);
@@ -49,7 +50,7 @@ const Hero = () => {
       window.cancelAnimationFrame(frame);
     };
   }, []);
-  useHeroIntro({ headingRef, taglineRef, bioRef, ctaRef, portraitRef: sceneRef });
+  useHeroIntro({ roleRef, headingRef, taglineRef, bioRef, ctaRef, portraitRef: sceneRef });
 
   return (
     <section ref={sectionRef} id="top" className="hero relative overflow-hidden bg-paper pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-48">
@@ -73,9 +74,9 @@ const Hero = () => {
 
         <div className="mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <p className="label mb-6">{personalInfo.title} · CSE 2028</p>
+            <p ref={roleRef} className="label mb-6">{personalInfo.title} · CSE 2028</p>
 
-            <h1 ref={headingRef} className="font-display text-display font-normal text-ink">
+            <h1 ref={headingRef} data-hero-name className="font-display text-display font-normal text-ink">
               {personalInfo.shortName}
               <span className="block text-accent">Mittal</span>
             </h1>

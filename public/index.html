@@ -53,6 +53,22 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
     <!-- Structured data: who this person is, what they built, where else they exist -->
+    <!-- Theme and opening colour are set before first paint, so nothing flashes.
+         Keep in step with components/Navbar.jsx and lib/intro.js. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var match = function (query) { return window.matchMedia(query).matches; };
+        try {
+          var theme = localStorage.getItem('lm-theme');
+          if (theme ? theme === 'dark' : match('(prefers-color-scheme: dark)')) root.classList.add('dark');
+          if (!location.hash && !match('(prefers-reduced-motion: reduce)') && !sessionStorage.getItem('lm-intro-seen')) {
+            root.classList.add('intro-pending');
+          }
+        } catch (error) {}
+      })();
+    </script>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
