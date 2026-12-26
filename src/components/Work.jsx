@@ -43,7 +43,7 @@ const Work = () => {
           label="Selected work"
           title="Things I built"
           watermark="Work"
-          intro="An adaptive AI tutor, a scouting tool that spots when a team changes, and a multiplayer town for studying with friends."
+          intro="An AI tutor, an esports scouting tool, a multiplayer study town, a freelance marketplace, and two tools that keep teams and AI agents honest."
         />
 
         <div ref={listRef} className="mt-16 sm:mt-20">

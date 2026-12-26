@@ -90,8 +90,62 @@ export const projects = [
     tone: 'clay',
     duration: '',
     tags: ['Three.js', 'JavaScript', 'Node.js', 'WebSockets', 'Discord Sign-in'],
-    githubUrl: '',
+    githubUrl: 'https://github.com/lxyaverse/MapleWood',
     liveUrl: 'https://maplewood.onrender.com/',
+    year: '2026'
+  },
+  {
+    id: 4,
+    index: '04',
+    title: 'Bridgr',
+    subtitle: 'Freelance marketplace',
+    description:
+      'A marketplace that ranks developers for a project and shows how each score was worked out. An AI helper turns a rough idea into a brief you can edit. I built it with v0, and card payments are simulated.',
+    proof: 'Every match score splits into skills, budget and verification',
+    metricLabel: 'Match score',
+    metricValue: 'Explained',
+    builtFor: 'Startups hiring early-career developers',
+    tone: 'indigo',
+    duration: '',
+    tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'NVIDIA NIM', 'v0'],
+    githubUrl: 'https://github.com/lxyaverse/bridgr-marketplace',
+    liveUrl: 'https://bridgr-marketplace.vercel.app/',
+    year: '2026'
+  },
+  {
+    id: 5,
+    index: '05',
+    title: 'DecisionGraph',
+    subtitle: 'Jira app for team decisions',
+    description:
+      'An Atlassian Forge app that warns you when a Jira issue goes against a decision your team already wrote down in Confluence. I built it with AI coding agents for the Codegeist 2026 hackathon.',
+    proof: 'Each warning names the rule, its owner and the source page',
+    metricLabel: 'Automated tests',
+    metricValue: '30 passing',
+    builtFor: 'Engineering teams that plan in Jira',
+    tone: 'moss',
+    duration: '',
+    tags: ['Atlassian Forge', 'JavaScript', 'React', 'Rovo', 'Jest'],
+    githubUrl: 'https://github.com/lxyaverse/decisiongraph-forge',
+    liveUrl: '',
+    year: '2026'
+  },
+  {
+    id: 6,
+    index: '06',
+    title: 'ProofRail',
+    subtitle: 'Checks on AI agent work',
+    description:
+      "A command-line tool that checks an AI agent's \"done\" against real files and test runs, then answers pass, fail or inconclusive. No AI model decides the result. I built it with AI coding agents.",
+    proof: 'Missing evidence comes back as inconclusive, never as a pass',
+    metricLabel: 'Automated tests',
+    metricValue: '304 passing',
+    builtFor: 'Developers who hand work to coding agents',
+    tone: 'clay',
+    duration: '',
+    tags: ['Python', 'CLI', 'pytest', 'JavaScript'],
+    githubUrl: 'https://github.com/lxyaverse/stitch_proofrail_ai_verification_platform',
+    liveUrl: '',
     year: '2026'
   }
 ];
