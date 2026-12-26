@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- ===================================================================
+         Replace every occurrence of https://lxyaverse.me below
+         with the final domain before launch. Canonical, OG, and sitemap
+         URLs must all point at the same host.
+         =================================================================== -->
+
+    <title>Lakshya Mittal | Full-Stack Developer, LFX 2026 Mentee</title>
+    <meta
+      name="description"
+      content="Lakshya Mittal is a Full-Stack Developer and CSE undergraduate at LNMIIT Jaipur. LFX 2026 Mentee at Magma Core (Linux Foundation), ex Full-Stack intern at Ascure Technologies. Next.js, TypeScript, PostgreSQL, AWS."
+    />
+    <meta name="author" content="Lakshya Mittal" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://lxyaverse.me/" />
+
+    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Lakshya Mittal" />
+    <meta property="og:title" content="Lakshya Mittal | Full-Stack Developer, LFX 2026 Mentee" />
+    <meta
+      property="og:description"
+      content="Full-Stack Developer building AI-assisted web products. LFX 2026 Mentee at Magma Core (Linux Foundation), CSE at LNMIIT Jaipur."
+    />
+    <meta property="og:url" content="https://lxyaverse.me/" />
+    <meta property="og:image" content="https://lxyaverse.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lakshya Mittal, Full-Stack Developer" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="profile:first_name" content="Lakshya" />
+    <meta property="profile:last_name" content="Mittal" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lakshya Mittal | Full-Stack Developer, LFX 2026 Mentee" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer building AI-assisted web products. LFX 2026 Mentee at Magma Core (Linux Foundation), CSE at LNMIIT Jaipur."
+    />
+    <meta name="twitter:image" content="https://lxyaverse.me/og-image.png" />
+
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Structured data: who this person is, what they built, where else they exist -->
+    <!-- Theme and opening colour are set before first paint, so nothing flashes.
+         Keep in step with components/Navbar.jsx and lib/intro.js. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var match = function (query) { return window.matchMedia(query).matches; };
+        try {
+          var theme = localStorage.getItem('lm-theme');
+          if (theme ? theme === 'dark' : match('(prefers-color-scheme: dark)')) root.classList.add('dark');
+          if (!location.hash && !match('(prefers-reduced-motion: reduce)') && !sessionStorage.getItem('lm-intro-seen')) {
+            root.classList.add('intro-pending');
+          }
+        } catch (error) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://lxyaverse.me/#person",
+            "name": "Lakshya Mittal",
+            "givenName": "Lakshya",
+            "familyName": "Mittal",
+            "url": "https://lxyaverse.me/",
+            "jobTitle": "Full-Stack Developer",
+            "email": "mailto:lakshyamittal583@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Jaipur",
+              "addressRegion": "Rajasthan",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "The LNM Institute of Information Technology",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Jaipur",
+                "addressRegion": "Rajasthan",
+                "addressCountry": "IN"
+              }
+            },
+            "knowsAbout": [
+              "Full-Stack Development",
+              "React",
+              "Next.js",
+              "TypeScript",
+              "Node.js",
+              "PostgreSQL",
+              "AWS",
+              "Kubernetes",
+              "Docker",
+              "AI Integration"
+            ],
+            "sameAs": [
+              "https://github.com/lxyaverse",
+              "https://www.linkedin.com/in/lxyaverse/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://lxyaverse.me/#website",
+            "url": "https://lxyaverse.me/",
+            "name": "Lakshya Mittal",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://lxyaverse.me/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Bridgr",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://bridgr-marketplace.vercel.app/",
+            "author": { "@id": "https://lxyaverse.me/#person" },
+            "description": "AI-powered freelance marketplace connecting startups with verified early-career developers, with match scores that show how they were worked out. Card payments are simulated.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Maplewood",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Web",
+            "url": "https://maplewood.onrender.com/",
+            "author": { "@id": "https://lxyaverse.me/#person" },
+            "description": "Multiplayer study town in the browser, where friends walk through an autumn forest and run focus timers together in cafés and the library.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="font-family: Georgia, serif; margin: 3rem auto; max-width: 40rem; padding: 0 1.5rem">
+        <h1>Lakshya Mittal</h1>
+        <p>
+          Full-Stack Developer and CSE undergraduate at LNMIIT Jaipur. LFX 2026 Mentee at Magma Core
+          (Linux Foundation), Full-Stack Developer Intern at Ascure Technologies.
+          Projects: Bridgr, an AI-powered freelance marketplace, and Maplewood, a
+          multiplayer study town.
+        </p>
+        <p>
+          Reach me at <a href="mailto:lakshyamittal583@gmail.com">lakshyamittal583@gmail.com</a>,
+          <a href="https://github.com/lxyaverse">GitHub</a>, or
+          <a href="https://www.linkedin.com/in/lxyaverse/">LinkedIn</a>. This site needs
+          JavaScript for the full experience.
+        </p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+  </body>
+</html>
