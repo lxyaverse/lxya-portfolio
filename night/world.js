@@ -205,6 +205,7 @@ function initGL() {
      viewport the buffer was built for. */
   renderer.setSize(vpW(), vpH(), true);
   renderer.outputColorSpace = WANT_POST ? THREE.LinearSRGBColorSpace : THREE.SRGBColorSpace;
+  renderer.debug.checkShaderErrors = qs('check', '0') !== '0';   /* each check stops the page until the graphics chip answers */
   renderer._useLegacyLights = true;   /* the lamps were tuned for the older falloff */
   renderer.toneMapping = WANT_POST ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -1635,10 +1636,9 @@ const STEPS_UP = [
     LANTERNS.forEach((L, i) => { STATIONS['lantern' + i] = lanternStation(L); });
     buildLamps();
   },
-  () => { buildMaple(71, 12.6, -13.0, 1.05); buildMaple(72, -11.8, -9.4, .95); },
-  () => { buildMaple(73, 9.2, -19.0, .82); buildMaple(74, -14.5, -17.5, 1.0); buildMaple(75, 16.5, -6.0, .88); },
+  ...[[71, 12.6, -13, 1.05], [72, -11.8, -9.4, .95], [73, 9.2, -19, .82], [74, -14.5, -17.5, 1], [75, 16.5, -6, .88]].map(tree => () => { buildMaple(...tree); }),
   () => buildForeground(), () => buildWordmark(),
-  () => { buildAtmosphere(); buildLeafFall(); buildWisps(); },
+  () => buildAtmosphere(), () => { buildLeafFall(); buildWisps(); },
   () => {
     initPost();
     WORLD.fg.forEach(m => m.layers.set(1)); WORD.glyphs.forEach(m => m.layers.set(2));

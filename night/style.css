@@ -159,12 +159,12 @@ form [role=status] { margin-top: 1rem; }
 [data-demo] > * + * { margin-top: 1.2rem; }
 .say { padding: 1.1rem 0 .2rem; min-height: 7.2rem; }
 .say b { display: block; font: 640 2.125rem/1.05 'Grenze Gotisch Variable', Georgia, serif; color: var(--ember); margin-bottom: .4rem; }
-.games { display: grid; grid-template-columns: repeat(40, minmax(0, 1fr)); align-items: end; height: 170px; }
-.games button { position: relative; height: 100%; padding: 0; background: none; border: 0; }
+.games { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); row-gap: 14px; }
+.games button { position: relative; height: 118px; padding: 0; background: none; border: 0; }
 .games button::before { content: ''; position: absolute; inset: auto 12% 0; height: 34px; border: 1px solid var(--dim); }
 .games button[aria-pressed=true]::before { background: var(--ink); border-color: var(--ink); }
 .games button:hover::before { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember); }
-.games button::after { content: ''; position: absolute; inset: auto 22% 40px; height: calc(var(--odds, 0) * 125px); background: var(--ember); box-shadow: 0 0 16px rgb(255 120 40 / .7); transition: height .35s cubic-bezier(.2, .7, .2, 1); }
+.games button::after { content: ''; position: absolute; inset: auto 22% 40px; height: calc(var(--odds, 0) * 72px); background: var(--ember); box-shadow: 0 0 16px rgb(255 120 40 / .7); transition: height .35s cubic-bezier(.2, .7, .2, 1); }
 .leaves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
 .leaves p { padding: .9rem; font-size: .9375rem; line-height: 1.5; border: 1px solid var(--line); background: rgb(5 6 7 / .86); color: var(--dim); transition: border-color .3s, color .3s; }
 .leaves .hit { border-color: var(--ember); color: var(--ink); }
@@ -211,9 +211,6 @@ mark { background: var(--ember); color: var(--night); padding: 0 .15em; }
   .inner > :not(.top)::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--gap)); background: var(--night); }
   .inner { padding-bottom: 0; }
   .features > div, .skills > div { grid-template-columns: 1fr; }
-  .games { grid-template-columns: repeat(20, minmax(0, 1fr)); height: auto; row-gap: 14px; }
-  .games button { height: 104px; }
-  .games button::after { height: calc(var(--odds, 0) * 58px); }
 }
 @media (max-width: 30rem) {
   body { font-size: 1rem; }
@@ -227,6 +224,9 @@ mark { background: var(--ember); color: var(--night); padding: 0 .15em; }
   .numbers dd { font-size: 2.1rem; }
   .numbers dt { font-size: .9375rem; }
   .leaves { grid-template-columns: 1fr; }
+  .games { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 6px; }
+  .games button { height: 74px; }
+  .games button::after { height: calc(var(--odds, 0) * 32px); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .button { border: 1px solid; } }
