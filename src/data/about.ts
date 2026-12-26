@@ -31,12 +31,6 @@ export const education = [
     detail:
       'Courses include data structures, algorithms, databases, operating systems, computer networks, object-oriented programming and discrete mathematics.',
   },
-  {
-    title: 'Class XII, Science',
-    place: 'Board of Secondary Education, Rajasthan',
-    when: '2024',
-    detail: 'Scored 94%.',
-  },
 ];
 
 export const principles = [
@@ -124,7 +118,7 @@ export const wins = [
     title: 'Academic results',
     items: [
       { name: 'JEE Main, 98.2 percentile', by: 'National Testing Agency', when: '2024' },
-      { name: 'Class XII, 94%', by: 'RBSE, Rajasthan', when: '2024' },
+      { name: 'Class XII, 94%', by: 'Board of Secondary Education, Rajasthan', when: '2024' },
     ],
   },
   {

@@ -48,7 +48,7 @@ const About = () => (
         </p>
         <p>
           In summer 2026 I shipped features to real users as an intern at Ascure Technologies, and worked on open-source
-          telecom infrastructure as an LFX mentee at Magma Core. Between those, I build my own products and write down
+          telecom infrastructure as an LFX mentee at Magma Core. Alongside that, I build my own products and write down
           where they fall short.
         </p>
         <p>{person.status}</p>
@@ -127,9 +127,9 @@ const About = () => (
             {group.note && <p className="text-small text-muted">{group.note}</p>}
             <ul className="mt-3 border-t border-rule">
               {group.items.map((item) => (
-                <li key={item.name} className="flex flex-wrap justify-between gap-x-6 border-b border-rule py-3">
+                <li key={item.name} className="border-b border-rule py-3 sm:flex sm:justify-between sm:gap-x-6">
                   <span>{item.name}</span>
-                  <span className="text-small leading-7 text-muted">
+                  <span className="block text-small leading-7 text-muted sm:text-right">
                     {item.by}, {item.when}
                   </span>
                 </li>

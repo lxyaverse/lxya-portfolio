@@ -63,15 +63,17 @@ const Story = ({ project }: { project: Project }) => {
       <div className="fade">
         {shot && (
           <figure className="mt-12 sm:mt-16">
-            <img
-              src={`/shots/${project.slug}-1600.webp`}
-              srcSet={`/shots/${project.slug}-800.webp 800w, /shots/${project.slug}-1600.webp 1600w`}
-              sizes="(min-width: 1152px) 1024px, 92vw"
-              width={shot.width}
-              height={shot.height}
-              alt={shot.alt}
-              className="h-auto w-full rounded border border-rule"
-            />
+            <a href={`/shots/${project.slug}-1600.webp`} className="block">
+              <img
+                src={`/shots/${project.slug}-1600.webp`}
+                srcSet={`/shots/${project.slug}-800.webp 800w, /shots/${project.slug}-1600.webp 1600w`}
+                sizes="(min-width: 1152px) 1024px, 92vw"
+                width={shot.width}
+                height={shot.height}
+                alt={shot.alt}
+                className="h-auto w-full rounded border border-rule"
+              />
+            </a>
             <figcaption className="mt-3 max-w-read text-small text-muted">{shot.caption}</figcaption>
           </figure>
         )}
