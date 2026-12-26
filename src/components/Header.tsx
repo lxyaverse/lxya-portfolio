@@ -40,7 +40,7 @@ const Header = () => {
           {person.name}
         </Link>
 
-        <div className="flex items-center gap-2 sm:order-last">
+        <div className="ml-auto flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
@@ -67,7 +67,7 @@ const Header = () => {
         <nav
           id="site-nav"
           aria-label="Main"
-          className={`${open ? 'block' : 'hidden'} w-full border-t border-rule py-2 sm:ml-auto sm:block sm:w-auto sm:border-0 sm:py-0`}
+          className={`${open ? 'block' : 'hidden'} w-full border-t border-rule py-2 sm:block sm:w-auto sm:border-0 sm:py-0`}
         >
           <ul className="sm:flex sm:gap-8">
             {nav.map(({ to, label }) => (
