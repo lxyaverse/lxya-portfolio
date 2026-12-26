@@ -120,6 +120,7 @@
   .block-labels {
     z-index: 1;
     overflow: hidden;
+    opacity: 0;
     pointer-events: none;
     transition: opacity 260ms linear;
   }

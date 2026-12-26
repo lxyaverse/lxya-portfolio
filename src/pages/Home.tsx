@@ -52,7 +52,7 @@ const Home = () => {
             className="-mx-5 h-[42svh] min-h-[17rem] sm:-mx-8 lg:absolute lg:bottom-[7.5rem] lg:right-0 lg:top-14 lg:mx-0 lg:h-auto lg:w-[63%]"
           />
 
-          <div className="rise-2 rise relative z-10 mb-6 lg:col-span-4 lg:row-start-2 lg:self-end">
+          <div className="rise-2 rise relative z-10 mb-6 mt-5 lg:col-span-4 lg:mt-0 lg:row-start-2 lg:self-end">
             <div key={project.slug} className="swap">
               <p className="font-display text-result">{project.question}</p>
               <p className="mt-2 max-w-[24rem]">{project.summary}</p>
