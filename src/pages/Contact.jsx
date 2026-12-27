@@ -46,7 +46,9 @@ const Contact = () => {
       const [service, template, publicKey] = [process.env.REACT_APP_EMAILJS_SERVICE_ID, process.env.REACT_APP_EMAILJS_TEMPLATE_ID, process.env.REACT_APP_EMAILJS_PUBLIC_KEY];
       if (!service || !template || !publicKey) throw new Error('Email is not set up');
       const { default: emailjs } = await import('@emailjs/browser');
-      await emailjs.send(service, template, { from_name: value('name'), from_email: value('email'), subject: `Portfolio message from ${value('name')}`, message: value('message'), reply_to: value('email') }, { publicKey });
+      // The template in EmailJS uses name and email for the sender and the reply address, and from_name and from_email in its text.
+      const [name, email] = [value('name'), value('email')];
+      await emailjs.send(service, template, { name, email, from_name: name, from_email: email, reply_to: email, subject: `Portfolio message from ${name}`, message: value('message') }, { publicKey });
       form.current.reset();
       setState('sent');
       pose({ open: 0.01, spin: 9 }, 0.8).then(() => pose({ spin: 1, open: 0.16 }, 2));
