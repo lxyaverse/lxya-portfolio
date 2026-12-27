@@ -56,7 +56,7 @@ const Project = ({ slug }) => {
     gsap.killTweensOf(S);
     const first = wide ? { x: look.at[0], y: look.at[1], size: 0.54 } : { x: 0.6, y: 0.36, size: 0.36 };
     const away = { x: wide ? 1.7 : 2.6, y: 0.4, size: 0.6, lines: 0 };
-    Object.assign(S, { ...first, x: first.x + 0.25, focus: 1, piece: index, tint: index, spin: 1, dim: 1, lines: 0.6, open: 1.5 });
+    Object.assign(S, { ...first, x: first.x + 0.25, focus: 1, piece: index, tint: index, spin: 1, dim: 1, lines: 0.6, open: 1.5, band: 0, globe: 0 });
     pose({ ...first, open: 0.62 }, 1.8);
 
     const letters = pick('h1 .ch > span');

@@ -12,6 +12,9 @@ export const S = {
   spin: 1,
   lines: 1, // the lattice, rings and small solids around it
   dim: 1,
+  band: 0, // the ribbon of tool names around it
+  globe: 0, // tool names spread around it as a globe
+  skill: 0, // which of them faces the reader
 };
 
 export const pose = (to, duration = 1.4) => gsap.to(S, { ...to, duration, ease: 'power3.inOut', overwrite: 'auto' });
@@ -27,6 +30,6 @@ export const still = (path, piece) => {
     '/contact': wide ? { x: 0.25, y: 0.79, size: 0.24 } : { x: 0.9, y: 0.15, size: 0.09 },
   };
   const project = wide ? { x: 0.68, y: 0.35, size: 0.54 } : { x: 0.6, y: 0.36, size: 0.36 };
-  Object.assign(S, { open: 0.14, focus: 0, piece: 0, tint: -1, lines: wide ? 0.6 : 0.3, dim: 1 }, places[path] ?? project);
+  Object.assign(S, { open: 0.14, focus: 0, piece: 0, tint: -1, lines: wide ? 0.6 : 0.3, dim: 1, band: 0, globe: 0 }, places[path] ?? project);
   if (piece >= 0) Object.assign(S, { focus: 1, piece, tint: piece, open: 0.62 });
 };

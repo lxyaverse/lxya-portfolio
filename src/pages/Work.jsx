@@ -12,7 +12,7 @@ const Work = () => {
     document.documentElement.classList.add('ready');
     const rest = wide ? { x: 0.56, y: 0.56, size: 0.42, dim: 0.9 } : { x: 1.05, y: 0.12, size: 0.3, dim: 0.45 };
     gsap.killTweensOf(S);
-    Object.assign(S, { tint: -1, spin: 1, focus: 0, piece: 0 });
+    Object.assign(S, { tint: -1, spin: 1, focus: 0, piece: 0, band: 0, globe: 0 });
     pose({ ...rest, open: 0.16, lines: wide ? 0.3 : 0 }, 1.2);
     gsap.from(pick('.index-name'), { yPercent: 40, opacity: 0, duration: 1, stagger: 0.06, ease: 'expo.out', clearProps: 'transform,opacity' });
 

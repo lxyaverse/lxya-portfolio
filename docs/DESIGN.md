@@ -39,3 +39,12 @@ Principles kept, not pixels:
 - `src/parts/Cover.jsx` is the page change. Back and forward run it in the other direction.
 - `src/parts/scenes.jsx` has one pinned scene for each project. Each one runs the project's own rule from `src/rules`.
 - Without JavaScript, WebGL or motion, every page is still complete and readable.
+
+## Second pass, 27 December 2026
+
+- **The project is inside the shell.** When a piece turns to the front it lifts away like a lid, and 1,400 small cubes build the project itself (`src/scene/shapes.js`): Driftline's season with the change in it, an open book, a maple tree, a bridge, a decision graph, a tick on two rails. Scrolling on takes one apart and builds the next.
+- **It answers you.** A click throws the pieces apart and a spring brings them back. While the song plays, the shell and centre move with its low notes (`src/parts/sound.js`).
+- **Page change.** Six facets close over the window in the next page's colour, show its name and open again.
+- **Menu.** On wide screens the core stands beside the links and changes for the one you are on.
+- **Tools.** They ride on a silver ribbon around the core on Home, and spread out as a globe on About. Both are built after the first picture is up, so they do not slow the opening.
+- With reduced motion the core is a still picture, and none of the movement above runs.

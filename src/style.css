@@ -47,6 +47,9 @@ img { display: block; max-width: 100%; height: auto; }
 /* The 3D core stands between the words: .under is behind it, .over in front */
 #core { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s; }
 .live #core { opacity: 1; }
+.menu-core #core { z-index: 31; }
+.core-near body { cursor: grab; }
+.core-near body:active { cursor: grabbing; }
 main section > *, footer > * { position: relative; z-index: 2; }
 
 /* Bar and menu */
@@ -87,9 +90,8 @@ main section > *, footer > * { position: relative; z-index: 2; }
 
 /* Page change */
 .cover { position: fixed; inset: 0; z-index: 50; visibility: hidden; }
-.cover > div { position: absolute; inset: 0; }
-.cover-black { background: var(--black); display: flex; align-items: flex-end; padding: 0 var(--side) 3vh; }
-.cover-black p { overflow: clip; font: 900 clamp(3.4rem, 13vw, 13rem)/1 var(--big); }
+.cover-facet { position: absolute; inset: 0; will-change: transform; }
+.cover p { position: absolute; left: var(--side); right: 0; bottom: 3vh; overflow: clip; color: var(--black); font: 900 clamp(3.4rem, 13vw, 13rem)/1 var(--big); }
 .cover-word { display: inline-block; white-space: nowrap; }
 
 /* Home: opening */
@@ -101,7 +103,7 @@ main section > *, footer > * { position: relative; z-index: 2; }
 .hero-line > span { display: block; }
 .hero-name .ch { overflow-clip-margin: 0; height: .8em; }
 .hero-name .ch > span { line-height: .8; }
-.hero-name.copy { z-index: 2 !important; pointer-events: none; color: transparent; -webkit-text-stroke: 1px rgb(245 245 245 / .55); }
+.hero-name.front { z-index: 2 !important; pointer-events: none; color: transparent; -webkit-text-stroke: 1px rgb(245 245 245 / .55); }
 .hero-say { position: absolute !important; left: var(--side); top: 50%; max-width: 15em; font-size: clamp(1.15rem, 1.55vw, 1.5rem); line-height: 1.4; }
 .hero-go { position: absolute !important; right: var(--side); top: 50%; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 
@@ -125,6 +127,9 @@ main section > *, footer > * { position: relative; z-index: 2; }
   .js .pieces-under { display: flex; align-items: center; z-index: 0; }
   .js .pieces-front { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
   .js .pieces-front { clip-path: polygon(0 0, 100% 0, 100% 40%, 0 57%); }
+  /* The front of the name stops where the shell opens, so the project inside stays in view. */
+  .js .pieces-front { mask: radial-gradient(circle at 54% 38%, #0000 calc(14vh - 1px), #000 14vh); }
+  @media (min-width: 56rem) { .js .pieces-front { mask: radial-gradient(circle at 60% 47%, #0000 calc(27vh - 1px), #000 27vh); } }
   .js .pieces-over .pieces-names span { color: transparent; }
   .js .pieces-over .pieces-names .on { color: var(--c); }
   .js .pieces-over { margin-top: -100vh; margin-top: -100svh; }

@@ -19,6 +19,7 @@ const About = () => {
   const choose = (index) => {
     setSkill(index);
     const slug = skills[index].usedIn.find((used) => typeof used === 'string');
+    S.skill = index;
     S.tint = slug ? projects.findIndex((p) => p.slug === slug) : -1;
   };
 
@@ -26,14 +27,14 @@ const About = () => {
     const pick = gsap.utils.selector(page);
     document.documentElement.classList.add('ready');
     gsap.killTweensOf(S);
-    Object.assign(S, { focus: 0, piece: 0, tint: -1, spin: 1, dim: 1 });
+    Object.assign(S, { focus: 0, piece: 0, tint: -1, spin: 1, dim: 1, band: 0, globe: 0 });
     const first = wide ? { x: 0.82, y: 0.58, size: 0.7, open: 0.06, lines: 1 } : { x: 0.72, y: 0.8, size: 0.34, open: 0.06, lines: 0.6 };
     pose(first, 1.6);
     gsap.from(pick('.about-top h1 .ch > span'), { yPercent: 115, duration: 1.2, stagger: 0.03, ease: 'expo.out', delay: 0.1 });
     gsap.from(pick('.about-top > p'), { opacity: 0, y: 20, duration: 0.9, ease: 'expo.out', delay: 0.7 });
     gsap.to(pick('.about-side span'), { yPercent: -38, ease: 'none', scrollTrigger: { trigger: page.current, start: 'top top', end: '+=2200', scrub: 0.6 } });
 
-    const gone = { x: wide ? 1.8 : 2.6, lines: 0, open: 0.3 };
+    const gone = { x: wide ? 1.8 : 2.6, lines: 0, open: 0.3, globe: 0 };
     ScrollTrigger.create({ trigger: pick('.story')[0], start: 'top 60%', onEnter: () => pose({ x: wide ? 1.22 : 1.35, y: 0.5, size: wide ? 0.9 : 0.4, open: 0.4, dim: 0.5 }), onLeaveBack: () => pose({ ...first, dim: 1 }) });
     ScrollTrigger.create({ trigger: pick('.ways')[0], start: 'top 70%', onEnter: () => pose(gone), onLeaveBack: () => pose({ x: wide ? 1.22 : 1.35, size: wide ? 0.9 : 0.4, open: 0.4, lines: wide ? 1 : 0 }) });
 
@@ -44,7 +45,7 @@ const About = () => {
     gsap.utils.toArray(pick('.way h3')).forEach((title) => gsap.fromTo(title, { fontVariationSettings: '"wght" 900, "wdth" 50' }, { fontVariationSettings: '"wght" 900, "wdth" 104', ease: 'none', scrollTrigger: { trigger: title, containerAnimation: slide, start: 'left 105%', end: 'left 35%', scrub: true } }));
 
     ScrollTrigger.create({ trigger: pick('.tools')[0], start: 'top 60%', end: 'bottom 40%',
-      onEnter: () => pose({ x: wide ? 0.82 : 1.1, y: wide ? 0.33 : 0.14, size: wide ? 0.38 : 0.26, open: 0.35, dim: wide ? 0.9 : 0.45, lines: wide ? 0.5 : 0 }), onEnterBack: () => pose({ x: wide ? 0.82 : 1.1, lines: wide ? 0.5 : 0, dim: wide ? 0.9 : 0.45 }),
+      onEnter: () => pose({ x: wide ? 0.8 : 1.1, y: wide ? 0.36 : 0.14, size: wide ? 0.33 : 0.26, open: 0.08, dim: wide ? 1 : 0.45, lines: 0, globe: wide ? 1 : 0 }), onEnterBack: () => pose({ x: wide ? 0.8 : 1.1, open: 0.08, lines: 0, dim: wide ? 1 : 0.45, globe: wide ? 1 : 0 }),
       onLeave: () => pose(gone), onLeaveBack: () => pose(gone) });
     rise(page.current);
     light(page.current);

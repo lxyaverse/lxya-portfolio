@@ -4,7 +4,7 @@ import { S } from '../scene/state';
 
 const Lost = () => {
   const page = useRef(null);
-  useMotion(page, ({ wide }) => { document.documentElement.classList.add('ready'); gsap.killTweensOf(S); Object.assign(S, { x: wide ? 0.72 : 0.6, y: 0.5, size: 0.6, open: 2.2, focus: 0, tint: -1, lines: 0.6, dim: 0.8 }); });
+  useMotion(page, ({ wide }) => { document.documentElement.classList.add('ready'); gsap.killTweensOf(S); Object.assign(S, { x: wide ? 0.72 : 0.6, y: 0.5, size: 0.6, open: 2.2, focus: 0, tint: -1, lines: 0.6, dim: 0.8, band: 0, globe: 0 }); });
   return (
     <section className="wrap lost" ref={page}>
       <h1 tabIndex={-1}>This piece is missing</h1>

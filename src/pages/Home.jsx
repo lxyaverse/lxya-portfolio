@@ -24,7 +24,7 @@ const Home = () => {
     const pick = gsap.utils.selector(page);
     const rest = wide ? { x: 0.52, y: 0.5, size: 0.62 } : { x: 0.5, y: 0.47, size: 0.42 };
     gsap.killTweensOf(S);
-    Object.assign(S, { ...rest, focus: 0, piece: 0, tint: -1, spin: 1, lines: 1, dim: 1 });
+    Object.assign(S, { ...rest, focus: 0, piece: 0, tint: -1, spin: 1, lines: 1, dim: 1, band: 0, globe: 0 });
 
     // Opening: six pieces fly in and close around the centre while the name comes up behind them.
     document.documentElement.classList.add('ready');
@@ -51,12 +51,12 @@ const Home = () => {
       trigger: pick(trigger)[0], start,
       onEnter: () => pose(to), onLeaveBack: () => pose(from),
     });
-    const beside = wide ? { x: 1.04, y: 0.52, size: 1.12, open: 0.42 } : { x: 1.02, y: 0.14, size: 0.42, open: 0.4 };
-    at('.who', 'top 72%', { ...beside, focus: 0 }, { ...rest, open: 0.14, focus: 0 });
+    const beside = wide ? { x: 0.93, y: 0.53, size: 0.6, open: 0.16, band: 1 } : { x: 1.02, y: 0.14, size: 0.42, open: 0.4 };
+    at('.who', 'top 72%', { ...beside, focus: 0 }, { ...rest, open: 0.14, focus: 0, band: 0 });
 
     // The six pieces. The page holds still while the shell opens and turns one piece at a time to the front.
-    const show = wide ? { x: 0.6, y: 0.47, size: 0.62, open: 0.62, lines: 0.35 } : { x: 0.54, y: 0.38, size: 0.3, open: 0.6, lines: 0.3 };
-    const aside = { x: wide ? 1.14 : 1.25, y: 0.5, size: wide ? 1.1 : 0.6, open: 0.2, focus: 0, lines: wide ? 1 : 0, dim: 0.3 };
+    const show = wide ? { x: 0.6, y: 0.47, size: 0.62, open: 0.62, lines: 0.35, band: 0 } : { x: 0.54, y: 0.38, size: 0.3, open: 0.6, lines: 0.3 };
+    const aside = { x: wide ? 1.14 : 1.25, y: 0.5, size: wide ? 1.1 : 0.6, open: 0.2, focus: 0, lines: wide ? 1 : 0, dim: 0.3, band: 0 };
     const gone = { ...aside, x: wide ? 1.9 : 2.6, lines: 0 };
     const cards = pick('.piece');
     const names = pick('.pieces-under .pieces-names > span');
@@ -124,7 +124,7 @@ const Home = () => {
     const end = pick('.end')[0];
     ScrollTrigger.create({
       trigger: end, start: 'top 55%',
-      onEnter: () => pose({ ...(wide ? { x: 0.74, y: 0.52, size: 0.78 } : { x: 0.7, y: 0.24, size: 0.34 }), open: 0.02, focus: 0, lines: wide ? 1 : 0.4, dim: wide ? 1 : 0.6 }, 1.8),
+      onEnter: () => pose({ ...(wide ? { x: 0.74, y: 0.52, size: 0.78 } : { x: 0.7, y: 0.24, size: 0.34 }), open: 0.02, focus: 0, band: 1, lines: wide ? 0.5 : 0.2, dim: wide ? 1 : 0.6 }, 1.8),
       onLeaveBack: () => pose(gone),
     });
     rise(page.current);
@@ -140,7 +140,7 @@ const Home = () => {
           <span className="hero-line"><Letters className="hero-a under">Lakshya</Letters></span>
           <span className="hero-line two"><Letters className="hero-b under">Mittal</Letters></span>
         </h1>
-        <div className="hero-name copy" aria-hidden="true">
+        <div className="hero-name front" aria-hidden="true">
           <span className="hero-line over"><Letters className="hero-a">Lakshya</Letters></span>
           <span className="hero-line two over"><Letters className="hero-b">Mittal</Letters></span>
         </div>

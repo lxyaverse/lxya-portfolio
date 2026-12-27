@@ -8,7 +8,8 @@ import { build } from 'esbuild';
 
 process.chdir(path.join(import.meta.dirname, '..'));
 const serve = process.argv.includes('--serve');
-const out = 'build';
+const out = process.env.OUT_DIR || 'build'; // a second folder lets a test build run beside --serve
+const server = `node_modules/.cache/server-${path.basename(out)}.mjs`;
 
 // Only these three may reach the browser. They are public by design.
 const env = {};
@@ -29,9 +30,9 @@ async function make() {
   const [app, css] = await Promise.all([
     build({ ...shared, entryPoints: { app: 'src/client.jsx' }, format: 'esm', splitting: true, target: 'es2021', define: { ...define, 'process.env.NODE_ENV': serve ? '"development"' : '"production"' } }),
     build({ ...shared, entryPoints: ['src/style.css'], write: false }),
-    build({ entryPoints: ['src/server.jsx'], bundle: true, format: 'esm', platform: 'node', packages: 'external', outfile: 'node_modules/.cache/server.mjs', define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'error' }),
+    build({ entryPoints: ['src/server.jsx'], bundle: true, format: 'esm', platform: 'node', packages: 'external', outfile: server, define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'error' }),
   ]);
-  const { files: write, sitemap } = await import(`${pathToFileURL('node_modules/.cache/server.mjs')}?${began}`);
+  const { files: write, sitemap } = await import(`${pathToFileURL(server)}?${began}`);
   const fonts = [];
   for (const file of css.outputFiles) if (file.path.endsWith('.woff2')) { await writeFile(file.path, file.contents); fonts.push(`/static/${path.basename(file.path)}`); }
   const files = {
