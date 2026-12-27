@@ -2,10 +2,10 @@
   "short_name": "Lakshya Mittal",
   "name": "Lakshya Mittal - Full-Stack Developer",
   "icons": [
-    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+    { "src": "mark.svg", "type": "image/svg+xml", "sizes": "any" }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#be5836",
-  "background_color": "#f6f3ec"
+  "theme_color": "#050505",
+  "background_color": "#050505"
 }
