@@ -13,6 +13,7 @@ const rules = {
 const Contact = () => {
   const page = useRef(null);
   const form = useRef(null);
+  const turn = useRef(0);
   const [wrong, setWrong] = useState({});
   const [state, setState] = useState('ready');
   const [copied, setCopied] = useState(false);
@@ -42,6 +43,10 @@ const Contact = () => {
     const firstWrong = Object.keys(found).find((name) => found[name]);
     if (firstWrong) { form.current.elements.namedItem(firstWrong).focus(); return; }
     setState('sending');
+    // An answer that comes after the visitor has typed or sent again no longer counts.
+    const mine = (turn.current += 1);
+    const say = (next) => { if (turn.current === mine) setState(next); };
+    const late = setTimeout(() => say('late'), 15000);
     try {
       const [service, template, publicKey] = [process.env.REACT_APP_EMAILJS_SERVICE_ID, process.env.REACT_APP_EMAILJS_TEMPLATE_ID, process.env.REACT_APP_EMAILJS_PUBLIC_KEY];
       if (!service || !template || !publicKey) throw new Error('Email is not set up');
@@ -49,15 +54,16 @@ const Contact = () => {
       // The template in EmailJS uses name and email for the sender and the reply address, and from_name and from_email in its text.
       const [name, email] = [value('name'), value('email')];
       await emailjs.send(service, template, { name, email, from_name: name, from_email: email, reply_to: email, subject: `Portfolio message from ${name}`, message: value('message') }, { publicKey });
+      if (turn.current !== mine) return;
       form.current.reset();
       setState('sent');
       pose({ open: 0.01, spin: 9 }, 0.8).then(() => pose({ spin: 1, open: 0.16 }, 2));
-    } catch { setState('failed'); }
+    } catch { say('failed'); } finally { clearTimeout(late); }
   };
   const field = (name, label, props = {}, Tag = 'input') => (
     <div>
       <label htmlFor={name}>{label}</label>
-      <Tag id={name} name={name} aria-invalid={Boolean(wrong[name]) || undefined} aria-describedby={wrong[name] ? `${name}-wrong` : undefined} onInput={() => { setWrong({ ...wrong, [name]: '' }); if (state !== 'sending') setState('ready'); close(); }} {...props} />
+      <Tag id={name} name={name} aria-invalid={Boolean(wrong[name]) || undefined} aria-describedby={wrong[name] ? `${name}-wrong` : undefined} onInput={() => { setWrong({ ...wrong, [name]: '' }); if (state !== 'sending') { turn.current += 1; setState('ready'); } close(); }} {...props} />
       {wrong[name] && <p className="wrong" id={`${name}-wrong`}>{wrong[name]}</p>}
     </div>
   );
@@ -74,7 +80,7 @@ const Contact = () => {
         {field('email', 'Your email', { type: 'email', autoComplete: 'email' })}
         {field('message', 'Your message', { rows: 6 }, 'textarea')}
         <button className="button" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Send message'}</button>
-        <p role="status">{state === 'sent' ? 'Your message is on its way. Thank you.' : state === 'failed' ? 'The message was not sent. Your text is still here. Please email me instead.' : ''}</p>
+        <p role="status">{state === 'sent' ? 'Your message is on its way. Thank you.' : state === 'failed' ? 'The message was not sent. Your text is still here. Please email me instead.' : state === 'late' ? 'No answer after 15 seconds, so the message may not have been sent. Your text is still here. Please email me instead.' : ''}</p>
         <p className="contact-ways"><a className="link" href={`mailto:${person.email}`}>{person.email}</a><button type="button" className="copy" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button><Out href={person.linkedin}>LinkedIn</Out><Out href={person.github}>GitHub</Out></p>
       </form>
     </section>
