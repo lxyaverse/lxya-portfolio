@@ -23,7 +23,7 @@ export const still = (path, piece) => {
     '/': wide ? { x: 0.52, y: 0.5, size: 0.62 } : { x: 0.5, y: 0.47, size: 0.42 },
     '/work': wide ? { x: 0.56, y: 0.56, size: 0.42 } : { x: 1.05, y: 0.12, size: 0.3 },
     '/about': wide ? { x: 0.82, y: 0.58, size: 0.7 } : { x: 0.72, y: 0.84, size: 0.3 },
-    '/experience': wide ? { x: 0.66, y: 1.02, size: 1 } : { x: 0.6, y: 0.8, size: 0.4 },
+    '/experience': wide ? { x: 0.7, y: 1.04, size: 1 } : { x: 0.6, y: 0.8, size: 0.4 },
     '/contact': wide ? { x: 0.25, y: 0.79, size: 0.24 } : { x: 0.9, y: 0.15, size: 0.09 },
   };
   const project = wide ? { x: 0.68, y: 0.35, size: 0.54 } : { x: 0.6, y: 0.36, size: 0.36 };
