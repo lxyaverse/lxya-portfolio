@@ -83,7 +83,9 @@ const steps = Array.from({ length: 15 }, (_, i) => {
   const y = 330 - Math.sin(t * 2.6) * 190 - t * 40;
   const slope = Math.atan2(-Math.cos(t * 2.6) * 190 * 2.6 - 40, 270);
   const side = i % 2 ? 9 : -9;
-  return { x: x - Math.sin(slope) * side, y: y + Math.cos(slope) * side, turn: (slope * 180) / Math.PI, px: x, py: y };
+  // Rounded, because Node and the browser can differ in the last digit and React compares the two.
+  const near = (value) => Math.round(value * 100) / 100;
+  return { x: near(x - Math.sin(slope) * side), y: near(y + Math.cos(slope) * side), turn: near((slope * 180) / Math.PI), px: near(x), py: near(y) };
 });
 const tiles = (() => {
   const tones = ['#8a3512', '#a34316', '#b9531b', '#752b10', '#98400f'];
