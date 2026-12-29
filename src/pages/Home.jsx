@@ -28,7 +28,10 @@ const Home = () => {
 
     // Opening: six pieces fly in and close around the centre while the name comes up behind them.
     document.documentElement.classList.add('ready');
-    const arrive = () => gsap.fromTo(S, { open: 3.4, size: rest.size * 0.8 }, { open: 0.14, size: rest.size, duration: 2.6, ease: 'expo.out', overwrite: 'auto' });
+    let now = -1; // which interest the ground shows; up here because a page opened half-way down runs the triggers at once
+    let left = null;
+    // Someone who scrolled on before the 3D was there has a later pose already; the opening must not undo it.
+    const arrive = () => !(left?.progress > 0) && gsap.fromTo(S, { open: 3.4, size: rest.size * 0.8 }, { open: 0.14, size: rest.size, duration: 2.6, ease: 'expo.out', overwrite: 'auto' });
     if (document.documentElement.classList.contains('live')) arrive();
     else { S.open = 3.4; addEventListener('core', arrive, { once: true }); }
     gsap.timeline({ defaults: { ease: 'expo.out' } })
@@ -51,7 +54,7 @@ const Home = () => {
       onEnter: () => pose(to), onLeaveBack: () => pose(from),
     });
     const beside = wide ? { x: 0.93, y: 0.53, size: 0.6, open: 0.16, band: 1 } : { x: 1.02, y: 0.14, size: 0.42, open: 0.4 };
-    at('.who', 'top 72%', { ...beside, focus: 0 }, { ...rest, open: 0.14, focus: 0, band: 0 });
+    left = at('.who', 'top 72%', { ...beside, focus: 0 }, { ...rest, open: 0.14, focus: 0, band: 0 });
 
     // The six pieces. The page holds still while the shell opens and turns one piece at a time to the front.
     const show = wide ? { x: 0.6, y: 0.47, size: 0.62, open: 0.62, lines: 0.35, band: 0, field: 0, far: 0 } : { x: 0.54, y: 0.38, size: 0.3, open: 0.6, lines: 0.3, field: 0, far: 0 };
@@ -118,7 +121,6 @@ const Home = () => {
     // The ground. It rests on each interest for a while, then a wave carries it to the next.
     const words = pick('.ground-name');
     const lines = pick('.ground-note');
-    let now = -1;
     const walkTo = (index) => {
       if (index === now) return;
       const down = index > now;
