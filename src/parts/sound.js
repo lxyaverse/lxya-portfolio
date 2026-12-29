@@ -44,3 +44,15 @@ export const beat = () => {
   smooth += (now - smooth) * (now > smooth ? 0.5 : 0.1);
   return smooth;
 };
+
+const heard = new Float32Array(28);
+/** The song from low to high in 28 steps, each 0 to 1, or nothing while it is silent. The ground shows them. */
+export const notes = () => {
+  if (!meter || audio.paused) return null;
+  meter.getByteFrequencyData(bins);
+  for (let i = 0; i < heard.length; i += 1) {
+    const at = Math.floor(1 + (i / heard.length) ** 1.7 * 110);
+    heard[i] += (Math.max(0, bins[at] / 255 - 0.25) * 1.33 - heard[i]) * 0.35;
+  }
+  return heard;
+};

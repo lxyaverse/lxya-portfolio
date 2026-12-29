@@ -1,14 +1,16 @@
 // The core: a faceted silver shell broken into six pieces, one for each project, around a soft
 // moving centre. When a piece is held to the front it lifts away like a lid, and the centre breaks into
-// small cubes that build the project itself. The centre, lattice, rings and small solids come from the first version of this site.
+// small cubes that build the project itself. Further down the page the same cubes pour out and become the
+// ground under it (see ground.js). The centre, lattice, rings and small solids come from the first version of this site.
 import {
-  AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide,
+  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide,
   EdgesGeometry, Euler, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, MeshStandardMaterial, OctahedronGeometry, PerspectiveCamera, PMREMGenerator,
   PointLight, Points, PointsMaterial, Quaternion, RepeatWrapping, Scene, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TorusGeometry, TorusKnotGeometry, Vector3, WebGLRenderer,
 } from 'three';
 import { skillGroups } from '../data/about';
-import { beat } from '../parts/sound';
+import { beat, notes } from '../parts/sound';
 import { COLORS } from './colors';
+import { FLOOR, lay, NEAR, SLOPE } from './ground';
 import { build } from './shapes';
 import { S } from './state';
 
@@ -18,11 +20,11 @@ const TURN = new Quaternion().setFromEuler(new Euler(0.42, 0.5, 0.18));
 const SIDES = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, 0, 0], [0, -1, 0], [0, 0, -1]].map((v) => new Vector3(...v).applyQuaternion(TURN));
 const FRONT = new Vector3(-0.1, 0.08, 1).normalize();
 const LID = new Vector3(-1.95, 1.3, 0.7); // where the lifted piece hangs
-const CUBES = 1400;
 const skills = skillGroups.flatMap((group) => group.skills.map((skill) => skill.name));
 const HELD = SIDES.map((side) => new Quaternion().setFromUnitVectors(side, FRONT));
-const colours = Object.values(COLORS).map((hex) => new Color(hex));
+const colours = [...Object.values(COLORS), '#c9cdd2'].map((hex) => new Color(hex)); // the seventh is silver, for when no project is meant
 const ease = (t) => t * t * (3 - 2 * t);
+const part = (t) => ease(Math.min(1, Math.max(0, t)));
 
 const noise = (v) => {
   const n = Math.sin(v.x * 127.1 + v.y * 311.7 + v.z * 74.7) * 43758.5453;
@@ -108,6 +110,7 @@ export const start = async (canvas) => {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.debug.checkShaderErrors = false;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const CUBES = matchMedia('(min-width: 56rem)').matches ? 2600 : 1400;
   const scene = new Scene();
   const camera = new PerspectiveCamera(35, 1, 0.1, 40);
   camera.position.z = DEPTH;
@@ -138,18 +141,35 @@ export const start = async (canvas) => {
   ball.add(centre);
   const lamp = new PointLight(0xffffff, 26, 9, 1.6);
   ball.add(lamp);
+  // A soft light behind the shell, so its edge stands out from the black.
+  const glow = new Sprite(new SpriteMaterial({
+    map: print(256, 256, (pen) => {
+      const light = pen.createRadialGradient(128, 128, 0, 128, 128, 128);
+      [[0, 1], [0.3, 0.55], [0.5, 0.2], [0.75, 0.05], [1, 0]].forEach(([at, much]) => light.addColorStop(at, `rgb(255 255 255 / ${much})`));
+      pen.fillStyle = light;
+      pen.fillRect(0, 0, 256, 256);
+    }),
+    blending: AdditiveBlending, transparent: true, depthWrite: false,
+  }));
+  glow.renderOrder = -1;
+  world.add(glow);
 
-  // The centre in 1,400 small cubes. They build whichever project is held to the front.
+  // The centre in small cubes. They build whichever project is held to the front, and later the ground.
   await pause();
   const shapes = build(CUBES);
-  const cubeLook = new MeshStandardMaterial({ metalness: 0.15, roughness: 0.42, envMapIntensity: 0.7 });
-  const cubes = new InstancedMesh(new BoxGeometry(1, 1, 1), cubeLook, CUBES);
+  const cubeLook = new MeshStandardMaterial({ metalness: 0.15, roughness: 0.42, envMapIntensity: 0.7, vertexColors: true });
+  const box = new BoxGeometry(1, 1, 1);
+  const shade = new BufferAttribute(new Float32Array(box.attributes.position.count * 3).fill(1), 3); // darkens the foot of each column
+  box.setAttribute('color', shade);
+  const cubes = new InstancedMesh(box, cubeLook, CUBES);
   cubes.instanceColor = new InstancedBufferAttribute(new Float32Array(CUBES * 3), 3);
   cubes.frustumCulled = false;
   const seeds = Array.from({ length: CUBES }, () => {
     const way = new Vector3().randomDirection();
     return { x: way.x, y: way.y, z: way.z, wait: Math.random(), reach: 0.5 + Math.random() };
   });
+  let land;
+  const order = seeds.map((seed, i) => [seed.wait, i]).sort((a, b) => a[0] - b[0]).map(([, i]) => i); // which cube goes where
   world.add(cubes);
   const front = new DirectionalLight(0xffffff, 0);
   front.position.set(-2, 3.5, 5);
@@ -275,6 +295,7 @@ export const start = async (canvas) => {
     renderer.setSize(wide, tall, false);
     camera.aspect = wide / tall;
     camera.updateProjectionMatrix();
+    if (land?.aspect !== camera.aspect) { land = lay(CUBES, camera.aspect); land.aspect = camera.aspect; }
   };
   const seen = 2 * DEPTH * Math.tan((35 * Math.PI) / 360); // window height in scene units
 
@@ -284,14 +305,23 @@ export const start = async (canvas) => {
   const words = 'a, button, input, textarea, label, p, h1, h2, h3, li, .demo, .cover, .menu';
   const onWords = (target) => target.closest?.(words) && !target.closest('.hero-name');
   const burst = { now: 0, speed: 0 };
+  const ring = { x: 0, z: 0, age: 9 };
+  const point = { x: 0, z: 0, on: 0 };
+  /** Where a place in the window lies on the ground. */
+  const under = (x, y) => {
+    const slant = Math.tan((35 * Math.PI) / 360);
+    const s = (FLOOR + 0.25 + (NEAR - DEPTH) * SLOPE) / (-y * slant - SLOPE);
+    return y > 0 && s > 6 && s < 24 ? { x: x * slant * camera.aspect * s, z: DEPTH - s } : null;
+  };
   const reach = (event) => {
-    const far = Math.hypot(event.clientX - S.x * wide, event.clientY - S.y * tall);
+    const far = Math.hypot(event.clientX - S.x * wide, event.clientY - S.y * tall + S.tied * scrollY);
     return Math.max(0, 1 - far / (S.size * tall * 0.75));
   };
   addEventListener('pointermove', (event) => {
     mouse.x = (event.clientX / wide) * 2 - 1;
     mouse.y = (event.clientY / tall) * 2 - 1;
     mouse.goal = event.pointerType === 'mouse' ? reach(event) : 0;
+    mouse.on = event.pointerType === 'mouse';
     if (drag.on) { drag.speed = (event.clientX - drag.last) * 0.006; drag.far += Math.abs(event.clientX - drag.last); drag.last = event.clientX; }
     document.documentElement.classList.toggle('core-near', drag.on || (mouse.goal > 0.25 && !onWords(event.target)));
   }, { passive: true });
@@ -307,7 +337,12 @@ export const start = async (canvas) => {
   addEventListener('pointercancel', drop);
   // A click on the core throws its pieces apart. They come back on a spring.
   addEventListener('click', (event) => {
-    if (calm.matches || drag.far > 8 || onWords(event.target) || reach(event) < 0.3) return;
+    if (calm.matches || drag.far > 8 || onWords(event.target)) return;
+    if (S.field > 0.6) { // on the ground a click sends a ring outwards
+      const at = under((event.clientX / wide) * 2 - 1, (event.clientY / tall) * 2 - 1);
+      if (at) Object.assign(ring, { x: at.x, z: at.z, age: 0 });
+    }
+    if (reach(event) < 0.3) return;
     burst.speed = Math.min(16, burst.speed + 11);
   });
 
@@ -323,6 +358,9 @@ export const start = async (canvas) => {
   const back = new Quaternion();
   const matrix = cubes.instanceMatrix.array;
   const tint = cubes.instanceColor.array;
+  const one = [0, 0, 0, 0];
+  const two = [0, 0, 0, 0];
+  let footed = 1;
   let clock = 0;
   let turned = 0;
 
@@ -340,8 +378,12 @@ export const start = async (canvas) => {
     const blown = Math.max(-0.12, burst.now);
     const thump = delta ? beat() : 0;
 
-    world.position.set((S.x - 0.5) * seen * camera.aspect, (0.5 - S.y) * seen, 0);
-    world.scale.setScalar((S.size * seen) / (2 * R));
+    // Further back it is also larger, so its size in the window stays what the page asked for.
+    const deep = 1 + S.far * 0.95;
+    const size = (S.size * seen * deep) / (2 * R);
+    world.position.set((S.x - 0.5) * seen * camera.aspect * deep, (0.5 - S.y + (S.tied * scrollY) / tall) * seen * deep, DEPTH * (1 - deep));
+    world.scale.setScalar(size);
+    camera.position.set(mouse.sx * 0.45 * S.field, -mouse.sy * 0.2 * S.field, DEPTH);
 
     free.setFromEuler(angles.set(0.28 + Math.sin(clock * 0.21) * 0.14, turned + drag.turn, 0.1));
     const low = Math.max(0, Math.min(5, Math.floor(S.piece)));
@@ -375,50 +417,117 @@ export const start = async (canvas) => {
     }
     shape.needsUpdate = true;
     centre.rotation.y = clock * 0.18;
+    glow.scale.setScalar(R * (3.7 + S.open * 0.9 + thump * 0.8));
+    glow.position.z = -1.2;
+    glow.material.opacity = 0.34 * S.dim * (1 + thump * 0.8);
     centre.scale.setScalar(Math.max(0.001, (1 - ease(Math.min(1, S.focus * 1.25))) * (1 + thump * 0.16 + blown * 0.12)));
     centre.visible = S.focus < 0.8;
 
-    cubes.visible = S.focus > 0.01;
-    front.intensity = 2 * S.focus * S.dim;
+    const laid = part(S.field);
+    cubes.visible = S.focus > 0.01 || S.field > 0.005;
+    front.intensity = Math.max(2 * S.focus, 3 * S.field) * Math.max(S.dim, S.field);
+    front.position.set(-2 - laid * 3, 3.5 + laid * 2.5, 5 - laid * 3.7); // the ground is lit from above, so its columns keep dark sides
     if (cubes.visible) {
-      cubes.rotation.set(0.2 + mouse.sy * 0.25, Math.sin(clock * 0.4) * 0.38 - 0.3 + mouse.sx * 0.45 + drag.turn, 0);
+      cubes.rotation.set((0.2 + mouse.sy * 0.25) * (1 - laid), (Math.sin(clock * 0.4) * 0.38 - 0.3 + mouse.sx * 0.45 + drag.turn) * (1 - laid), 0);
       const from = shapes[low];
       const to = shapes[high];
       const between = Math.min(1, Math.max(0, S.piece - low));
+      const scene1 = land.scenes[Math.max(0, Math.min(5, Math.floor(S.scene)))];
+      const scene2 = land.scenes[Math.max(0, Math.min(5, Math.floor(S.scene) + 1))];
+      const passed = S.scene - Math.floor(S.scene);
+      const lit = colours[Math.min(6, S.tint < 0 ? 6 : Math.round(S.tint))];
+      ring.age += delta;
+      const aim = S.field > 0.3 && mouse.on ? under(mouse.x, mouse.y) : null;
+      if (aim) { point.x += (aim.x - point.x) * soft; point.z += (aim.z - point.z) * soft; }
+      point.on += ((aim ? 1 : 0) - point.on) * soft;
+      const song = delta && S.field > 0.5 ? notes() : null;
       for (let i = 0; i < CUBES; i += 1) {
         const seed = seeds[i];
         const k = i * 5;
-        const t = ease(Math.min(1, Math.max(0, between * 1.7 - seed.wait * 0.7)));
-        const grown = ease(Math.min(1, Math.max(0, S.focus * 1.7 - seed.wait * 0.7)));
+        const t = part(between * 1.7 - seed.wait * 0.7);
+        const grown = part(S.focus * 1.7 - seed.wait * 0.7);
         const loose = Math.sin(t * Math.PI) * 0.75 * seed.reach + Math.max(0, blown) * 1.5 * seed.reach;
-        const x = (from[k] + (to[k] - from[k]) * t) * grown + seed.x * (loose + (1 - grown) * 0.8);
-        const y = (from[k + 1] + (to[k + 1] - from[k + 1]) * t) * grown + seed.y * (loose + (1 - grown) * 0.8);
-        const z = (from[k + 2] + (to[k + 2] - from[k + 2]) * t) * grown + seed.z * (loose + (1 - grown) * 0.8);
-        const size = (from[k + 3] + (to[k + 3] - from[k + 3]) * t) * grown * (1 + thump * 0.4 * seed.wait);
-        const roll = (loose + 1 - grown) * 4 * seed.reach; // turns about its own axis only while it travels
+        let x = (from[k] + (to[k] - from[k]) * t) * grown + seed.x * (loose + (1 - grown) * 0.8);
+        let y = (from[k + 1] + (to[k + 1] - from[k + 1]) * t) * grown + seed.y * (loose + (1 - grown) * 0.8);
+        let z = (from[k + 2] + (to[k + 2] - from[k + 2]) * t) * grown + seed.z * (loose + (1 - grown) * 0.8);
+        let sx = (from[k + 3] + (to[k + 3] - from[k + 3]) * t) * grown * (1 + thump * 0.4 * seed.wait);
+        let sy = sx;
+        const tone = (from[k + 4] + (to[k + 4] - from[k + 4]) * t) * (0.8 + seed.wait * 0.4);
+        let red = colour.r * tone;
+        let green = colour.g * tone;
+        let blue = colour.b * tone;
+        let roll = (loose + 1 - grown) * 4 * seed.reach; // turns about its own axis only while it travels
+
+        const down = S.field > 0 ? part(S.field * 1.6 - seed.reach * 0.4) : 0;
+        if (down > 0) {
+          const cell = land.cells[order[i]];
+          let wideTo = 0;
+          let highTo = 0;
+          let gx = x * size + world.position.x;
+          let gz = z * size + world.position.z;
+          let floor = FLOOR;
+          if (cell) {
+            const turning = part(passed * 1.9 - cell.wait * 0.9);
+            scene1(cell, clock, one);
+            let height = one[0];
+            let [, r, g, b] = one;
+            if (turning > 0) {
+              scene2(cell, clock, two);
+              height += (two[0] - height) * turning;
+              r += (two[1] - r) * turning; g += (two[2] - g) * turning; b += (two[3] - b) * turning;
+            }
+            // The ground answers the pointer, a click and the song.
+            const near = point.on * Math.exp(-((cell.x - point.x) ** 2 + (cell.z - point.z) ** 2) / 0.9);
+            const wave = ring.age < 3 ? Math.exp(-(((Math.hypot(cell.x - ring.x, cell.z - ring.z) - ring.age * 6.5) / 0.55) ** 2) - ring.age * 1.1) : 0;
+            const sound = song ? song[Math.min(song.length - 1, Math.floor((Math.abs(cell.gx) / (cell.wide + 1)) * song.length))] * Math.exp(-cell.gz * 0.16) : 0;
+            height = height * cell.rise * (1 + thump * 0.25) + near * 0.42 + wave * 0.85 + sound * 0.9;
+            const more = near * 0.35 + wave * 0.9 + sound * 0.7;
+            r = (r + lit.r * more) * cell.fade; g = (g + lit.g * more) * cell.fade; b = (b + lit.b * more) * cell.fade;
+            wideTo = land.step * 0.9;
+            highTo = height;
+            gx = cell.x;
+            gz = cell.z;
+            floor = FLOOR + (NEAR - cell.z) * SLOPE + height / 2;
+            red += (r - red) * down; green += (g - green) * down; blue += (b - blue) * down;
+          }
+          const arc = Math.sin(down * Math.PI);
+          x += ((gx - world.position.x) / size - x) * down + seed.x * arc * 1.1;
+          y += ((floor - world.position.y) / size - y) * down + Math.abs(seed.y) * arc * 0.9;
+          z += ((gz - world.position.z) / size - z) * down + seed.z * arc * 0.6;
+          sx += (wideTo / size - sx) * down;
+          sy += (highTo / size - sy) * down;
+          roll = roll * (1 - down) + arc * 2.4 * seed.reach;
+        }
         const c = Math.cos(roll);
         const s = Math.sin(roll);
         const m = i * 16;
-        matrix[m] = size * c; matrix[m + 1] = size * s; matrix[m + 2] = 0; matrix[m + 3] = 0;
-        matrix[m + 4] = -size * s * c; matrix[m + 5] = size * c * c; matrix[m + 6] = size * s; matrix[m + 7] = 0;
-        matrix[m + 8] = size * s * s; matrix[m + 9] = -size * c * s; matrix[m + 10] = size * c; matrix[m + 11] = 0;
+        matrix[m] = sx * c; matrix[m + 1] = sx * s; matrix[m + 2] = 0; matrix[m + 3] = 0;
+        matrix[m + 4] = -sy * s * c; matrix[m + 5] = sy * c * c; matrix[m + 6] = sy * s; matrix[m + 7] = 0;
+        matrix[m + 8] = sx * s * s; matrix[m + 9] = -sx * c * s; matrix[m + 10] = sx * c; matrix[m + 11] = 0;
         matrix[m + 12] = x; matrix[m + 13] = y; matrix[m + 14] = z; matrix[m + 15] = 1;
-        const tone = (from[k + 4] + (to[k + 4] - from[k + 4]) * t) * (0.8 + seed.wait * 0.4);
-        tint[i * 3] = tone; tint[i * 3 + 1] = tone; tint[i * 3 + 2] = tone;
+        tint[i * 3] = red; tint[i * 3 + 1] = green; tint[i * 3 + 2] = blue;
       }
       cubes.instanceMatrix.needsUpdate = true;
       cubes.instanceColor.needsUpdate = true;
+      const foot = 1 - laid * 0.8;
+      if (Math.abs(foot - footed) > 0.01) {
+        footed = foot;
+        const p = box.attributes.position;
+        for (let i = 0; i < p.count; i += 1) if (p.getY(i) < 0) shade.setXYZ(i, foot, foot, foot);
+        shade.needsUpdate = true;
+      }
     }
 
     const whose = S.tint < 0 ? Math.floor(clock / 4.5) % 6 : Math.round(S.tint);
-    colour.lerp(goal.copy(colours[Math.min(5, whose)]), delta ? 1 - Math.exp(-delta * 2.6) : 1);
+    colour.lerp(goal.copy(colours[Math.min(6, whose)]), delta ? 1 - Math.exp(-delta * 2.6) : 1);
     heart.color.copy(colour);
     heart.emissive.copy(colour).multiplyScalar(0.42 * S.dim);
     lamp.color.copy(colour);
-    lamp.intensity = 26 * S.dim * (1 + thump * 0.9);
-    cubeLook.color.copy(colour);
-    cubeLook.emissive.copy(colour).multiplyScalar(0.07 * S.dim);
-    cubeLook.envMapIntensity = 0.7 * S.dim;
+    lamp.intensity = 26 * S.dim * (1 + thump * 0.9) * deep ** 1.6;
+    lamp.distance = 9 * deep;
+    glow.material.color.copy(colour);
+    cubeLook.emissive.copy(colour).multiplyScalar(0.07 * S.dim * (1 - laid));
+    cubeLook.envMapIntensity = 0.7 * S.dim * (1 - laid * 0.55);
     metal.envMapIntensity = S.dim;
 
     around.visible = S.lines > 0.01;
@@ -473,9 +582,12 @@ export const start = async (canvas) => {
   let slow = 0;
   let frames = 0;
   let resting = false;
+  let refit = false;
   const inView = () => {
+    if (S.field > 0.005) return true;
     const half = S.size * tall * 1.05;
-    return S.dim > 0.01 && S.x * wide > -half && S.x * wide < wide + half && S.y * tall > -half && S.y * tall < tall + half;
+    const y = S.y * tall - S.tied * scrollY;
+    return S.dim > 0.01 && S.x * wide > -half && S.x * wide < wide + half && y > -half && y < tall + half;
   };
   const step = (now) => {
     requestAnimationFrame(step);
@@ -487,6 +599,7 @@ export const start = async (canvas) => {
       return;
     }
     resting = false;
+    if (refit) { refit = false; fit(); } // a new size empties the canvas, so it has to come right before a picture
     draw(calm.matches ? 0 : Math.max(0, Math.min(0.05, passed / 1000)));
     slow += passed;
     frames += 1;
@@ -495,7 +608,7 @@ export const start = async (canvas) => {
       const before = sharp;
       if (each > 23) sharp = Math.max(0.6, sharp * 0.84);
       else if (each < 17.4) sharp = Math.min(Math.min(devicePixelRatio, 1.5), sharp * 1.06);
-      if (Math.abs(before - sharp) > 0.03) fit();
+      if (Math.abs(before - sharp) > 0.03) refit = true;
       slow = 0;
       frames = 0;
     }

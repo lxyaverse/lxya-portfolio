@@ -6,7 +6,7 @@ import Figure from '../parts/Figure';
 import { scenes } from '../parts/scenes';
 import { Letters, Out, Words } from '../parts/Text';
 import { COLORS } from '../scene/colors';
-import { pose, S } from '../scene/state';
+import { fresh, pose, S } from '../scene/state';
 
 /** How each project speaks: the width of its name, where its piece hangs, and the drawing beside its workings. */
 const looks = {
@@ -56,7 +56,7 @@ const Project = ({ slug }) => {
     gsap.killTweensOf(S);
     const first = wide ? { x: look.at[0], y: look.at[1], size: 0.54 } : { x: 0.6, y: 0.36, size: 0.36 };
     const away = { x: wide ? 1.7 : 2.6, y: 0.4, size: 0.6, lines: 0 };
-    Object.assign(S, { ...first, x: first.x + 0.25, focus: 1, piece: index, tint: index, spin: 1, dim: 1, lines: 0.6, open: 1.5, band: 0, globe: 0 });
+    Object.assign(S, { ...fresh, ...first, x: first.x + 0.25, focus: 1, piece: index, tint: index, lines: 0.6, open: 1.5 });
     pose({ ...first, open: 0.62 }, 1.8);
 
     const letters = pick('h1 .ch > span');
@@ -89,9 +89,15 @@ const Project = ({ slug }) => {
     const choice = pick('.choice')[0];
     if (choice) gsap.fromTo(choice, { clipPath: `inset(0% ${wide ? 34 : 12}% 0% ${wide ? 34 : 12}%)` }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: choice, start: 'top 90%', end: 'top 15%', scrub: 0.3 } });
 
-    gsap.utils.toArray(pick('.shot-frame')).forEach((frame, i) => {
-      gsap.fromTo(frame, { clipPath: i % 2 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: { trigger: frame, start: 'top 82%', once: true } });
-      gsap.fromTo(frame.firstChild, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // Each picture lies on its back until you reach it, then stands up. After that it leans with the pointer.
+    gsap.utils.toArray(pick('.shots figure')).forEach((figure, i) => {
+      const frame = figure.querySelector('.shot-frame');
+      gsap.fromTo(frame, { transformPerspective: 1100, transformOrigin: '50% 100%', rotateX: wide ? 52 : 30, rotateY: i % 2 ? -9 : 9, scale: 0.84 }, { rotateX: 0, rotateY: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: figure, start: 'top bottom', end: 'top 24%', scrub: 0.4 } });
+      if (!wide) return;
+      gsap.set(figure, { transformPerspective: 1300 });
+      const [turnX, turnY] = ['rotationX', 'rotationY'].map((axis) => gsap.quickTo(figure, axis, { duration: 0.7, ease: 'power3.out' }));
+      figure.onpointermove = (event) => { const box = frame.getBoundingClientRect(); turnY(((event.clientX - box.left) / box.width - 0.5) * 7); turnX((0.5 - (event.clientY - box.top) / box.height) * 5); };
+      figure.onpointerleave = () => { turnX(0); turnY(0); };
     });
 
     const last = pick('.next')[0];

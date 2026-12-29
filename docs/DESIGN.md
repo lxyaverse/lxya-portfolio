@@ -48,3 +48,12 @@ Principles kept, not pixels:
 - **Menu.** On wide screens the core stands beside the links and changes for the one you are on.
 - **Tools.** They ride on a silver ribbon around the core on Home, and spread out as a globe on About. Both are built after the first picture is up, so they do not slow the opening.
 - With reduced motion the core is a still picture, and none of the movement above runs.
+
+## Third pass, 30 December 2026
+
+- **The ground.** After the six pieces the cubes pour out of the core and become a landscape, and the core hangs over it like a moon (`src/scene/ground.js`). It has six states, one for each thing I keep going back to, and each runs a small real process: a search through pages of notes, seasons with a change in them, a cluster that restarts a node, a quicksort, six branches, and a town with six towers. It answers the pointer, a click and the song.
+- **Colour still belongs to the projects.** States without a project stay silver.
+- **Work** shows itself once, from top to bottom, until someone points at a project. On a phone a small core stands beside the name you have scrolled to.
+- **Pictures** on the project pages lie on their backs and stand up as you reach them.
+- **Contact:** the core moves with the page, so it no longer crosses the form or the footer.
+- With reduced motion, without JavaScript or without WebGL, the ground is a plain list.

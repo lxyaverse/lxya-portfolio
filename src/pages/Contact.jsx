@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { person } from '../data/site';
 import { gsap, useMotion } from '../motion';
 import { Letters, Out } from '../parts/Text';
-import { pose, S } from '../scene/state';
+import { fresh, pose, S } from '../scene/state';
 
 const rules = {
   name: (value) => (value ? '' : 'Enter your name.'),
@@ -29,8 +29,8 @@ const Contact = () => {
     const pick = gsap.utils.selector(page);
     document.documentElement.classList.add('ready');
     gsap.killTweensOf(S);
-    Object.assign(S, { focus: 0, piece: 0, tint: -1, spin: 1, dim: wide ? 1 : 0.55, open: 2.4, band: 0, globe: 0 });
-    pose(wide ? { x: 0.25, y: 0.79, size: 0.24, open: 1.15, lines: 0.5 } : { x: 0.9, y: 0.15, size: 0.09, open: 1.15, lines: 0 }, 1.8);
+    Object.assign(S, { ...fresh, dim: wide ? 1 : 0.55, open: 2.4, tied: 1 });
+    pose(wide ? { x: 0.22, y: 0.82, size: 0.19, open: 1.15, lines: 0.5 } : { x: 0.89, y: 0.21, size: 0.055, open: 1.15, lines: 0 }, 1.8);
     gsap.from(pick('h1 .ch > span'), { yPercent: 115, duration: 1.1, stagger: 0.03, ease: 'expo.out', delay: 0.1 });
     gsap.from(pick('.form > *, .contact-ways'), { opacity: 0, y: 30, duration: 0.8, stagger: 0.07, ease: 'expo.out', delay: 0.4 });
   });

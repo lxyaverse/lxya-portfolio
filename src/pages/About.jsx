@@ -6,7 +6,7 @@ import { gsap, light, rise, ScrollTrigger, useMotion } from '../motion';
 import Figure from '../parts/Figure';
 import { Letters, Out, Words } from '../parts/Text';
 import { COLORS } from '../scene/colors';
-import { pose, S } from '../scene/state';
+import { fresh, pose, S } from '../scene/state';
 
 const skills = skillGroups.flatMap(({ skills: list }) => list);
 const titleOf = (used) => (typeof used === 'string' ? projects.find((p) => p.slug === used).name : used.label);
@@ -27,7 +27,7 @@ const About = () => {
     const pick = gsap.utils.selector(page);
     document.documentElement.classList.add('ready');
     gsap.killTweensOf(S);
-    Object.assign(S, { focus: 0, piece: 0, tint: -1, spin: 1, dim: 1, band: 0, globe: 0 });
+    Object.assign(S, fresh);
     const first = wide ? { x: 0.82, y: 0.58, size: 0.7, open: 0.06, lines: 1 } : { x: 0.72, y: 0.8, size: 0.34, open: 0.06, lines: 0.6 };
     pose(first, 1.6);
     gsap.from(pick('.about-top h1 .ch > span'), { yPercent: 115, duration: 1.2, stagger: 0.03, ease: 'expo.out', delay: 0.1 });

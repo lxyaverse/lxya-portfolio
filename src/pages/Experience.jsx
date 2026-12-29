@@ -4,7 +4,7 @@ import { person } from '../data/site';
 import { gsap, rise, ScrollTrigger, useMotion } from '../motion';
 import Figure from '../parts/Figure';
 import { Letters, Out, Words } from '../parts/Text';
-import { pose, S } from '../scene/state';
+import { fresh, pose, S } from '../scene/state';
 
 const figures = [
   { name: 'exploded', label: 'A device taken apart into layers. The layers spread under the pointer.' },
@@ -17,7 +17,7 @@ const Experience = () => {
     const pick = gsap.utils.selector(page);
     document.documentElement.classList.add('ready');
     gsap.killTweensOf(S);
-    Object.assign(S, { focus: 0, piece: 0, tint: -1, spin: 1, dim: 1, band: 0, globe: 0 });
+    Object.assign(S, fresh);
     const first = wide ? { x: 0.7, y: 1.04, size: 1, open: 0.1, lines: 0.35 } : { x: 0.6, y: 0.8, size: 0.4, open: 0.1, lines: 0.7 };
     pose(first, 1.6);
     gsap.from(pick('.exp-top .ch > span'), { yPercent: 115, duration: 1.2, stagger: 0.035, ease: 'expo.out', delay: 0.1 });

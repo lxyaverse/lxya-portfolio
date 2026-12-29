@@ -9,7 +9,7 @@ import { S } from '../scene/state';
 export const links = [['/', 'Home'], ['/about', 'About'], ['/work', 'Work'], ['/experience', 'Experience'], ['/contact', 'Contact']];
 
 /** In the open menu the core answers the link you are on. */
-const core = { x: 0.8, y: 0.5, size: 0.56, open: 0.14, focus: 0, spin: 1, lines: 0.5, dim: 1, band: 0, globe: 0 };
+const core = { x: 0.8, y: 0.5, size: 0.56, open: 0.14, focus: 0, spin: 1, lines: 0.5, dim: 1, band: 0, globe: 0, field: 0, far: 0, tied: 0 };
 const poses = {
   '/': { open: 0.05 },
   '/about': { open: 0.05, size: 0.4, globe: 1 },
