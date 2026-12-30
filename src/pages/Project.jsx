@@ -119,6 +119,7 @@ const Project = ({ slug }) => {
           <p className="row">
             {p.liveUrl && <Out href={p.liveUrl} className="button">Open the live site</Out>}
             <Out href={p.sourceUrl}>Read the code</Out>
+            {p.firstUrl && <Out href={p.firstUrl}>Open the first version</Out>}
             {p.liveNote && <span className="dim">{p.liveNote[0].toUpperCase() + p.liveNote.slice(1)}</span>}
           </p>
         </div>

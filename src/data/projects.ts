@@ -24,6 +24,8 @@ export interface Project {
   liveUrl?: string;
   liveNote?: string;
   sourceUrl: string;
+  /** An older app of the same idea that is still online. */
+  firstUrl?: string;
   shot?: { alt: string; caption: string; width: number; height: number };
   problem: string[];
   audience: string;
@@ -214,6 +216,7 @@ export const projects: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Amazon Aurora', 'NVIDIA NIM'],
     liveUrl: 'https://bridgr-marketplace.vercel.app/',
     sourceUrl: 'https://github.com/lxyaverse/bridgr-marketplace',
+    firstUrl: 'https://bridgr-seven.vercel.app/',
     shot: {
       alt: 'Bridgr’s match list. Each developer card shows a total score split into skills, budget and verification bars.',
       caption: 'Match results with demo profiles. Each score is split into its three parts.',
